@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b3d2c" />
+  <meta name="description" content="BinWise: snap a photo and learn which New York City bin it goes in." />
+  <title>BinWise — Sort it right, NYC</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <!-- screen reader live regions -->
+  <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="srAlert" class="sr-only" role="alert" aria-live="assertive"></div>
+  <!-- visual twins of audio: flash, captions, toast -->
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="caption" class="caption" aria-hidden="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">♻</span>
+        <span class="brand-name">BinWise</span>
+        <span id="modeBadge" class="badge hidden" data-i18n="demo">Demo mode</span>
+      </div>
+      <button id="a11yBtn" class="pill-btn" type="button" aria-haspopup="dialog" data-i18n-label="a11y_btn">
+        <span aria-hidden="true">♿ 🌐</span> <span class="pill-text" data-i18n="a11y_btn">Accessibility & language</span>
+      </button>
+    </div>
+    <h1 class="hero-title" data-i18n="hero_title">Not sure which bin?</h1>
+    <p class="hero-sub" data-i18n="hero_sub">Point your camera, say it out loud, or type it.</p>
+    <ul class="bin-legend" aria-hidden="true">
+      <li style="--bin:#1764d6">🥫</li><li style="--bin:#23843a">📦</li><li style="--bin:#8a5426">🍂</li>
+      <li style="--bin:#383d44">🗑️</li><li style="--bin:#c96500">⚡</li><li style="--bin:#7b3fa0">💜</li>
+    </ul>
+  </header>
+
+  <nav class="tabs" aria-label="BinWise">
+    <div role="tablist">
+      <button role="tab" id="t-scan" aria-controls="tab-scan" aria-selected="true" data-tab="scan"><span aria-hidden="true">📷</span> <span data-i18n="tab_scan">Scan</span></button>
+      <button role="tab" id="t-ask" aria-controls="tab-ask" aria-selected="false" tabindex="-1" data-tab="ask"><span aria-hidden="true">💬</span> <span data-i18n="tab_ask">Ask</span></button>
+      <button role="tab" id="t-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz"><span aria-hidden="true">🎯</span> <span data-i18n="tab_quiz">Quiz</span></button>
+      <button role="tab" id="t-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1" data-tab="impact"><span aria-hidden="true">🌱</span> <span data-i18n="tab_impact">Impact</span></button>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <!-- SCAN -->
+    <section id="tab-scan" role="tabpanel" aria-labelledby="t-scan">
+      <div id="dropzone" class="dropzone card" role="button" tabindex="0" data-i18n-label="btn_camera">
+        <img id="preview" class="preview hidden" alt="" />
+        <div id="dropHint" class="drop-hint">
+          <div class="camera-ring" aria-hidden="true">📸</div>
+          <p class="drop-title" data-i18n="drop_title">Take or drop a photo</p>
+          <p class="muted" data-i18n="drop_sub">Several items in one photo? Even better.</p>
+        </div>
+      </div>
+      <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
+
+      <div class="action-row">
+        <button id="cameraBtn" type="button" class="btn primary big"><span aria-hidden="true">📷</span> <span data-i18n="btn_camera">Camera / Upload</span></button>
+        <button id="voiceBtn" type="button" class="btn secondary big" aria-pressed="false"><span aria-hidden="true">🎤</span> <span data-i18n="btn_voice">Speak</span></button>
+        <button id="clearBtn" type="button" class="btn ghost hidden"><span aria-hidden="true">✕</span> <span data-i18n="btn_clear">Clear</span></button>
+      </div>
+
+      <form id="scanForm" class="search-bar" role="search">
+        <label for="textInput" class="sr-only" data-i18n="placeholder_text">Describe the item</label>
+        <input id="textInput" type="text" maxlength="500" autocomplete="off" data-i18n-placeholder="placeholder_text" />
+        <button id="sortBtn" class="btn primary" type="submit" data-i18n="btn_sort">Sort it</button>
+      </form>
+
+      <div class="chips" id="quickChips"></div>
+
+      <div id="loading" class="loading hidden" aria-hidden="true">
+        <div class="spinner"></div><span data-i18n="loading">Checking NYC rules…</span>
+      </div>
+      <div id="error" class="error hidden"></div>
+      <div id="notice" class="notice hidden"></div>
+
+      <h2 id="resultsHeading" class="sr-only" tabindex="-1">Results</h2>
+      <div id="summary" class="summary hidden"></div>
+      <ul id="results" class="results" aria-labelledby="resultsHeading"></ul>
+
+      <div id="extras" class="extras hidden">
+        <button id="readAllBtn" type="button" class="btn ghost small"><span aria-hidden="true">🔊</span> <span data-i18n="read_aloud">Read aloud</span></button>
+        <div id="scene" class="info-box">
+          <strong><span aria-hidden="true">👁️</span> <span data-i18n="we_see">What I see</span>:</strong> <span id="sceneText"></span>
+        </div>
+        <div id="funFact" class="info-box fact">
+          <strong><span aria-hidden="true">💡</span> <span data-i18n="did_you_know">Did you know?</span></strong> <span id="funFactText"></span>
+        </div>
+        <form id="followUpForm" class="search-bar">
+          <label for="followUpInput" class="sr-only" data-i18n="follow_placeholder">Follow-up question</label>
+          <input id="followUpInput" type="text" autocomplete="off" data-i18n-placeholder="follow_placeholder" />
+          <button class="btn" type="submit" data-i18n="btn_ask">Ask</button>
+        </form>
+        <div id="followUpAnswer" class="answer hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ASK -->
+    <section id="tab-ask" role="tabpanel" aria-labelledby="t-ask" hidden>
+      <h2 data-i18n="ask_title">Ask anything about NYC waste</h2>
+      <p class="muted" data-i18n="ask_sub">Where do old laptops go?</p>
+      <ul id="chatLog" class="chat-log" aria-live="polite"></ul>
+      <form id="askForm" class="search-bar">
+        <label for="askInput" class="sr-only" data-i18n="ask_placeholder">Your question</label>
+        <input id="askInput" type="text" maxlength="1000" autocomplete="off" data-i18n-placeholder="ask_placeholder" />
+        <button id="askVoiceBtn" type="button" class="btn secondary" aria-pressed="false" data-i18n-label="btn_voice"><span aria-hidden="true">🎤</span></button>
+        <button class="btn primary" type="submit" data-i18n="btn_send">Send</button>
+      </form>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="tab-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+      <div class="quiz-card card">
+        <h2><span data-i18n="quiz_title">Which bin?</span> <span class="score" id="quizScore"></span></h2>
+        <div class="quiz-emoji" id="quizEmoji" aria-hidden="true"></div>
+        <p class="quiz-item" id="quizItem" tabindex="-1"></p>
+        <div class="quiz-options" id="quizOptions" role="group" data-i18n-label="quiz_title"></div>
+        <p class="quiz-feedback hidden" id="quizFeedback"></p>
+        <button class="btn primary hidden" id="quizNext" type="button"><span data-i18n="quiz_next">Next</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="tab-impact" role="tabpanel" aria-labelledby="t-impact" hidden>
+      <h2 data-i18n="impact_title">Your impact</h2>
+      <div class="stats-grid">
+        <div class="stat card"><div class="stat-num" id="statItems">0</div><div class="stat-label" data-i18n="stat_items">items sorted</div></div>
+        <div class="stat card"><div class="stat-num" id="statDiverted">0</div><div class="stat-label" data-i18n="stat_diverted">kept out of landfill</div></div>
+        <div class="stat card"><div class="stat-num" id="statStreak">0</div><div class="stat-label" data-i18n="stat_streak">day streak</div></div>
+        <div class="stat card"><div class="stat-num" id="statQuiz">–</div><div class="stat-label" data-i18n="stat_quiz">quiz accuracy</div></div>
+      </div>
+      <h3 data-i18n="by_bin">By bin</h3>
+      <ul id="binBars" class="bin-bars"></ul>
+      <h3 data-i18n="community">Everyone using BinWise</h3>
+      <div class="stats-grid">
+        <div class="stat card"><div class="stat-num" id="commItems">0</div><div class="stat-label" data-i18n="stat_items">items sorted</div></div>
+        <div class="stat card"><div class="stat-num" id="commScans">0</div><div class="stat-label" data-i18n="stat_scans">scans</div></div>
+      </div>
+      <h3 data-i18n="recent">Recent scans</h3>
+      <ul id="history" class="history"></ul>
+      <button id="resetBtn" type="button" class="btn ghost small" data-i18n="reset">Reset my stats</button>
+    </section>
+  </main>
+
+  <!-- ACCESSIBILITY & LANGUAGE -->
+  <dialog id="a11yDialog" class="a11y-dialog" aria-labelledby="a11yTitle">
+    <div class="dialog-head">
+      <h2 id="a11yTitle" data-i18n="a11y_title">Accessibility & language</h2>
+      <button id="closeA11y" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+    </div>
+
+    <div class="setting">
+      <label for="language"><span aria-hidden="true">🌐</span> <span data-i18n="language">Language</span></label>
+      <select id="language"></select>
+    </div>
+
+    <div class="setting" role="group" aria-labelledby="textSizeLabel">
+      <span id="textSizeLabel"><span aria-hidden="true">🔠</span> <span data-i18n="text_size">Text size</span></span>
+      <div class="stepper">
+        <button id="textSmaller" type="button" class="btn" aria-label="A−">A−</button>
+        <output id="textScaleValue" aria-live="polite">100%</output>
+        <button id="textBigger" type="button" class="btn" aria-label="A+">A+</button>
+      </div>
+    </div>
+
+    <fieldset class="toggles">
+      <legend class="sr-only">Options</legend>
+      <label class="toggle"><input type="checkbox" id="set-highContrast" /> <span aria-hidden="true">🌗</span> <span data-i18n="high_contrast">High contrast</span></label>
+      <label class="toggle"><input type="checkbox" id="set-readableFont" /> <span aria-hidden="true">📖</span> <span data-i18n="readable_font">Extra-readable text spacing</span></label>
+      <label class="toggle"><input type="checkbox" id="set-autoRead" /> <span aria-hidden="true">🔊</span> <span data-i18n="auto_read">Read results aloud automatically</span></label>
+      <label class="toggle"><input type="checkbox" id="set-captions" /> <span aria-hidden="true">💬</span> <span data-i18n="captions">Show captions for spoken audio</span></label>
+      <label class="toggle"><input type="checkbox" id="set-vibration" /> <span aria-hidden="true">📳</span> <span data-i18n="vibration">Vibrate with result</span></label>
+      <label class="toggle"><input type="checkbox" id="set-flash" /> <span aria-hidden="true">💡</span> <span data-i18n="flash">Flash the screen when a result arrives</span></label>
+      <label class="toggle"><input type="checkbox" id="set-reduceMotion" /> <span aria-hidden="true">🐢</span> <span data-i18n="reduce_motion">Reduce motion</span></label>
+    </fieldset>
+
+    <h3 data-i18n="shortcuts">Keyboard shortcuts</h3>
+    <ul class="shortcuts">
+      <li><kbd>/</kbd> <span data-i18n="sc_search">focus search</span></li>
+      <li><kbd>C</kbd> <span data-i18n="sc_camera">camera</span></li>
+      <li><kbd>V</kbd> <span data-i18n="sc_voice">speak</span></li>
+      <li><kbd>R</kbd> <span data-i18n="sc_read">read result aloud</span></li>
+      <li><kbd>Esc</kbd> ⏹</li>
+    </ul>
+  </dialog>
+
+  <footer class="footer"><p data-i18n="footer">Rules based on DSNY guidance.</p></footer>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

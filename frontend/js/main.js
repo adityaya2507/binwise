@@ -1,0 +1,133 @@
+// Entry point: tabs, settings dialog, language, keyboard shortcuts.
+
+import { LANGUAGE_NAMES, setLanguage, getLanguage, applyTranslations, t } from "./i18n.js";
+import { settings, saveSettings, applySettings, stopSpeaking, announce } from "./a11y.js";
+import { TEXT_SCALE_STEP, MIN_TEXT_SCALE, MAX_TEXT_SCALE } from "./constants.js";
+import { api } from "./api.js";
+import { $, show } from "./ui.js";
+import { initScan, startVoice, openCamera, readAllResults } from "./scan.js";
+import { initAsk } from "./ask.js";
+import { initQuiz, renderQuiz } from "./quiz.js";
+import { initImpact, renderImpact } from "./impact.js";
+
+const TOGGLES = ["highContrast", "autoRead", "captions", "vibration", "flash", "reduceMotion", "readableFont"];
+
+// ---------- tabs (WAI-ARIA tabs pattern, arrow-key navigation) ----------
+function selectTab(btn, focus = false) {
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  tabs.forEach((b) => {
+    const on = b === btn;
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+    $(b.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) btn.focus();
+  if (btn.dataset.tab === "impact") renderImpact();
+}
+
+function initTabs() {
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  tabs.forEach((btn, i) => {
+    btn.addEventListener("click", () => selectTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      const dir = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (dir) {
+        e.preventDefault();
+        const rtl = document.documentElement.dir === "rtl" && (e.key === "ArrowRight" || e.key === "ArrowLeft");
+        selectTab(tabs[(i + (rtl ? -dir : dir) + tabs.length) % tabs.length], true);
+      } else if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+      else if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+    });
+  });
+}
+
+// ---------- language ----------
+function detectLanguage(available) {
+  if (settings.language && available.includes(settings.language)) return settings.language;
+  const browser = (navigator.language || "en").slice(0, 2);
+  return available.includes(browser) ? browser : "en";
+}
+
+function changeLanguage(code) {
+  setLanguage(code);
+  settings.language = code;
+  saveSettings();
+  applySettings();
+  applyTranslations();
+  renderQuiz();
+  renderImpact();
+  announce(`${t("language")}: ${LANGUAGE_NAMES[code]}`);
+}
+
+// ---------- settings dialog ----------
+function syncSettingsUI() {
+  TOGGLES.forEach((key) => { $(`set-${key}`).checked = settings[key]; });
+  $("textScaleValue").textContent = `${settings.textScale}%`;
+  $("language").value = getLanguage();
+}
+
+function initSettings() {
+  const dialog = $("a11yDialog");
+  $("a11yBtn").addEventListener("click", () => { syncSettingsUI(); dialog.showModal(); });
+  $("closeA11y").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+  TOGGLES.forEach((key) => $(`set-${key}`).addEventListener("change", (e) => {
+    settings[key] = e.target.checked;
+    saveSettings();
+    applySettings();
+    if (key === "autoRead" && !e.target.checked) stopSpeaking();
+  }));
+
+  const step = (delta) => {
+    settings.textScale = Math.min(MAX_TEXT_SCALE, Math.max(MIN_TEXT_SCALE, settings.textScale + delta));
+    saveSettings();
+    applySettings();
+    syncSettingsUI();
+    announce(`${t("text_size")}: ${settings.textScale}%`);
+  };
+  $("textSmaller").addEventListener("click", () => step(-TEXT_SCALE_STEP));
+  $("textBigger").addEventListener("click", () => step(TEXT_SCALE_STEP));
+  $("language").addEventListener("change", (e) => changeLanguage(e.target.value));
+}
+
+// ---------- keyboard shortcuts (ignored while typing) ----------
+function initShortcuts() {
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+    if (e.key === "Escape") stopSpeaking();
+    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open) return;
+    const scanTab = document.querySelector("[data-tab=scan]");
+    if (e.key === "/") { e.preventDefault(); selectTab(scanTab); $("textInput").focus(); }
+    else if (e.key === "c") { selectTab(scanTab); openCamera(); }
+    else if (e.key === "v") { selectTab(scanTab); startVoice(); }
+    else if (e.key === "r") readAllResults();
+  });
+}
+
+// ---------- boot ----------
+async function init() {
+  let languages = Object.keys(LANGUAGE_NAMES);
+  try {
+    const health = await api("/api/health");
+    show($("modeBadge"), health.demo_mode);
+    languages = health.languages.filter((l) => LANGUAGE_NAMES[l]);
+  } catch { /* backend offline: UI still works */ }
+
+  $("language").innerHTML = languages.map((code) =>
+    `<option value="${code}" lang="${code}">${LANGUAGE_NAMES[code]}</option>`).join("");
+  setLanguage(detectLanguage(languages));
+  applySettings();
+  applyTranslations();
+
+  initTabs();
+  initSettings();
+  initScan();
+  initAsk();
+  initQuiz();
+  initImpact();
+  initShortcuts();
+  if ("speechSynthesis" in window) speechSynthesis.getVoices(); // warm up voice list
+}
+
+init();

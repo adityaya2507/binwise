@@ -79,6 +79,8 @@ OUTPUT RULES:
 - 'confidence' is 0 to 1. Use below 0.6 when the photo is ambiguous.
 - If the image is too blurry/dark or shows no disposable item, set needs_better_photo=true,
   return an empty items list, and explain in clarifying_question what photo you need.
+- 'scene_description' is ONE plain sentence describing what you see in the photo (or what the user described),
+  so blind users can confirm you identified the right thing. Mention item positions if there are several.
 - 'fun_fact' is one short, true fact about NYC waste or recycling related to the items. No made-up statistics.
 - Write all human-readable text in the language requested by the user.
 """
@@ -115,9 +117,10 @@ CLASSIFY_SCHEMA = {
             "items": {"type": "array", "items": ITEM_SCHEMA},
             "needs_better_photo": {"type": "boolean"},
             "clarifying_question": {"type": "string"},
+            "scene_description": {"type": "string"},
             "fun_fact": {"type": "string"},
         },
-        "required": ["items", "needs_better_photo", "clarifying_question", "fun_fact"],
+        "required": ["items", "needs_better_photo", "clarifying_question", "scene_description", "fun_fact"],
         "additionalProperties": False,
     },
 }

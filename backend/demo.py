@@ -3,7 +3,7 @@
 This keeps the live demo alive even if the venue Wi-Fi or API credits die.
 """
 
-from rules import BIN_BLUE, BIN_GREEN, BIN_BROWN, BIN_TRASH, BIN_SPECIAL, BIN_DONATE
+from backend.rules import BIN_BLUE, BIN_GREEN, BIN_BROWN, BIN_TRASH, BIN_SPECIAL, BIN_DONATE
 
 
 def _item(name, material, bin_, confidence, reason, prep_steps=None, common_mistake=""):
@@ -100,10 +100,12 @@ def demo_classify(text: str | None, has_image: bool) -> dict:
             "needs_better_photo": not has_image,
             "clarifying_question": "Demo mode only knows a few items (coffee, pizza, bottle, can, banana, "
                                    "styrofoam, bag, battery, phone, shirt, chip, newspaper). Add an API key for everything.",
+            "scene_description": "",
             "fun_fact": DEMO_FUN_FACT,
             "demo": True,
         }
     return {
+        "scene_description": "Demo answer: " + ", ".join(i["name"] for i in items) + ".",
         "items": items,
         "needs_better_photo": False,
         "clarifying_question": "",

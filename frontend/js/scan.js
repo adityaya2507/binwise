@@ -1,0 +1,248 @@
+// Scan tab: photo / voice / text input → sorted results.
+
+import { MAX_IMAGE_SIDE, JPEG_QUALITY, LOW_CONFIDENCE, QUICK_ITEMS } from "./constants.js";
+import { api } from "./api.js";
+import { t, getLanguage } from "./i18n.js";
+import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y.js";
+import { recordItems } from "./state.js";
+import { $, escapeHtml, show, bin, binLabel, binSub, binIcon } from "./ui.js";
+
+let currentImage = null;
+let lastResult = null;
+
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Couldn't read that file."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("That doesn't look like an image."));
+      img.onload = () => {
+        const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", JPEG_QUALITY));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function setImageFile(file) {
+  if (!file) return;
+  try {
+    currentImage = await resizeImage(file);
+    $("preview").src = currentImage;
+    show($("preview"));
+    show($("dropHint"), false);
+    show($("clearBtn"));
+    classify();
+  } catch (e) {
+    showError(e.message);
+  }
+}
+
+export function clearImage() {
+  currentImage = null;
+  $("preview").removeAttribute("src");
+  show($("preview"), false);
+  show($("dropHint"));
+  show($("clearBtn"), false);
+  $("fileInput").value = "";
+}
+
+function showError(msg) {
+  $("error").textContent = msg;
+  show($("error"), Boolean(msg));
+  if (msg) {
+    announce(msg, true);
+    toast(msg);
+  }
+}
+
+export async function classify() {
+  const text = $("textInput").value.trim();
+  if (!currentImage && !text) {
+    showError(t("need_input"));
+    return;
+  }
+  showError("");
+  show($("notice"), false);
+  show($("loading"));
+  announce(t("loading"));
+  $("results").innerHTML = "";
+  show($("extras"), false);
+  $("sortBtn").disabled = true;
+  $("results").setAttribute("aria-busy", "true");
+  try {
+    const result = await api("/api/classify", { image: currentImage, text: text || null, language: getLanguage() });
+    lastResult = result;
+    renderResults(result);
+    if (result.items.length) {
+      recordItems(result.items);
+      api("/api/stats", { bins: result.items.map((it) => it.bin) }).catch(() => { /* best effort */ });
+    }
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    show($("loading"), false);
+    $("sortBtn").disabled = false;
+    $("results").setAttribute("aria-busy", "false");
+  }
+}
+
+function spokenSummary(item) {
+  const steps = (item.prep_steps || []).join(". ");
+  return `${item.name}: ${binLabel(item.bin)}. ${item.reason} ${steps}`.trim();
+}
+
+export function readAllResults() {
+  if (!lastResult?.items?.length) return;
+  speak(lastResult.items.map(spokenSummary).join(" … "));
+}
+
+function renderResults(result) {
+  const notices = [];
+  if (result.fallback_reason) notices.push(result.fallback_reason);
+  if (result.needs_better_photo || (!result.items.length && result.clarifying_question)) {
+    notices.push(result.clarifying_question || t("need_input"));
+  }
+  if (notices.length) {
+    $("notice").textContent = notices.join(" ");
+    show($("notice"));
+    announce(notices.join(" "), true);
+  }
+  if (!result.items.length) return;
+
+  const cards = result.items.map((item, i) => {
+    const b = bin(item.bin);
+    const conf = Math.round(Math.max(0, Math.min(1, Number(item.confidence) || 0)) * 100);
+    const unsure = conf < LOW_CONFIDENCE;
+    const prep = item.prep_steps?.length
+      ? `<div class="section-label">${t("prep")}</div>
+         <ol class="prep">${item.prep_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : "";
+    const mistake = item.common_mistake
+      ? `<div class="mistake"><span aria-hidden="true">⚠️</span> <strong>${t("mistake")}:</strong> ${escapeHtml(item.common_mistake)}</div>` : "";
+    return `
+      <li class="result-card ${b.pattern}" style="--bin:${b.color}">
+        <article aria-labelledby="res-${i}">
+          <div class="result-head">
+            ${binIcon(item.bin)}
+            <div class="result-title">
+              <span class="goes-in">${t("goes_in")}</span>
+              <h3 id="res-${i}" class="result-bin">${binLabel(item.bin)}</h3>
+              <span class="result-sub">${escapeHtml(binSub(item.bin))}</span>
+            </div>
+            <button class="icon-btn speak-btn" data-speak="${i}" aria-label="${t("read_aloud")}: ${escapeHtml(item.name)}">
+              <span aria-hidden="true">🔊</span>
+            </button>
+          </div>
+          <div class="result-body">
+            <p class="item-name"><span aria-hidden="true">${b.icon}</span> ${escapeHtml(item.name)}
+              ${item.material ? `<span class="material">${escapeHtml(item.material)}</span>` : ""}</p>
+            <p>${escapeHtml(item.reason)}</p>
+            ${prep}
+            ${mistake}
+            <div class="confidence ${unsure ? "low" : ""}">
+              <span>${t("confidence")}: ${conf}%${unsure ? ` — ${t("unsure")}` : ""}</span>
+              <div class="conf-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${conf}"
+                   aria-label="${t("confidence")}"><div class="conf-fill" style="width:${conf}%"></div></div>
+            </div>
+          </div>
+        </article>
+      </li>`;
+  });
+  $("results").innerHTML = cards.join("");
+
+  // summary chips
+  const counts = {};
+  result.items.forEach((it) => { counts[it.bin] = (counts[it.bin] || 0) + 1; });
+  $("summary").innerHTML = Object.entries(counts).map(([k, n]) =>
+    `<span class="summary-pill" style="background:${bin(k).color}">${n} × ${escapeHtml(binLabel(k))}</span>`).join("");
+  show($("summary"), result.items.length > 1);
+
+  $("sceneText").textContent = result.scene_description || "";
+  show($("scene"), Boolean(result.scene_description));
+  $("funFactText").textContent = result.fun_fact || "";
+  show($("funFact"), Boolean(result.fun_fact));
+  show($("followUpAnswer"), false);
+  show($("extras"));
+
+  $("results").querySelectorAll("[data-speak]").forEach((btn) => {
+    btn.addEventListener("click", () => speak(spokenSummary(result.items[Number(btn.dataset.speak)])));
+  });
+
+  // multi-sensory feedback
+  const first = result.items[0];
+  const summaryText = `${t("results_ready", { n: result.items.length })} ` +
+    result.items.map((it) => `${it.name}: ${binLabel(it.bin)}`).join("; ");
+  announce(summaryText);
+  vibrate(bin(first.bin).vibrate);
+  flash(bin(first.bin).color);
+  if (settings.autoRead) readAllResults();
+  $("resultsHeading").focus();
+}
+
+async function followUp() {
+  const q = $("followUpInput").value.trim();
+  if (!q) return;
+  const context = (lastResult?.items || []).map((it) => `${it.name} → ${it.bin}`).join("; ");
+  $("followUpAnswer").textContent = "…";
+  show($("followUpAnswer"));
+  try {
+    const res = await api("/api/ask", { question: q, context, language: getLanguage() });
+    $("followUpAnswer").textContent = res.answer;
+    announce(res.answer);
+    if (settings.autoRead) speak(res.answer);
+  } catch (e) {
+    $("followUpAnswer").textContent = e.message;
+  }
+}
+
+export function startVoice() {
+  listen((text) => {
+    clearImage();
+    $("textInput").value = text;
+    classify();
+  }, $("voiceBtn"));
+}
+
+export function openCamera() {
+  $("fileInput").click();
+}
+
+export function renderQuickChips() {
+  $("quickChips").innerHTML = QUICK_ITEMS.map((q) => `<button type="button" class="chip">${escapeHtml(q)}</button>`).join("");
+  $("quickChips").querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+    clearImage();
+    $("textInput").value = chip.textContent;
+    classify();
+  }));
+}
+
+export function initScan() {
+  const dz = $("dropzone");
+  $("cameraBtn").addEventListener("click", openCamera);
+  $("voiceBtn").addEventListener("click", startVoice);
+  dz.addEventListener("click", openCamera);
+  dz.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCamera(); }
+  });
+  $("fileInput").addEventListener("change", (e) => setImageFile(e.target.files[0]));
+  $("clearBtn").addEventListener("click", clearImage);
+  $("scanForm").addEventListener("submit", (e) => { e.preventDefault(); classify(); });
+  $("readAllBtn").addEventListener("click", readAllResults);
+  $("followUpForm").addEventListener("submit", (e) => { e.preventDefault(); followUp(); });
+
+  ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag"); }));
+  dz.addEventListener("drop", (e) => setImageFile(e.dataTransfer.files[0]));
+  document.addEventListener("paste", (e) => {
+    const file = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith("image/"));
+    if (file) setImageFile(file);
+  });
+  renderQuickChips();
+}
