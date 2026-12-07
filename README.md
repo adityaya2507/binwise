@@ -64,6 +64,7 @@ flowchart LR
 - **Built for real traffic:** per-person rate limits, a 7-day answer cache (100 people asking about "pizza box" cost one AI call), a daily AI cap that falls back to offline answers, and stale-while-down caching for NYC data.
 
 ## Challenges we ran into
+- **Speed.** Our first model "thought" before every answer, so scans took 20+ seconds. We benchmarked models on the free tier and switched to Gemini 3.1 Flash-Lite (~1-2 s), added a 20 s timeout with an offline fallback, and log each call's latency.
 - **AI that says "I'm not sure."** Early versions confidently guessed at blurry photos. We added a confidence score, a "needs a better photo" path and a scene description so users can catch mistakes.
 - **NYC open data is flaky.** Some endpoints return 503s at random, so the backend caches each dataset and keeps serving the last good copy when a source goes down.
 - **Free-tier limits.** Caching identical questions per language plus a daily cap keep the app usable on a free AI tier even if it gets shared widely.

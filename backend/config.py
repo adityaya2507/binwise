@@ -20,10 +20,10 @@ PROVIDER_CLAUDE = "claude"
 PROVIDER_OPENAI = "openai"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")  # ~1s per scan on the free tier
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-# Gemini 3 "thinks" before answering by default, which made scans take 20s+. Sorting trash needs little reasoning.
-GEMINI_REASONING_EFFORT = os.getenv("GEMINI_REASONING_EFFORT", "low")
+# Optional: "low" / "medium" / "high" thinking for Gemini. Empty = model default (fastest for Flash-Lite).
+GEMINI_REASONING_EFFORT = os.getenv("GEMINI_REASONING_EFFORT", "")
 
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-haiku-5-5")
