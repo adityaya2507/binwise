@@ -1,6 +1,6 @@
 # ♻ BinWise — Snap it. Sort it. NYC rules, instantly.
 
-**🌐 Live app: [binwise-r55r.onrender.com](https://binwise-r55r.onrender.com)** · Built by **[Aditya Mahajan](https://www.linkedin.com/in/adityamahajan25)** (NYU Tandon, CS '30)
+**🌐 Live app: [binwise-r55r.onrender.com](https://binwise-r55r.onrender.com)** · Built by **[Aditya Mahajan](https://www.linkedin.com/in/adityamahajan25)** (NYU Tandon, CS '30) with help from **Chaahat**
 
 Most New Yorkers want to sort their waste right, and most still get it wrong. A greasy pizza box in the
 paper bin or a foam container in blue contaminates a whole load. NYC's rules are specific, change over time
@@ -141,9 +141,11 @@ Free-plan notes: the app sleeps after 15 minutes without visitors, and the first
 
 Rules sources: [nyc.gov/recycle](https://www.nyc.gov/recycle), [nyc.gov/compost](https://www.nyc.gov/compost).
 
-## Author
-**Aditya Mahajan**, Computer Science @ NYU Tandon School of Engineering
+## Team
+**Aditya Mahajan** (creator), Computer Science @ NYU Tandon School of Engineering
 [LinkedIn](https://www.linkedin.com/in/adityamahajan25) · [GitHub](https://github.com/adityaya2507) · am16218@nyu.edu
+
+**Chaahat** (contributor)
 
 Started at the Concrete Canoe × OpenAI Student Collective at NYU Sustainability Hackday (December 2026). Built with AI pair-programming (Claude).
 
