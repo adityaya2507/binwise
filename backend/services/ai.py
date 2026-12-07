@@ -1,34 +1,34 @@
-"""AI calls for Gemini (free tier), Claude or OpenAI — whichever key is in .env.
+"""AI calls with automatic failover.
+
+Every key/model you configure becomes a "route" (see config.AI_ROUTES). A request tries the routes in
+order; when one hits its rate limit or quota, times out, or errors, it rests for a while and the next
+route answers instead. If every route is resting, users get offline demo answers, so the app never breaks.
 
 Gemini and OpenAI share the OpenAI SDK (Gemini via its OpenAI-compatible endpoint).
 Claude uses the Anthropic SDK with a forced tool call to get schema-shaped JSON.
-Every function falls back to offline demo answers so a live demo never dies.
 """
 
 import json
 import logging
 import re
+import threading
 import time
-
-from openai import APIConnectionError, APITimeoutError
+from dataclasses import dataclass, field
 
 from backend.config import (
-    AI_MAX_RETRIES,
-    AI_MODEL,
-    AI_PROVIDER,
+    AI_ROUTES,
     AI_TIMEOUT_SECONDS,
-    ANTHROPIC_API_KEY,
     ASK_TEMPERATURE,
     CLASSIFY_TEMPERATURE,
     CLAUDE_MAX_TOKENS,
-    GEMINI_API_KEY,
+    DAILY_QUOTA_COOLDOWN_SECONDS,
+    ERROR_COOLDOWN_SECONDS,
     GEMINI_BASE_URL,
     GEMINI_REASONING_EFFORT,
     IMAGE_DETAIL,
-    OPENAI_API_KEY,
     PROVIDER_CLAUDE,
     PROVIDER_GEMINI,
-    PROVIDER_OPENAI,
+    RATE_LIMIT_COOLDOWN_SECONDS,
     language_name,
 )
 from backend.demo import demo_answer, demo_classify
@@ -38,31 +38,118 @@ from backend.services.limits import cache_get, cache_key, cache_put, take_daily_
 log = logging.getLogger("binwise.ai")
 
 FALLBACK_NOTICE = "AI service unavailable — showing an offline demo answer."
+BUSY_NOTICE = "BinWise's AI is at its limit right now — showing an offline answer. Try again in a minute."
 DAILY_LIMIT_NOTICE = "BinWise hit today's free AI limit — showing an offline answer. Try again tomorrow!"
 CLAUDE_TOOL_NAME = "report_sorting"
 DATA_URL_PATTERN = re.compile(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", re.DOTALL)
+TOTAL_BUDGET_SECONDS = AI_TIMEOUT_SECONDS * 1.5  # stop trying more routes after this, answer offline
+SDK_RETRIES = 0                                   # failover handles retries, so a 429 never waits in place
+KEY_SUFFIX_CHARS = 4
+DAILY_HINTS = ("per day", "perday", "daily", "requests per day")
+QUOTA_HINTS = ("resource_exhausted", "quota", "rate limit", "rate_limit", "too many requests")
+AUTH_STATUSES = (401, 403)
+RATE_LIMIT_STATUS = 429
 
-_client = None
-if AI_PROVIDER == PROVIDER_CLAUDE:
-    import anthropic
 
-    _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=AI_TIMEOUT_SECONDS, max_retries=AI_MAX_RETRIES)
-elif AI_PROVIDER in (PROVIDER_GEMINI, PROVIDER_OPENAI):
-    from openai import OpenAI
+class RouteError(Exception):
+    """A route failed; cooldown says how long it should rest."""
 
-    _client = (
-        OpenAI(api_key=GEMINI_API_KEY, base_url=GEMINI_BASE_URL, timeout=AI_TIMEOUT_SECONDS, max_retries=AI_MAX_RETRIES)
-        if AI_PROVIDER == PROVIDER_GEMINI
-        else OpenAI(api_key=OPENAI_API_KEY, timeout=AI_TIMEOUT_SECONDS, max_retries=AI_MAX_RETRIES)
-    )
+    def __init__(self, kind: str, cooldown: float, detail: str):
+        super().__init__(detail)
+        self.kind = kind
+        self.cooldown = cooldown
 
-log.info("AI provider: %s (model: %s)", AI_PROVIDER or "demo", AI_MODEL)
+
+@dataclass
+class Route:
+    provider: str
+    api_key: str
+    model: str
+    resting_until: float = 0.0
+    last_problem: str = ""
+    successes: int = 0
+    _client: object = field(default=None, repr=False)
+
+    @property
+    def label(self) -> str:
+        return f"{self.provider}:{self.model}:…{self.api_key[-KEY_SUFFIX_CHARS:]}"
+
+    def available(self, now: float) -> bool:
+        return now >= self.resting_until
+
+    @property
+    def client(self):
+        if self._client is None:
+            if self.provider == PROVIDER_CLAUDE:
+                import anthropic
+
+                self._client = anthropic.Anthropic(api_key=self.api_key, timeout=AI_TIMEOUT_SECONDS, max_retries=SDK_RETRIES)
+            else:
+                from openai import OpenAI
+
+                kwargs = {"base_url": GEMINI_BASE_URL} if self.provider == PROVIDER_GEMINI else {}
+                self._client = OpenAI(api_key=self.api_key, timeout=AI_TIMEOUT_SECONDS, max_retries=SDK_RETRIES, **kwargs)
+        return self._client
+
+
+_routes = [Route(p, k, m) for p, k, m in AI_ROUTES]
+_routes_lock = threading.Lock()
+log.info("AI routes: %s", ", ".join(r.label for r in _routes) or "none (demo mode)")
 
 
 def is_demo_mode() -> bool:
-    return _client is None
+    return not _routes
 
 
+def routes_status() -> list[dict]:
+    now = time.time()
+    return [{"provider": r.provider, "model": r.model, "key": f"…{r.api_key[-KEY_SUFFIX_CHARS:]}",
+             "ready": r.available(now), "resting_seconds": max(0, round(r.resting_until - now)),
+             "last_problem": r.last_problem, "answers": r.successes} for r in _routes]
+
+
+# ---------- error classification ----------
+def _classify_error(exc: Exception) -> RouteError:
+    status = getattr(exc, "status_code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+    text = str(exc).lower()
+    name = type(exc).__name__
+    if status == RATE_LIMIT_STATUS or any(h in text for h in QUOTA_HINTS):
+        if any(h in text for h in DAILY_HINTS):
+            return RouteError("daily quota", DAILY_QUOTA_COOLDOWN_SECONDS, text[:200])
+        return RouteError("rate limit", RATE_LIMIT_COOLDOWN_SECONDS, text[:200])
+    if status in AUTH_STATUSES:
+        return RouteError("bad key", DAILY_QUOTA_COOLDOWN_SECONDS, text[:200])
+    if "timeout" in name.lower() or "timed out" in text:
+        return RouteError("timeout", ERROR_COOLDOWN_SECONDS, text[:200])
+    return RouteError(f"error {status or name}", ERROR_COOLDOWN_SECONDS, text[:200])
+
+
+def _run(task) -> object:
+    """Try each ready route in order until one answers. Raises RouteError if none could."""
+    started = time.monotonic()
+    last: RouteError | None = None
+    for route in list(_routes):
+        if not route.available(time.time()):
+            continue
+        if time.monotonic() - started > TOTAL_BUDGET_SECONDS:
+            break
+        t0 = time.monotonic()
+        try:
+            result = task(route)
+            route.successes += 1
+            log.info("AI ok via %s in %.1fs", route.label, time.monotonic() - t0)
+            return result
+        except Exception as exc:  # noqa: BLE001 — every failure moves us to the next route
+            err = _classify_error(exc)
+            with _routes_lock:
+                route.resting_until = time.time() + err.cooldown
+                route.last_problem = err.kind
+            log.warning("AI route %s failed (%s), resting %ss: %s", route.label, err.kind, err.cooldown, err)
+            last = err
+    raise last or RouteError("all resting", RATE_LIMIT_COOLDOWN_SECONDS, "every AI route is resting")
+
+
+# ---------- prompts ----------
 def _instruction(text: str | None, has_image: bool, language: str) -> str:
     s = f"Write all text in {language_name(language)}. "
     if text:
@@ -79,41 +166,43 @@ def _parse_json(raw: str) -> dict:
     return json.loads(raw[: raw.rfind("}") + 1])
 
 
+def _extra_args(route: Route) -> dict:
+    return {"reasoning_effort": GEMINI_REASONING_EFFORT} if route.provider == PROVIDER_GEMINI and GEMINI_REASONING_EFFORT else {}
+
+
 # ---------- OpenAI-compatible (Gemini + OpenAI) ----------
-def _extra_args() -> dict:
-    return {"reasoning_effort": GEMINI_REASONING_EFFORT} if AI_PROVIDER == PROVIDER_GEMINI and GEMINI_REASONING_EFFORT else {}
-
-
-def _classify_openai_compat(image: str | None, text: str | None, language: str) -> dict:
+def _classify_openai_compat(route: Route, image: str | None, text: str | None, language: str) -> dict:
     content = [{"type": "text", "text": _instruction(text, bool(image), language)}]
     if image:
         content.append({"type": "image_url", "image_url": {"url": image, "detail": IMAGE_DETAIL}})
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": content}]
     try:
-        response = _client.chat.completions.create(
-            model=AI_MODEL, temperature=CLASSIFY_TEMPERATURE, messages=messages,
-            response_format={"type": "json_schema", "json_schema": CLASSIFY_SCHEMA}, **_extra_args(),
+        response = route.client.chat.completions.create(
+            model=route.model, temperature=CLASSIFY_TEMPERATURE, messages=messages,
+            response_format={"type": "json_schema", "json_schema": CLASSIFY_SCHEMA}, **_extra_args(route),
         )
-    except (APITimeoutError, APIConnectionError):
-        raise  # slow/down: go straight to the fallback instead of doubling the wait
-    except Exception:
-        # Some models/endpoints don't support strict schemas: ask for plain JSON instead.
-        log.warning("Strict schema rejected, retrying with JSON mode")
+    except Exception as exc:
+        status = getattr(exc, "status_code", None)
+        if status != 400:
+            raise  # limits, timeouts, outages: move to the next route right away
+        # This model rejected strict schemas: ask for plain JSON instead.
+        log.warning("Strict schema rejected by %s, retrying with JSON mode", route.label)
         messages[0]["content"] += "\nReturn ONLY JSON matching this schema:\n" + json.dumps(CLASSIFY_SCHEMA["schema"])
-        response = _client.chat.completions.create(
-            model=AI_MODEL, temperature=CLASSIFY_TEMPERATURE, messages=messages,
-            response_format={"type": "json_object"}, **_extra_args(),
+        response = route.client.chat.completions.create(
+            model=route.model, temperature=CLASSIFY_TEMPERATURE, messages=messages,
+            response_format={"type": "json_object"}, **_extra_args(route),
         )
     return _parse_json(response.choices[0].message.content)
 
 
-def _ask_openai_compat(messages: list) -> str:
-    response = _client.chat.completions.create(model=AI_MODEL, temperature=ASK_TEMPERATURE, messages=messages, **_extra_args())
+def _ask_openai_compat(route: Route, messages: list) -> str:
+    response = route.client.chat.completions.create(
+        model=route.model, temperature=ASK_TEMPERATURE, messages=messages, **_extra_args(route))
     return response.choices[0].message.content.strip()
 
 
 # ---------- Claude ----------
-def _classify_claude(image: str | None, text: str | None, language: str) -> dict:
+def _classify_claude(route: Route, image: str | None, text: str | None, language: str) -> dict:
     content = []
     if image:
         match = DATA_URL_PATTERN.match(image)
@@ -121,16 +210,10 @@ def _classify_claude(image: str | None, text: str | None, language: str) -> dict
             raise ValueError("Bad image data URL")
         content.append({"type": "image", "source": {"type": "base64", "media_type": match.group(1), "data": match.group(2)}})
     content.append({"type": "text", "text": _instruction(text, bool(image), language)})
-    response = _client.messages.create(
-        model=AI_MODEL,
-        max_tokens=CLAUDE_MAX_TOKENS,
-        temperature=CLASSIFY_TEMPERATURE,
-        system=SYSTEM_PROMPT,
-        tools=[{
-            "name": CLAUDE_TOOL_NAME,
-            "description": "Report how each item should be sorted in NYC.",
-            "input_schema": CLASSIFY_SCHEMA["schema"],
-        }],
+    response = route.client.messages.create(
+        model=route.model, max_tokens=CLAUDE_MAX_TOKENS, temperature=CLASSIFY_TEMPERATURE, system=SYSTEM_PROMPT,
+        tools=[{"name": CLAUDE_TOOL_NAME, "description": "Report how each item should be sorted in NYC.",
+                "input_schema": CLASSIFY_SCHEMA["schema"]}],
         tool_choice={"type": "tool", "name": CLAUDE_TOOL_NAME},
         messages=[{"role": "user", "content": content}],
     )
@@ -140,12 +223,11 @@ def _classify_claude(image: str | None, text: str | None, language: str) -> dict
     raise ValueError("Claude returned no tool call")
 
 
-def _ask_claude(messages: list) -> str:
+def _ask_claude(route: Route, messages: list) -> str:
     system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
     user = [m for m in messages if m["role"] != "system"]
-    response = _client.messages.create(
-        model=AI_MODEL, max_tokens=CLAUDE_MAX_TOKENS, temperature=ASK_TEMPERATURE, system=system, messages=user,
-    )
+    response = route.client.messages.create(
+        model=route.model, max_tokens=CLAUDE_MAX_TOKENS, temperature=ASK_TEMPERATURE, system=system, messages=user)
     return "".join(b.text for b in response.content if b.type == "text").strip()
 
 
@@ -160,8 +242,12 @@ def _normalize(result: dict) -> dict:
     return result
 
 
+def _notice_for(err: RouteError) -> str:
+    return BUSY_NOTICE if err.kind in ("rate limit", "daily quota", "all resting") else FALLBACK_NOTICE
+
+
 def classify(image: str | None, text: str | None, language: str) -> dict:
-    if _client is None:
+    if not _routes:
         return demo_classify(text, bool(image))
     key = cache_key("classify", language, text, image)
     cached = cache_get(key)
@@ -171,25 +257,25 @@ def classify(image: str | None, text: str | None, language: str) -> dict:
         result = demo_classify(text, bool(image))
         result["fallback_reason"] = DAILY_LIMIT_NOTICE
         return result
-    started = time.monotonic()
+
+    def task(route: Route) -> dict:
+        if route.provider == PROVIDER_CLAUDE:
+            return _normalize(_classify_claude(route, image, text, language))
+        return _normalize(_classify_openai_compat(route, image, text, language))
+
     try:
-        if AI_PROVIDER == PROVIDER_CLAUDE:
-            result = _normalize(_classify_claude(image, text, language))
-        else:
-            result = _normalize(_classify_openai_compat(image, text, language))
-        log.info("classify ok in %.1fs (%d items)", time.monotonic() - started, len(result["items"]))
+        result = _run(task)
         if result["items"]:
             cache_put(key, result)
         return result
-    except Exception:
-        log.exception("Classify failed, using demo fallback")
+    except RouteError as err:
         result = demo_classify(text, bool(image))
-        result["fallback_reason"] = FALLBACK_NOTICE
+        result["fallback_reason"] = _notice_for(err)
         return result
 
 
 def ask(question: str, context: str, language: str) -> dict:
-    if _client is None:
+    if not _routes:
         return {"answer": demo_answer(question), "demo": True}
     messages = [{"role": "system", "content": ASK_SYSTEM_PROMPT}]
     if context:
@@ -201,11 +287,13 @@ def ask(question: str, context: str, language: str) -> dict:
         return {**cached, "cached": True}
     if not take_daily_ai_call():
         return {"answer": DAILY_LIMIT_NOTICE, "demo": True}
+
+    def task(route: Route) -> str:
+        return _ask_claude(route, messages) if route.provider == PROVIDER_CLAUDE else _ask_openai_compat(route, messages)
+
     try:
-        answer = _ask_claude(messages) if AI_PROVIDER == PROVIDER_CLAUDE else _ask_openai_compat(messages)
-        result = {"answer": answer, "demo": False}
+        result = {"answer": _run(task), "demo": False}
         cache_put(key, result)
         return result
-    except Exception:
-        log.exception("Ask failed, using demo fallback")
-        return {"answer": demo_answer(question), "demo": True}
+    except RouteError as err:
+        return {"answer": f"{_notice_for(err)} {demo_answer(question)}", "demo": True}

@@ -12,7 +12,11 @@ services:
       - key: PYTHON_VERSION
         value: "3.12.7"
       - key: GEMINI_API_KEY
-        sync: false          # Render asks you to paste it; it never goes in the repo
+        sync: false          # Render asks you to paste it; never in the repo. Several? separate with commas
+      - key: ANTHROPIC_API_KEY
+        sync: false          # optional backup if Gemini is at its limit
+      - key: OPENAI_API_KEY
+        sync: false          # optional backup
       - key: DAILY_AI_LIMIT
         value: "1000"
       - key: DATABASE_URL           # accounts + saved history live here (survives restarts)

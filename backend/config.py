@@ -14,38 +14,63 @@ STATS_FILE = ROOT_DIR / "community_stats.json"
 FORCE_DEMO_MODE = os.getenv("DEMO_MODE", "false").lower() == "true"
 
 # ---------- AI providers ----------
-# Set ONE key. Gemini has a free tier, so it's the default when its key is present.
+# Any key you set is used. If one hits its limit (or is slow/down), BinWise automatically moves to the
+# next route in the chain, then to offline demo answers. Gemini first because it has a free tier.
 PROVIDER_GEMINI = "gemini"
 PROVIDER_CLAUDE = "claude"
 PROVIDER_OPENAI = "openai"
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+
+def _key_list(*names: str) -> list[str]:
+    """Read one or more comma/space-separated keys from any of the given env vars, de-duplicated, in order."""
+    keys: list[str] = []
+    for name in names:
+        for k in os.getenv(name, "").replace(",", " ").split():
+            if k not in keys:
+                keys.append(k)
+    return keys
+
+
+GEMINI_API_KEYS = _key_list("GEMINI_API_KEY", "GEMINI_API_KEYS")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")  # ~1s per scan on the free tier
+# Google counts free-tier limits per model, so a second model is a real backup when the first is used up.
+GEMINI_FALLBACK_MODELS = os.getenv("GEMINI_FALLBACK_MODELS", "gemini-3.6-flash").replace(",", " ").split()
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 # Optional: "low" / "medium" / "high" thinking for Gemini. Empty = model default (fastest for Flash-Lite).
 GEMINI_REASONING_EFFORT = os.getenv("GEMINI_REASONING_EFFORT", "")
 
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()
+ANTHROPIC_API_KEYS = _key_list("ANTHROPIC_API_KEY", "ANTHROPIC_API_KEYS")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-haiku-5-5")
 CLAUDE_MAX_TOKENS = 2048
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+OPENAI_API_KEYS = _key_list("OPENAI_API_KEY", "OPENAI_API_KEYS")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-
-def _pick_provider() -> str | None:
-    forced = os.getenv("AI_PROVIDER", "").strip().lower()
-    keys = {PROVIDER_GEMINI: GEMINI_API_KEY, PROVIDER_CLAUDE: ANTHROPIC_API_KEY, PROVIDER_OPENAI: OPENAI_API_KEY}
-    if forced in keys and keys[forced]:
-        return forced
-    for name, key in keys.items():
-        if key:
-            return name
-    return None
+# How long a route rests after hitting a limit or failing, before it's tried again
+RATE_LIMIT_COOLDOWN_SECONDS = int(os.getenv("RATE_LIMIT_COOLDOWN_SECONDS", "60"))
+DAILY_QUOTA_COOLDOWN_SECONDS = int(os.getenv("DAILY_QUOTA_COOLDOWN_SECONDS", "3600"))
+ERROR_COOLDOWN_SECONDS = 30
 
 
-AI_PROVIDER = None if FORCE_DEMO_MODE else _pick_provider()
-AI_MODEL = {PROVIDER_GEMINI: GEMINI_MODEL, PROVIDER_CLAUDE: CLAUDE_MODEL, PROVIDER_OPENAI: OPENAI_MODEL}.get(AI_PROVIDER, "demo")
+def _build_routes() -> list[tuple[str, str, str]]:
+    """Ordered (provider, api_key, model) chain. AI_PROVIDER, if set, goes first."""
+    gemini = [(PROVIDER_GEMINI, k, m) for m in [GEMINI_MODEL, *GEMINI_FALLBACK_MODELS] for k in GEMINI_API_KEYS]
+    claude = [(PROVIDER_CLAUDE, k, CLAUDE_MODEL) for k in ANTHROPIC_API_KEYS]
+    openai = [(PROVIDER_OPENAI, k, OPENAI_MODEL) for k in OPENAI_API_KEYS]
+    groups = {PROVIDER_GEMINI: gemini, PROVIDER_CLAUDE: claude, PROVIDER_OPENAI: openai}
+    first = os.getenv("AI_PROVIDER", "").strip().lower()
+    order = [first] + [p for p in groups if p != first] if first in groups else list(groups)
+    routes = []
+    for p in order:
+        for r in groups[p]:
+            if r not in routes:
+                routes.append(r)
+    return routes
+
+
+AI_ROUTES = [] if FORCE_DEMO_MODE else _build_routes()
+AI_PROVIDER = AI_ROUTES[0][0] if AI_ROUTES else None
+AI_MODEL = AI_ROUTES[0][2] if AI_ROUTES else "demo"
 
 MAX_IMAGE_CHARS = 8_000_000      # ~6 MB base64; the frontend resizes far below this
 MAX_TEXT_CHARS = 500

@@ -1,4 +1,4 @@
-"""Offline demo responses, used when no OPENAI_API_KEY is set or the API call fails.
+"""Offline demo responses, used when no AI key is set or every AI route is unavailable.
 
 This keeps the live demo alive even if the venue Wi-Fi or API credits die.
 """

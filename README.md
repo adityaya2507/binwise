@@ -61,6 +61,7 @@ flowchart LR
 - **Photos are never stored.** Signed-in history keeps only the text query and the answer; users can delete one, clear all, or delete their account.
 - Passwords hashed with **scrypt** + per-user salt; sessions are random 256-bit tokens in **HttpOnly, SameSite** cookies (only a SHA-256 of each token is stored).
 - Rate-limited login, no email enumeration, users can only ever read their own data (tested).
+- **Automatic AI failover:** every configured key/model is a route. When one hits its rate limit or daily quota, times out or goes down, it rests (1 min for rate limits, 1 h for daily quotas) and the next route answers: Flash-Lite → Gemini 3.6 Flash → Claude → OpenAI → offline answers. `/api/health` shows each route's status (keys masked).
 - **Built for real traffic:** per-person rate limits, a 7-day answer cache (100 people asking about "pizza box" cost one AI call), a daily AI cap that falls back to offline answers, and stale-while-down caching for NYC data.
 
 ## Challenges we ran into
@@ -114,9 +115,9 @@ Open http://localhost:8000. No key → demo mode. Tests: `pytest -q`.
 
 | AI provider | Cost | Get a key | `.env` line |
 |---|---|---|---|
-| **Google Gemini** (default) | Free tier, no card | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | `GEMINI_API_KEY=...` |
-| Claude (Anthropic) | Paid (small signup credit) | [platform.claude.com](https://platform.claude.com) | `ANTHROPIC_API_KEY=...` |
-| OpenAI | Paid (prepaid credits) | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | `OPENAI_API_KEY=...` |
+| **Google Gemini** (default) | Free tier, no card | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | `GEMINI_API_KEY=key1,key2` |
+| Claude (Anthropic), optional backup | Paid (small signup credit) | [platform.claude.com](https://platform.claude.com) | `ANTHROPIC_API_KEY=...` |
+| OpenAI, optional backup | Paid (prepaid credits) | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | `OPENAI_API_KEY=...` |
 
 ## Deploy your own (free)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/adityaya2507/binwise)

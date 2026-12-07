@@ -32,6 +32,7 @@ def health():
         "model": AI_MODEL,
         "languages": list(SUPPORTED_LANGUAGES),
         **limits.daily_usage(),
+        "ai_routes": ai.routes_status(),
     }
 
 

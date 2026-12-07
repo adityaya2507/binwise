@@ -42,8 +42,9 @@ class CountingClient:
 
 def test_cache_and_daily_cap(monkeypatch):
     fake = CountingClient()
-    monkeypatch.setattr(ai, "_client", fake)
-    monkeypatch.setattr(ai, "AI_PROVIDER", "gemini")
+    route = ai.Route("gemini", "k", "m")
+    route._client = fake
+    monkeypatch.setattr(ai, "_routes", [route])
     monkeypatch.setattr(limits, "DAILY_AI_LIMIT", 1)
 
     first = ai.classify(None, "Soda can", "en")
