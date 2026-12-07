@@ -72,6 +72,16 @@ class Scan(Base):
     user: Mapped[User] = relationship(back_populates="scans")
 
 
+class Membership(Base):
+    """Which team (dorm / club) a user sorts for. Separate table so it can be added to existing databases."""
+
+    __tablename__ = "memberships"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    team: Mapped[str] = mapped_column(String(40), index=True)
+    joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 def init_db() -> None:
     Base.metadata.create_all(engine)
 

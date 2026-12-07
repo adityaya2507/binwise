@@ -6,9 +6,13 @@ import { t, getLanguage } from "./i18n.js";
 import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y.js";
 import { recordItems } from "./state.js";
 import { $, escapeHtml, show, bin, binLabel, binSub, binIcon } from "./ui.js";
+import { showSitesFor } from "./local.js";
+
+const ELECTRONICS_PATTERN = /phone|laptop|computer|tablet|tv|television|monitor|charger|cable|electronic|printer|console|headphone|camera|e-waste/i;
 
 let currentImage = null;
 let lastResult = null;
+let lastQuery = null; // what produced lastResult, so we can re-ask in another language
 
 function resizeImage(file) {
   return new Promise((resolve, reject) => {
@@ -79,6 +83,7 @@ export async function classify() {
   $("results").setAttribute("aria-busy", "true");
   try {
     const result = await api("/api/classify", { image: currentImage, text: text || null, language: getLanguage() });
+    lastQuery = { image: currentImage, text: text || null };
     lastResult = result;
     renderResults(result);
     if (result.saved) toast(`☁️ ${t("saved_to_history")}`);
@@ -95,6 +100,34 @@ export async function classify() {
   }
 }
 
+// Language changed after a scan: ask again in the new language (cached per language, not re-saved).
+export async function retranslateResults() {
+  if (!lastQuery || !lastResult?.items?.length) return;
+  show($("loading"));
+  $("results").setAttribute("aria-busy", "true");
+  try {
+    const result = await api("/api/classify", { ...lastQuery, language: getLanguage(), save: false });
+    if (result.items?.length) {
+      lastResult = result;
+      renderResults(result, { quiet: true });
+    }
+  } catch (e) {
+    renderResults(lastResult, { quiet: true }); // at least re-label the bins in the new language
+  } finally {
+    show($("loading"), false);
+    $("results").setAttribute("aria-busy", "false");
+  }
+}
+
+function siteTypeFor(item) {
+  if (item.bin === "BROWN_COMPOST") return "food_scraps";
+  if (item.bin === "DONATE_REUSE") return "textiles";
+  if (item.bin === "SPECIAL_DROPOFF") {
+    return ELECTRONICS_PATTERN.test(`${item.name} ${item.material}`) ? "electronics" : "special_waste";
+  }
+  return null;
+}
+
 function spokenSummary(item) {
   const steps = (item.prep_steps || []).join(". ");
   return `${item.name}: ${binLabel(item.bin)}. ${item.reason} ${steps}`.trim();
@@ -105,7 +138,7 @@ export function readAllResults() {
   speak(lastResult.items.map(spokenSummary).join(" … "));
 }
 
-function renderResults(result) {
+function renderResults(result, { quiet = false } = {}) {
   const notices = [];
   if (result.fallback_reason) notices.push(result.fallback_reason);
   if (result.needs_better_photo || (!result.items.length && result.clarifying_question)) {
@@ -125,6 +158,9 @@ function renderResults(result) {
     const prep = item.prep_steps?.length
       ? `<div class="section-label">${t("prep")}</div>
          <ol class="prep">${item.prep_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : "";
+    const siteType = siteTypeFor(item);
+    const findBtn = siteType
+      ? `<button type="button" class="btn small find-btn" data-site="${siteType}"><span aria-hidden="true">📍</span> ${t(siteType === "food_scraps" ? "find_compost" : "find_dropoff")}</button>` : "";
     const mistake = item.common_mistake
       ? `<div class="mistake"><span aria-hidden="true">⚠️</span> <strong>${t("mistake")}:</strong> ${escapeHtml(item.common_mistake)}</div>` : "";
     return `
@@ -147,6 +183,7 @@ function renderResults(result) {
             <p>${escapeHtml(item.reason)}</p>
             ${prep}
             ${mistake}
+            ${findBtn}
             <div class="confidence ${unsure ? "low" : ""}">
               <span>${t("confidence")}: ${conf}%${unsure ? ` — ${t("unsure")}` : ""}</span>
               <div class="conf-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${conf}"
@@ -172,10 +209,17 @@ function renderResults(result) {
   show($("followUpAnswer"), false);
   show($("extras"));
 
+  $("results").querySelectorAll("[data-site]").forEach((btn) => {
+    btn.addEventListener("click", () => showSitesFor(btn.dataset.site));
+  });
   $("results").querySelectorAll("[data-speak]").forEach((btn) => {
     btn.addEventListener("click", () => speak(spokenSummary(result.items[Number(btn.dataset.speak)])));
   });
 
+  if (quiet) {
+    announce(t("results_ready", { n: result.items.length }));
+    return;
+  }
   // multi-sensory feedback
   const first = result.items[0];
   const summaryText = `${t("results_ready", { n: result.items.length })} ` +

@@ -47,6 +47,8 @@
   <nav class="tabs" aria-label="BinWise">
     <div role="tablist">
       <button role="tab" id="t-scan" aria-controls="tab-scan" aria-selected="true" data-tab="scan"><span aria-hidden="true">📷</span> <span data-i18n="tab_scan">Scan</span></button>
+      <button role="tab" id="t-guide" aria-controls="tab-guide" aria-selected="false" tabindex="-1" data-tab="guide"><span aria-hidden="true">📘</span> <span data-i18n="tab_guide">Guide</span></button>
+      <button role="tab" id="t-local" aria-controls="tab-local" aria-selected="false" tabindex="-1" data-tab="local"><span aria-hidden="true">📍</span> <span data-i18n="tab_local">Near me</span></button>
       <button role="tab" id="t-ask" aria-controls="tab-ask" aria-selected="false" tabindex="-1" data-tab="ask"><span aria-hidden="true">💬</span> <span data-i18n="tab_ask">Ask</span></button>
       <button role="tab" id="t-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz"><span aria-hidden="true">🎯</span> <span data-i18n="tab_quiz">Quiz</span></button>
       <button role="tab" id="t-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1" data-tab="impact"><span aria-hidden="true">🌱</span> <span data-i18n="tab_impact">Impact</span></button>
@@ -107,6 +109,49 @@
       </div>
     </section>
 
+    <!-- GUIDE -->
+    <section id="tab-guide" role="tabpanel" aria-labelledby="t-guide" hidden>
+      <h2 data-i18n="guide_title">NYC sorting guide, A–Z</h2>
+      <p class="muted" data-i18n="guide_sub">Instant answers for common items. Works offline, no AI needed.</p>
+      <div class="search-bar" role="search">
+        <label for="guideSearch" class="sr-only" data-i18n="guide_placeholder">Search items</label>
+        <input id="guideSearch" type="search" autocomplete="off" data-i18n-placeholder="guide_placeholder" />
+      </div>
+      <div id="guideFilters" class="chips" role="group" data-i18n-label="guide_filter"></div>
+      <p id="guideCount" class="muted small" aria-hidden="true"></p>
+      <ul id="guideList" class="guide-list"></ul>
+    </section>
+
+    <!-- NEAR ME -->
+    <section id="tab-local" role="tabpanel" aria-labelledby="t-local" hidden>
+      <h2 data-i18n="local_title">Drop-offs & pickup days near you</h2>
+      <div class="loc-bar card">
+        <button id="useLocationBtn" type="button" class="btn primary"><span aria-hidden="true">📍</span> <span data-i18n="use_location">Use my location</span></button>
+        <form id="addressForm" class="search-bar">
+          <label for="addressInput" class="sr-only" data-i18n="address_placeholder">Address</label>
+          <input id="addressInput" type="text" autocomplete="street-address" data-i18n-placeholder="address_placeholder" />
+          <button class="btn" type="submit" data-i18n="go">Go</button>
+        </form>
+        <p class="muted small"><span aria-hidden="true">🏠</span> <span id="locLabel" data-i18n="no_location">No location set yet</span></p>
+      </div>
+
+      <section class="card pad" aria-labelledby="schedHeading">
+        <div class="row-between">
+          <h3 id="schedHeading"><span aria-hidden="true">📅</span> <span data-i18n="sched_title">Your DSNY pickup days</span></h3>
+          <button id="icsBtn" type="button" class="btn small hidden"><span aria-hidden="true">🔔</span> <span data-i18n="ics_btn">Add reminders to calendar</span></button>
+        </div>
+        <div id="schedule"><p class="muted" data-i18n="local_need_location">Set your location to see this.</p></div>
+      </section>
+
+      <section class="card pad" aria-labelledby="sitesHeading">
+        <h3 id="sitesHeading"><span aria-hidden="true">🗺️</span> <span data-i18n="sites_title">Nearest drop-off sites</span></h3>
+        <div id="siteTypes" class="chips" role="group" data-i18n-label="sites_title"></div>
+        <div id="map" class="map" role="region" data-i18n-label="map_label"></div>
+        <ul id="siteList" class="site-list" aria-live="polite"></ul>
+        <p class="muted small" data-i18n="sites_source">Sites from NYC Open Data (DSNY). Hours change — check before you go.</p>
+      </section>
+    </section>
+
     <!-- ASK -->
     <section id="tab-ask" role="tabpanel" aria-labelledby="t-ask" hidden>
       <h2 data-i18n="ask_title">Ask anything about NYC waste</h2>
@@ -141,6 +186,46 @@
         <div class="stat card"><div class="stat-num" id="statStreak">0</div><div class="stat-label" data-i18n="stat_streak">day streak</div></div>
         <div class="stat card"><div class="stat-num" id="statQuiz">–</div><div class="stat-label" data-i18n="stat_quiz">quiz accuracy</div></div>
       </div>
+      <section class="card pad" aria-labelledby="insightsHeading">
+        <h3 id="insightsHeading"><span aria-hidden="true">📊</span> <span data-i18n="insights_title">Your sorting dashboard</span></h3>
+        <div id="insightsSignedOut">
+          <p class="muted" data-i18n="insights_pitch">Sign in to see your sorting over time, your top items and the ones you find tricky.</p>
+          <button id="insightsSignInBtn" type="button" class="btn primary" data-i18n="sign_in">Sign in</button>
+        </div>
+        <div id="insightsSignedIn" class="hidden">
+          <div id="insightsSummary" class="stats-grid"></div>
+          <h4 data-i18n="last_30_days">Last 30 days</h4>
+          <div id="insightsChart"></div>
+          <h4 data-i18n="where_it_went">Where your items went</h4>
+          <div id="insightsDonut"></div>
+          <div class="two-col">
+            <div><h4 data-i18n="top_items">Most sorted</h4><ol id="topItems" class="mini-list"></ol></div>
+            <div><h4 data-i18n="tricky_items">Tricky for you</h4><ol id="trickyItems" class="mini-list"></ol></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card pad" aria-labelledby="lbHeading">
+        <h3 id="lbHeading"><span aria-hidden="true">🏆</span> <span data-i18n="lb_title">Dorm & team leaderboard</span> <span class="muted small" id="lbMonth"></span></h3>
+        <div id="teamSignedOut">
+          <p class="muted" data-i18n="team_pitch">Sign in and join your dorm or club to compete.</p>
+          <button id="teamSignInBtn" type="button" class="btn primary" data-i18n="sign_in">Sign in</button>
+        </div>
+        <div id="teamSignedIn" class="hidden team-picker">
+          <label for="teamSelect" id="currentTeam"></label>
+          <div class="search-bar">
+            <select id="teamSelect"></select>
+            <button id="leaveTeamBtn" type="button" class="btn ghost small" data-i18n="leave_team">Leave</button>
+          </div>
+          <div id="customTeamRow" class="hidden"><form id="customTeamForm" class="search-bar">
+            <label for="customTeam" class="sr-only" data-i18n="custom_team">Other team</label>
+            <input id="customTeam" type="text" maxlength="40" data-i18n-placeholder="custom_placeholder" />
+            <button class="btn" type="submit" data-i18n="join">Join</button>
+          </form></div>
+        </div>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </section>
+
       <h3 data-i18n="by_bin">By bin</h3>
       <ul id="binBars" class="bin-bars"></ul>
       <h3 data-i18n="community">Everyone using BinWise</h3>
@@ -248,10 +333,37 @@
     </div>
   </dialog>
 
+  <!-- ABOUT -->
+  <dialog id="aboutDialog" class="a11y-dialog about" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-i18n="about_title">How BinWise works</h2>
+      <button id="closeAbout" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+    </div>
+    <ol class="how-steps">
+      <li><strong data-i18n="how1_t">You show it</strong><span data-i18n="how1">Snap a photo, say it, or type it.</span></li>
+      <li><strong data-i18n="how2_t">AI identifies it</strong><span data-i18n="how2">A vision AI model spots every item and splits mixed ones into parts (cup, lid, sleeve).</span></li>
+      <li><strong data-i18n="how3_t">NYC rules decide</strong><span data-i18n="how3">The answer follows the Department of Sanitation's real rules, not generic advice, with prep steps and common mistakes.</span></li>
+      <li><strong data-i18n="how4_t">You act on it</strong><span data-i18n="how4">See the nearest drop-off, your pickup days, and track your impact with your dorm.</span></li>
+    </ol>
+    <h3 data-i18n="privacy_title">Privacy</h3>
+    <ul class="about-list">
+      <li data-i18n="privacy1">Photos are sent to the AI to answer you and are never stored.</li>
+      <li data-i18n="privacy2">Accounts are optional. Signed-in searches save only the text and the answer, and you can delete them anytime.</li>
+      <li data-i18n="privacy3">Passwords are hashed (scrypt); we never see them.</li>
+    </ul>
+    <h3 data-i18n="sources_title">Data sources</h3>
+    <ul class="about-list">
+      <li><a href="https://www.nyc.gov/recycle" target="_blank" rel="noopener">DSNY recycling rules</a></li>
+      <li><a href="https://opendata.cityofnewyork.us/" target="_blank" rel="noopener">NYC Open Data</a>: food scrap, electronics, textile and special waste drop-offs; DSNY collection frequencies</li>
+      <li><a href="https://geosearch.planninglabs.nyc/" target="_blank" rel="noopener">NYC GeoSearch</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li>
+    </ul>
+    <p class="muted small" data-i18n="footer">AI can make mistakes — when in doubt, check nyc.gov/recycle.</p>
+  </dialog>
+
   <footer class="footer">
     <p data-i18n="footer">Rules based on DSNY guidance.</p>
     <p class="credit">Built by <a href="https://www.linkedin.com/in/adityamahajan25" target="_blank" rel="noopener">Aditya Mahajan</a>
-      and <a href="https://www.linkedin.com/in/chaahat-prasad/" target="_blank" rel="noopener">Chaahat Prasad</a> · <a href="https://github.com/adityaya2507/binwise" target="_blank" rel="noopener">Source on GitHub</a> · © 2026</p>
+      and <a href="https://www.linkedin.com/in/chaahat-prasad/" target="_blank" rel="noopener">Chaahat Prasad</a> · <a href="https://github.com/adityaya2507/binwise" target="_blank" rel="noopener">Source on GitHub</a> · <button type="button" id="aboutBtn" class="link-btn inline" data-i18n="about_link">How it works</button> · © 2026</p>
   </footer>
 
   <script type="module" src="/static/js/main.js"></script>

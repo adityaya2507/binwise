@@ -14,6 +14,8 @@ from backend.config import FRONTEND_DIR
 from backend.db import init_db
 from backend.routes.accounts import router as accounts_router
 from backend.routes.api import router as api_router
+from backend.routes.community import router as community_router
+from backend.routes.local import router as local_router
 
 logging.basicConfig(level=logging.INFO)
 
@@ -21,6 +23,8 @@ app = FastAPI(title="BinWise", version="2.0.0")
 init_db()
 app.include_router(api_router)
 app.include_router(accounts_router)
+app.include_router(community_router)
+app.include_router(local_router)
 
 
 @app.get("/", include_in_schema=False)

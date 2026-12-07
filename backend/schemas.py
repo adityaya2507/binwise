@@ -15,6 +15,7 @@ class ClassifyRequest(BaseModel):
     image: str | None = Field(default=None, description="data:image/...;base64,... URL")
     text: str | None = Field(default=None, max_length=MAX_TEXT_CHARS)
     language: str = DEFAULT_LANGUAGE
+    save: bool = True  # False when re-translating a result the user already saw
 
 
 class AskRequest(BaseModel):

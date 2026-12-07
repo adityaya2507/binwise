@@ -278,3 +278,78 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 6
 
 .credit { margin-top: 6px; }
 .credit a { color: var(--brand-2); font-weight: 600; }
+
+/* ===== Shared ===== */
+.pad { padding: 16px 18px; margin: 16px 0; }
+.pad h3 { margin-top: 0; }
+h4 { margin: 16px 0 6px; font-size: .95rem; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chip.active { background: var(--brand-2); border-color: var(--brand-2); color: #fff; }
+.high-contrast .chip.active { color: #000; }
+.link-btn.inline { min-height: 0; padding: 0; font-size: inherit; }
+.find-btn { margin-top: 10px; }
+
+/* ===== Guide ===== */
+.guide-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.guide-item { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: var(--radius-sm);
+  padding: 10px 12px; box-shadow: var(--shadow); border-inline-start: 6px solid var(--bin); }
+.guide-dot { position: relative; overflow: hidden; flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--bin); font-size: 1.1rem; }
+.guide-text { flex: 1; min-width: 0; }
+.guide-name { font-weight: 700; }
+.guide-tip { font-size: .88rem; color: var(--muted); }
+.guide-bin { flex: none; font-size: .78rem; font-weight: 700; color: #fff; background: var(--bin); border-radius: 999px; padding: 3px 10px; }
+.guide-empty { padding: 12px; }
+@media (max-width: 480px) { .guide-bin { display: none; } }
+
+/* ===== Near me ===== */
+.loc-bar { padding: 14px 16px; margin: 12px 0; display: grid; gap: 4px; }
+.loc-bar > .btn { justify-self: start; }
+.map { height: 340px; border-radius: var(--radius-sm); overflow: hidden; margin: 10px 0; background: var(--line); z-index: 1; }
+.site-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--pin); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.site-pin span::first-letter { transform: rotate(45deg); }
+.site-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.site-item { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; }
+.site-main { flex: 1; min-width: 0; display: grid; gap: 2px; text-align: start; background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 4px; }
+.site-name { font-weight: 700; }
+.site-addr, .site-hours { font-size: .84rem; color: var(--muted); }
+.site-side { display: grid; gap: 6px; justify-items: end; }
+.site-dist { font-weight: 800; color: var(--brand-2); white-space: nowrap; }
+.sched-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.sched-row { display: grid; grid-template-columns: 44px 1fr auto; grid-template-areas: "icon label days" "icon next next";
+  align-items: center; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.sched-icon { grid-area: icon; font-size: 1.3rem; }
+.sched-label { grid-area: label; font-weight: 700; }
+.sched-days { grid-area: days; font-weight: 600; }
+.sched-next { grid-area: next; font-size: .84rem; color: var(--muted); }
+
+/* ===== Dashboard ===== */
+.chart { width: 100%; height: 120px; display: block; }
+.chart .bar { fill: var(--brand-2); }
+.chart-axis { display: flex; justify-content: space-between; }
+.donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.donut { width: 120px; height: 120px; border-radius: 50%; position: relative; flex: none;
+  -webkit-mask: radial-gradient(circle, transparent 34px, #000 35px); mask: radial-gradient(circle, transparent 34px, #000 35px); }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: .9rem; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 6px; vertical-align: middle; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+.mini-list { margin: 0; padding-inline-start: 20px; font-size: .92rem; }
+.leaderboard { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.lb-row { display: grid; grid-template-columns: 36px 1fr auto; grid-template-areas: "rank team month" "rank all all";
+  align-items: center; gap: 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.lb-row.mine { border-color: var(--brand-2); background: color-mix(in srgb, var(--brand-2) 8%, var(--card)); }
+.lb-rank { grid-area: rank; font-size: 1.3rem; text-align: center; font-weight: 800; }
+.lb-team { grid-area: team; font-weight: 700; }
+.lb-stat:nth-of-type(3) { grid-area: month; }
+.lb-stat:nth-of-type(4) { grid-area: all; }
+.badge-mini { font-size: .7rem; background: var(--brand-2); color: #fff; border-radius: 999px; padding: 1px 7px; vertical-align: middle; }
+.team-picker label { font-weight: 600; }
+
+/* ===== About ===== */
+.how-steps { padding-inline-start: 22px; display: grid; gap: 10px; }
+.how-steps li strong { display: block; }
+.how-steps li span { color: var(--muted); }
+.about-list { padding-inline-start: 20px; display: grid; gap: 6px; }
+.about-list a { color: var(--brand-2); }

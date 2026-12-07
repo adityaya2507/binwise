@@ -1,6 +1,7 @@
 fastapi>=0.110
 uvicorn[standard]>=0.29
 python-dotenv>=1.0
+httpx>=0.27          # NYC open data (drop-off sites, pickup schedules)
 openai>=1.40        # used for OpenAI and for Gemini's OpenAI-compatible endpoint
 anthropic>=0.40     # used for Claude
 sqlalchemy>=2.0     # accounts + saved history

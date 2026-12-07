@@ -60,7 +60,7 @@ def classify(req: ClassifyRequest, request: Request,
         if len(req.image) > MAX_IMAGE_CHARS:
             raise HTTPException(413, "Image too large.")
     result = dict(ai.classify(req.image, text, req.language))  # copy: never mutate cached answers
-    if user and result.get("items"):
+    if user and req.save and result.get("items"):
         _save_scan(db, user, text, bool(req.image), req.language, result["items"])
         result["saved"] = True
     return result

@@ -65,8 +65,21 @@ MAX_PASSWORD_LENGTH = 128
 MAX_EMAIL_LENGTH = 254
 HISTORY_PAGE_SIZE = 50
 MAX_HISTORY_PER_USER = 1000
+LOCAL_PER_MINUTE = 30                                          # map / schedule lookups per person
 AUTH_PER_MINUTE = 10                                          # sign-in / sign-up attempts per person
 HISTORY_PER_MINUTE = 60
+
+# ---------- teams / leaderboard ----------
+PRESET_TEAMS = [
+    "Brittany Hall", "Founders Hall", "Lipton Hall", "Rubin Hall", "Third North", "University Hall",
+    "Weinstein Hall", "Othmer Hall", "Clark Street", "Gramercy Green", "Lafayette Hall", "Palladium Hall",
+    "Carlyle Court", "Coral Towers", "Alumni Hall", "Broome Street", "Off-campus",
+]
+MIN_TEAM_CHARS = 3
+MAX_TEAM_CHARS = 40
+LEADERBOARD_SIZE = 20
+INSIGHTS_DAYS = 30
+TOP_ITEMS = 8
 
 # ---------- public-traffic protection ----------
 CLASSIFY_PER_MINUTE = int(os.getenv("CLASSIFY_PER_MINUTE", "10"))   # per person

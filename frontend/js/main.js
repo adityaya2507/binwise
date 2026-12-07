@@ -5,7 +5,10 @@ import { settings, saveSettings, applySettings, stopSpeaking, announce } from ".
 import { TEXT_SCALE_STEP, MIN_TEXT_SCALE, MAX_TEXT_SCALE } from "./constants.js";
 import { api } from "./api.js";
 import { $, show } from "./ui.js";
-import { initScan, startVoice, openCamera, readAllResults } from "./scan.js";
+import { initScan, startVoice, openCamera, readAllResults, retranslateResults } from "./scan.js";
+import { initGuide, renderGuide } from "./guide.js";
+import { initLocal, onLocalTabShown, refreshLocalLabels } from "./local.js";
+import { initCommunity, renderCommunity } from "./community.js";
 import { initAsk } from "./ask.js";
 import { initQuiz, renderQuiz } from "./quiz.js";
 import { initImpact, renderImpact } from "./impact.js";
@@ -23,7 +26,8 @@ function selectTab(btn, focus = false) {
     $(b.getAttribute("aria-controls")).hidden = !on;
   });
   if (focus) btn.focus();
-  if (btn.dataset.tab === "impact") renderImpact();
+  if (btn.dataset.tab === "impact") { renderImpact(); renderCommunity(); }
+  if (btn.dataset.tab === "local") onLocalTabShown();
 }
 
 function initTabs() {
@@ -58,6 +62,10 @@ function changeLanguage(code) {
   renderQuiz();
   renderImpact();
   refreshAccountLabels();
+  renderGuide();
+  refreshLocalLabels();
+  if (!$("tab-impact").hidden) renderCommunity();
+  retranslateResults();
   announce(`${t("language")}: ${LANGUAGE_NAMES[code]}`);
 }
 
@@ -98,13 +106,21 @@ function initShortcuts() {
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
     if (e.key === "Escape") stopSpeaking();
-    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open || $("accountDialog").open) return;
+    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open || $("accountDialog").open || $("aboutDialog").open) return;
     const scanTab = document.querySelector("[data-tab=scan]");
     if (e.key === "/") { e.preventDefault(); selectTab(scanTab); $("textInput").focus(); }
     else if (e.key === "c") { selectTab(scanTab); openCamera(); }
     else if (e.key === "v") { selectTab(scanTab); startVoice(); }
     else if (e.key === "r") readAllResults();
   });
+}
+
+// ---------- about ----------
+function initAbout() {
+  const dialog = $("aboutDialog");
+  $("aboutBtn").addEventListener("click", () => dialog.showModal());
+  $("closeAbout").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 }
 
 // ---------- boot ----------
@@ -129,6 +145,10 @@ async function init() {
   initQuiz();
   initImpact();
   initAccount();
+  initGuide();
+  initLocal();
+  initCommunity();
+  initAbout();
   initShortcuts();
   if ("speechSynthesis" in window) speechSynthesis.getVoices(); // warm up voice list
 }
