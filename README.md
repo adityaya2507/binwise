@@ -12,7 +12,7 @@ that will take it.
 
 <p align="center">
   <img src="docs/screenshots/scan.png" width="230" alt="Scan results: a coffee cup split into cup, lid and sleeve, each with its bin">
-  <img src="docs/screenshots/near-me.png" width="230" alt="Near me: DSNY pickup days and a map of the nearest drop-off sites">
+  <img src="docs/screenshots/near-me.jpg" width="420" alt="Near me: DSNY pickup days and a map of the nearest drop-off sites">
   <img src="docs/screenshots/impact.png" width="230" alt="Impact: 30-day chart, where items went and the dorm leaderboard">
 </p>
 

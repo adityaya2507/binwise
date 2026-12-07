@@ -308,7 +308,7 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .map { height: 340px; border-radius: var(--radius-sm); overflow: hidden; margin: 10px 0; background: var(--line); z-index: 1; }
 .site-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
   background: var(--pin); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
-.site-pin span::first-letter { transform: rotate(45deg); }
+.site-pin i { display: block; transform: rotate(45deg); font-style: normal; font-size: 16px; }
 .site-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
 .site-item { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; }
 .site-main { flex: 1; min-width: 0; display: grid; gap: 2px; text-align: start; background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 4px; }

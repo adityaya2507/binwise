@@ -13,6 +13,7 @@ const NYC_CENTER = [40.7128, -74.006];
 const DEFAULT_ZOOM = 11;
 const NEAR_ZOOM = 14;
 const LIST_SIZE = 10;
+const FIT_NEAREST = 3; // zoom the map to you + the 3 closest sites
 const GEO_TIMEOUT_MS = 10000;
 const REMINDER_HOUR = 20; // 8 pm the evening before pickup
 const LOCATION_KEY = "binwise_location_v1";
@@ -76,7 +77,7 @@ function pin(L, type) {
   const st = SITE_TYPES[type];
   return L.divIcon({
     className: "site-pin",
-    html: `<span style="--pin:${st.color}">${st.icon}</span>`,
+    html: `<span style="--pin:${st.color}"><i>${st.icon}</i></span>`,
     iconSize: [34, 34],
     iconAnchor: [17, 34],
     popupAnchor: [0, -30],
@@ -123,7 +124,8 @@ async function loadSites() {
       markersLayer.clearLayers();
       const markers = sites.map((s) => L.marker([s.lat, s.lng], { icon: pin(L, activeType), title: s.name })
         .bindPopup(siteHtml(s)).addTo(markersLayer));
-      const bounds = L.latLngBounds([[here.lat, here.lng], ...sites.slice(0, 5).map((s) => [s.lat, s.lng])]);
+      map.invalidateSize();
+      const bounds = L.latLngBounds([[here.lat, here.lng], ...sites.slice(0, FIT_NEAREST).map((s) => [s.lat, s.lng])]);
       map.fitBounds(bounds, { padding: [30, 30], maxZoom: NEAR_ZOOM });
       $("siteList").querySelectorAll(".site-main").forEach((b) => b.addEventListener("click", () => {
         const m = markers[Number(b.dataset.i)];
@@ -228,8 +230,8 @@ async function setLocation(loc) {
   await ensureMap().catch(() => null);
   if (map && window.L) {
     if (youMarker) youMarker.remove();
-    youMarker = window.L.circleMarker([loc.lat, loc.lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#1764d6", fillOpacity: 1 })
-      .addTo(map).bindTooltip(t("you_are_here"));
+    youMarker = window.L.circleMarker([loc.lat, loc.lng], { radius: 10, color: "#fff", weight: 3, fillColor: "#1764d6", fillOpacity: 1 })
+      .addTo(map).bindTooltip(t("you_are_here"), { permanent: true, direction: "top", offset: [0, -10] });
   }
   loadSites();
   loadSchedule();
@@ -269,7 +271,8 @@ export function showSitesFor(type) {
 
 export async function onLocalTabShown() {
   await ensureMap().catch(() => toast(t("map_failed")));
-  setTimeout(() => map && map.invalidateSize(), 50);
+  await new Promise((r) => requestAnimationFrame(r)); // let the tab become visible before sizing the map
+  if (map) map.invalidateSize();
   if (here) setLocation(here);
   else renderTypeChips();
 }

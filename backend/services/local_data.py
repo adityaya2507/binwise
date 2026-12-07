@@ -27,6 +27,8 @@ GEOSEARCH_URL = "https://geosearch.planninglabs.nyc/v2/search"
 SITES_TTL_SECONDS = 12 * 60 * 60
 SCHEDULE_TTL_SECONDS = 7 * 24 * 60 * 60
 HTTP_TIMEOUT_SECONDS = 15
+HTTP_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 0.6
 SOCRATA_LIMIT = 5000
 ARCGIS_PAGE_SIZE = 2000
 ARCGIS_MAX_PAGES = 10
@@ -64,10 +66,18 @@ def in_nyc(lat: float, lng: float) -> bool:
 
 # ---------- fetchers (each returns normalized site dicts) ----------
 def _get_json(url: str, params: dict | None = None):
+    """GET JSON with a couple of quick retries: NYC Open Data often answers 503 on the first try."""
+    last_error = None
     with httpx.Client(timeout=HTTP_TIMEOUT_SECONDS, follow_redirects=True) as client:
-        r = client.get(url, params=params)
-        r.raise_for_status()
-        return r.json()
+        for attempt in range(HTTP_ATTEMPTS):
+            try:
+                r = client.get(url, params=params)
+                r.raise_for_status()
+                return r.json()
+            except (httpx.HTTPError, ValueError) as e:
+                last_error = e
+                time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
+    raise last_error
 
 
 def _site(kind: str, name, address, lat, lng, hours="", notes="", website="") -> dict | None:
