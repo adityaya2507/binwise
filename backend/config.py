@@ -11,9 +11,39 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 STATS_FILE = ROOT_DIR / "community_stats.json"
 
+FORCE_DEMO_MODE = os.getenv("DEMO_MODE", "false").lower() == "true"
+
+# ---------- AI providers ----------
+# Set ONE key. Gemini has a free tier, so it's the default when its key is present.
+PROVIDER_GEMINI = "gemini"
+PROVIDER_CLAUDE = "claude"
+PROVIDER_OPENAI = "openai"
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()
+CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-haiku-5-5")
+CLAUDE_MAX_TOKENS = 2048
+
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-FORCE_DEMO_MODE = os.getenv("DEMO_MODE", "false").lower() == "true"
+
+
+def _pick_provider() -> str | None:
+    forced = os.getenv("AI_PROVIDER", "").strip().lower()
+    keys = {PROVIDER_GEMINI: GEMINI_API_KEY, PROVIDER_CLAUDE: ANTHROPIC_API_KEY, PROVIDER_OPENAI: OPENAI_API_KEY}
+    if forced in keys and keys[forced]:
+        return forced
+    for name, key in keys.items():
+        if key:
+            return name
+    return None
+
+
+AI_PROVIDER = None if FORCE_DEMO_MODE else _pick_provider()
+AI_MODEL = {PROVIDER_GEMINI: GEMINI_MODEL, PROVIDER_CLAUDE: CLAUDE_MODEL, PROVIDER_OPENAI: OPENAI_MODEL}.get(AI_PROVIDER, "demo")
 
 MAX_IMAGE_CHARS = 8_000_000      # ~6 MB base64; the frontend resizes far below this
 MAX_TEXT_CHARS = 500

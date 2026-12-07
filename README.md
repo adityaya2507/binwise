@@ -49,7 +49,7 @@ binwise/
 │   ├── demo.py            # offline fallback answers
 │   ├── routes/api.py      # /api/health, /classify, /ask, /stats
 │   └── services/
-│       ├── ai.py          # OpenAI calls (vision + structured outputs) with fallback
+│       ├── ai.py          # Gemini / Claude / OpenAI calls with demo fallback
 │       └── stats_store.py # community stats (thread-safe JSON store)
 ├── frontend/
 │   ├── index.html
@@ -65,7 +65,7 @@ binwise/
 ```
 
 ## Tech
-FastAPI · OpenAI vision + Structured Outputs · vanilla JS ES modules (no build step) · Web Speech API · Vibration API
+FastAPI · **Gemini (free tier), Claude or OpenAI** vision models with structured JSON output · vanilla JS ES modules (no build step) · Web Speech API · Vibration API
 
 ## Run it
 ```bash
@@ -73,12 +73,23 @@ git clone https://github.com/adityaya2507/binwise.git
 cd binwise
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env        # add your OPENAI_API_KEY
+cp .env.example .env        # add ONE key (Gemini is free, see below)
 uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
 Open http://localhost:8000. No key → demo mode. Tests: `pip install pytest && pytest -q`.
 
 Voice input works best in Chrome/Edge/Safari. Phone camera + vibration need the app served over HTTPS (deploy to Render/Railway) or opened on localhost.
+
+## Getting a free API key
+BinWise works with any one of these. Put the key in `.env`:
+
+| Provider | Cost | Get a key | `.env` line |
+|---|---|---|---|
+| **Google Gemini** (recommended) | Free tier, no card | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | `GEMINI_API_KEY=...` |
+| Claude (Anthropic) | Paid (small signup credit) | [platform.claude.com](https://platform.claude.com) | `ANTHROPIC_API_KEY=...` |
+| OpenAI | Paid (prepaid credits) | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | `OPENAI_API_KEY=...` |
+
+The terminal prints which provider is active on startup, and `/api/health` reports it too.
 
 ## API
 | Method | Path | Body | Returns |

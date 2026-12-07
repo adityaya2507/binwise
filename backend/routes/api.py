@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException
 
-from backend.config import MAX_IMAGE_CHARS, OPENAI_MODEL, SUPPORTED_LANGUAGES
+from backend.config import AI_MODEL, AI_PROVIDER, MAX_IMAGE_CHARS, SUPPORTED_LANGUAGES
 from backend.schemas import AskRequest, ClassifyRequest, ReportRequest
 from backend.services import ai, stats_store
 
@@ -14,7 +14,8 @@ def health():
     return {
         "ok": True,
         "demo_mode": ai.is_demo_mode(),
-        "model": OPENAI_MODEL,
+        "provider": AI_PROVIDER or "demo",
+        "model": AI_MODEL,
         "languages": list(SUPPORTED_LANGUAGES),
     }
 

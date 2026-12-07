@@ -1,15 +1,28 @@
-"""OpenAI calls. Every function falls back to offline demo answers so a live demo never dies."""
+"""AI calls for Gemini (free tier), Claude or OpenAI — whichever key is in .env.
+
+Gemini and OpenAI share the OpenAI SDK (Gemini via its OpenAI-compatible endpoint).
+Claude uses the Anthropic SDK with a forced tool call to get schema-shaped JSON.
+Every function falls back to offline demo answers so a live demo never dies.
+"""
 
 import json
 import logging
+import re
 
 from backend.config import (
+    AI_MODEL,
+    AI_PROVIDER,
+    ANTHROPIC_API_KEY,
     ASK_TEMPERATURE,
     CLASSIFY_TEMPERATURE,
-    FORCE_DEMO_MODE,
+    CLAUDE_MAX_TOKENS,
+    GEMINI_API_KEY,
+    GEMINI_BASE_URL,
     IMAGE_DETAIL,
     OPENAI_API_KEY,
-    OPENAI_MODEL,
+    PROVIDER_CLAUDE,
+    PROVIDER_GEMINI,
+    PROVIDER_OPENAI,
     language_name,
 )
 from backend.demo import demo_answer, demo_classify
@@ -17,45 +30,129 @@ from backend.rules import ASK_SYSTEM_PROMPT, CLASSIFY_SCHEMA, SYSTEM_PROMPT
 
 log = logging.getLogger("binwise.ai")
 
+FALLBACK_NOTICE = "AI service unavailable — showing an offline demo answer."
+CLAUDE_TOOL_NAME = "report_sorting"
+DATA_URL_PATTERN = re.compile(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", re.DOTALL)
+
 _client = None
-if OPENAI_API_KEY and not FORCE_DEMO_MODE:
+if AI_PROVIDER == PROVIDER_CLAUDE:
+    import anthropic
+
+    _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+elif AI_PROVIDER in (PROVIDER_GEMINI, PROVIDER_OPENAI):
     from openai import OpenAI
 
-    _client = OpenAI(api_key=OPENAI_API_KEY)
+    _client = (
+        OpenAI(api_key=GEMINI_API_KEY, base_url=GEMINI_BASE_URL)
+        if AI_PROVIDER == PROVIDER_GEMINI
+        else OpenAI(api_key=OPENAI_API_KEY)
+    )
 
-FALLBACK_NOTICE = "AI service unavailable — showing an offline demo answer."
+log.info("AI provider: %s (model: %s)", AI_PROVIDER or "demo", AI_MODEL)
 
 
 def is_demo_mode() -> bool:
     return _client is None
 
 
+def _instruction(text: str | None, has_image: bool, language: str) -> str:
+    s = f"Write all text in {language_name(language)}. "
+    if text:
+        s += f'The user describes the item(s) as: "{text}". '
+    return s + ("Sort every disposable item in this photo." if has_image else "Sort the described item(s).")
+
+
+def _parse_json(raw: str) -> dict:
+    """Parse model JSON, tolerating ```json fences."""
+    raw = raw.strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`")
+        raw = raw[raw.find("{"):]
+    return json.loads(raw[: raw.rfind("}") + 1])
+
+
+# ---------- OpenAI-compatible (Gemini + OpenAI) ----------
+def _classify_openai_compat(image: str | None, text: str | None, language: str) -> dict:
+    content = [{"type": "text", "text": _instruction(text, bool(image), language)}]
+    if image:
+        content.append({"type": "image_url", "image_url": {"url": image, "detail": IMAGE_DETAIL}})
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": content}]
+    try:
+        response = _client.chat.completions.create(
+            model=AI_MODEL, temperature=CLASSIFY_TEMPERATURE, messages=messages,
+            response_format={"type": "json_schema", "json_schema": CLASSIFY_SCHEMA},
+        )
+    except Exception:
+        # Some models/endpoints don't support strict schemas: ask for plain JSON instead.
+        log.warning("Strict schema rejected, retrying with JSON mode")
+        messages[0]["content"] += "\nReturn ONLY JSON matching this schema:\n" + json.dumps(CLASSIFY_SCHEMA["schema"])
+        response = _client.chat.completions.create(
+            model=AI_MODEL, temperature=CLASSIFY_TEMPERATURE, messages=messages,
+            response_format={"type": "json_object"},
+        )
+    return _parse_json(response.choices[0].message.content)
+
+
+def _ask_openai_compat(messages: list) -> str:
+    response = _client.chat.completions.create(model=AI_MODEL, temperature=ASK_TEMPERATURE, messages=messages)
+    return response.choices[0].message.content.strip()
+
+
+# ---------- Claude ----------
+def _classify_claude(image: str | None, text: str | None, language: str) -> dict:
+    content = []
+    if image:
+        match = DATA_URL_PATTERN.match(image)
+        if not match:
+            raise ValueError("Bad image data URL")
+        content.append({"type": "image", "source": {"type": "base64", "media_type": match.group(1), "data": match.group(2)}})
+    content.append({"type": "text", "text": _instruction(text, bool(image), language)})
+    response = _client.messages.create(
+        model=AI_MODEL,
+        max_tokens=CLAUDE_MAX_TOKENS,
+        temperature=CLASSIFY_TEMPERATURE,
+        system=SYSTEM_PROMPT,
+        tools=[{
+            "name": CLAUDE_TOOL_NAME,
+            "description": "Report how each item should be sorted in NYC.",
+            "input_schema": CLASSIFY_SCHEMA["schema"],
+        }],
+        tool_choice={"type": "tool", "name": CLAUDE_TOOL_NAME},
+        messages=[{"role": "user", "content": content}],
+    )
+    for block in response.content:
+        if block.type == "tool_use":
+            return dict(block.input)
+    raise ValueError("Claude returned no tool call")
+
+
+def _ask_claude(messages: list) -> str:
+    system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+    user = [m for m in messages if m["role"] != "system"]
+    response = _client.messages.create(
+        model=AI_MODEL, max_tokens=CLAUDE_MAX_TOKENS, temperature=ASK_TEMPERATURE, system=system, messages=user,
+    )
+    return "".join(b.text for b in response.content if b.type == "text").strip()
+
+
+# ---------- public ----------
+def _normalize(result: dict) -> dict:
+    result.setdefault("items", [])
+    result.setdefault("needs_better_photo", False)
+    result.setdefault("clarifying_question", "")
+    result.setdefault("scene_description", "")
+    result.setdefault("fun_fact", "")
+    result["demo"] = False
+    return result
+
+
 def classify(image: str | None, text: str | None, language: str) -> dict:
     if _client is None:
         return demo_classify(text, bool(image))
-
-    instruction = f"Write all text in {language_name(language)}. "
-    if text:
-        instruction += f'The user describes the item(s) as: "{text}". '
-    instruction += "Sort every disposable item in this photo." if image else "Sort the described item(s)."
-
-    content = [{"type": "text", "text": instruction}]
-    if image:
-        content.append({"type": "image_url", "image_url": {"url": image, "detail": IMAGE_DETAIL}})
-
     try:
-        response = _client.chat.completions.create(
-            model=OPENAI_MODEL,
-            temperature=CLASSIFY_TEMPERATURE,
-            response_format={"type": "json_schema", "json_schema": CLASSIFY_SCHEMA},
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": content},
-            ],
-        )
-        result = json.loads(response.choices[0].message.content)
-        result["demo"] = False
-        return result
+        if AI_PROVIDER == PROVIDER_CLAUDE:
+            return _normalize(_classify_claude(image, text, language))
+        return _normalize(_classify_openai_compat(image, text, language))
     except Exception:
         log.exception("Classify failed, using demo fallback")
         result = demo_classify(text, bool(image))
@@ -66,17 +163,13 @@ def classify(image: str | None, text: str | None, language: str) -> dict:
 def ask(question: str, context: str, language: str) -> dict:
     if _client is None:
         return {"answer": demo_answer(question), "demo": True}
-
     messages = [{"role": "system", "content": ASK_SYSTEM_PROMPT}]
     if context:
         messages.append({"role": "system", "content": f"Items the user just scanned: {context}"})
     messages.append({"role": "user", "content": f"(Answer in {language_name(language)}) {question}"})
-
     try:
-        response = _client.chat.completions.create(
-            model=OPENAI_MODEL, temperature=ASK_TEMPERATURE, messages=messages
-        )
-        return {"answer": response.choices[0].message.content.strip(), "demo": False}
+        answer = _ask_claude(messages) if AI_PROVIDER == PROVIDER_CLAUDE else _ask_openai_compat(messages)
+        return {"answer": answer, "demo": False}
     except Exception:
         log.exception("Ask failed, using demo fallback")
         return {"answer": demo_answer(question), "demo": True}
