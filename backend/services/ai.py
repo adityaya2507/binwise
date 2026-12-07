@@ -8,16 +8,22 @@ Every function falls back to offline demo answers so a live demo never dies.
 import json
 import logging
 import re
+import time
+
+from openai import APIConnectionError, APITimeoutError
 
 from backend.config import (
+    AI_MAX_RETRIES,
     AI_MODEL,
     AI_PROVIDER,
+    AI_TIMEOUT_SECONDS,
     ANTHROPIC_API_KEY,
     ASK_TEMPERATURE,
     CLASSIFY_TEMPERATURE,
     CLAUDE_MAX_TOKENS,
     GEMINI_API_KEY,
     GEMINI_BASE_URL,
+    GEMINI_REASONING_EFFORT,
     IMAGE_DETAIL,
     OPENAI_API_KEY,
     PROVIDER_CLAUDE,
@@ -40,14 +46,14 @@ _client = None
 if AI_PROVIDER == PROVIDER_CLAUDE:
     import anthropic
 
-    _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+    _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY, timeout=AI_TIMEOUT_SECONDS, max_retries=AI_MAX_RETRIES)
 elif AI_PROVIDER in (PROVIDER_GEMINI, PROVIDER_OPENAI):
     from openai import OpenAI
 
     _client = (
-        OpenAI(api_key=GEMINI_API_KEY, base_url=GEMINI_BASE_URL)
+        OpenAI(api_key=GEMINI_API_KEY, base_url=GEMINI_BASE_URL, timeout=AI_TIMEOUT_SECONDS, max_retries=AI_MAX_RETRIES)
         if AI_PROVIDER == PROVIDER_GEMINI
-        else OpenAI(api_key=OPENAI_API_KEY)
+        else OpenAI(api_key=OPENAI_API_KEY, timeout=AI_TIMEOUT_SECONDS, max_retries=AI_MAX_RETRIES)
     )
 
 log.info("AI provider: %s (model: %s)", AI_PROVIDER or "demo", AI_MODEL)
@@ -74,6 +80,10 @@ def _parse_json(raw: str) -> dict:
 
 
 # ---------- OpenAI-compatible (Gemini + OpenAI) ----------
+def _extra_args() -> dict:
+    return {"reasoning_effort": GEMINI_REASONING_EFFORT} if AI_PROVIDER == PROVIDER_GEMINI and GEMINI_REASONING_EFFORT else {}
+
+
 def _classify_openai_compat(image: str | None, text: str | None, language: str) -> dict:
     content = [{"type": "text", "text": _instruction(text, bool(image), language)}]
     if image:
@@ -82,21 +92,23 @@ def _classify_openai_compat(image: str | None, text: str | None, language: str) 
     try:
         response = _client.chat.completions.create(
             model=AI_MODEL, temperature=CLASSIFY_TEMPERATURE, messages=messages,
-            response_format={"type": "json_schema", "json_schema": CLASSIFY_SCHEMA},
+            response_format={"type": "json_schema", "json_schema": CLASSIFY_SCHEMA}, **_extra_args(),
         )
+    except (APITimeoutError, APIConnectionError):
+        raise  # slow/down: go straight to the fallback instead of doubling the wait
     except Exception:
         # Some models/endpoints don't support strict schemas: ask for plain JSON instead.
         log.warning("Strict schema rejected, retrying with JSON mode")
         messages[0]["content"] += "\nReturn ONLY JSON matching this schema:\n" + json.dumps(CLASSIFY_SCHEMA["schema"])
         response = _client.chat.completions.create(
             model=AI_MODEL, temperature=CLASSIFY_TEMPERATURE, messages=messages,
-            response_format={"type": "json_object"},
+            response_format={"type": "json_object"}, **_extra_args(),
         )
     return _parse_json(response.choices[0].message.content)
 
 
 def _ask_openai_compat(messages: list) -> str:
-    response = _client.chat.completions.create(model=AI_MODEL, temperature=ASK_TEMPERATURE, messages=messages)
+    response = _client.chat.completions.create(model=AI_MODEL, temperature=ASK_TEMPERATURE, messages=messages, **_extra_args())
     return response.choices[0].message.content.strip()
 
 
@@ -159,11 +171,13 @@ def classify(image: str | None, text: str | None, language: str) -> dict:
         result = demo_classify(text, bool(image))
         result["fallback_reason"] = DAILY_LIMIT_NOTICE
         return result
+    started = time.monotonic()
     try:
         if AI_PROVIDER == PROVIDER_CLAUDE:
             result = _normalize(_classify_claude(image, text, language))
         else:
             result = _normalize(_classify_openai_compat(image, text, language))
+        log.info("classify ok in %.1fs (%d items)", time.monotonic() - started, len(result["items"]))
         if result["items"]:
             cache_put(key, result)
         return result
