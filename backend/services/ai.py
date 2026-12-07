@@ -27,10 +27,12 @@ from backend.config import (
 )
 from backend.demo import demo_answer, demo_classify
 from backend.rules import ASK_SYSTEM_PROMPT, CLASSIFY_SCHEMA, SYSTEM_PROMPT
+from backend.services.limits import cache_get, cache_key, cache_put, take_daily_ai_call
 
 log = logging.getLogger("binwise.ai")
 
 FALLBACK_NOTICE = "AI service unavailable — showing an offline demo answer."
+DAILY_LIMIT_NOTICE = "BinWise hit today's free AI limit — showing an offline answer. Try again tomorrow!"
 CLAUDE_TOOL_NAME = "report_sorting"
 DATA_URL_PATTERN = re.compile(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.+)$", re.DOTALL)
 
@@ -149,10 +151,22 @@ def _normalize(result: dict) -> dict:
 def classify(image: str | None, text: str | None, language: str) -> dict:
     if _client is None:
         return demo_classify(text, bool(image))
+    key = cache_key("classify", language, text, image)
+    cached = cache_get(key)
+    if cached:
+        return {**cached, "cached": True}
+    if not take_daily_ai_call():
+        result = demo_classify(text, bool(image))
+        result["fallback_reason"] = DAILY_LIMIT_NOTICE
+        return result
     try:
         if AI_PROVIDER == PROVIDER_CLAUDE:
-            return _normalize(_classify_claude(image, text, language))
-        return _normalize(_classify_openai_compat(image, text, language))
+            result = _normalize(_classify_claude(image, text, language))
+        else:
+            result = _normalize(_classify_openai_compat(image, text, language))
+        if result["items"]:
+            cache_put(key, result)
+        return result
     except Exception:
         log.exception("Classify failed, using demo fallback")
         result = demo_classify(text, bool(image))
@@ -167,9 +181,17 @@ def ask(question: str, context: str, language: str) -> dict:
     if context:
         messages.append({"role": "system", "content": f"Items the user just scanned: {context}"})
     messages.append({"role": "user", "content": f"(Answer in {language_name(language)}) {question}"})
+    key = cache_key("ask", language, question, context)
+    cached = cache_get(key)
+    if cached:
+        return {**cached, "cached": True}
+    if not take_daily_ai_call():
+        return {"answer": DAILY_LIMIT_NOTICE, "demo": True}
     try:
         answer = _ask_claude(messages) if AI_PROVIDER == PROVIDER_CLAUDE else _ask_openai_compat(messages)
-        return {"answer": answer, "demo": False}
+        result = {"answer": answer, "demo": False}
+        cache_put(key, result)
+        return result
     except Exception:
         log.exception("Ask failed, using demo fallback")
         return {"answer": demo_answer(question), "demo": True}

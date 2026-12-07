@@ -54,6 +54,14 @@ IMAGE_DETAIL = "low"             # fast + cheap, plenty for trash photos
 CLASSIFY_TEMPERATURE = 0.2
 ASK_TEMPERATURE = 0.4
 
+# ---------- public-traffic protection ----------
+CLASSIFY_PER_MINUTE = int(os.getenv("CLASSIFY_PER_MINUTE", "10"))   # per person
+ASK_PER_MINUTE = int(os.getenv("ASK_PER_MINUTE", "15"))             # per person
+STATS_PER_MINUTE = 30                                               # per person
+DAILY_AI_LIMIT = int(os.getenv("DAILY_AI_LIMIT", "1000"))           # whole server; then demo answers
+CACHE_MAX_ENTRIES = 2000
+CACHE_TTL_SECONDS = 7 * 24 * 60 * 60
+
 DEFAULT_LANGUAGE = "en"
 # code -> English name the model understands. Covers NYC's most spoken languages (+ Marathi).
 SUPPORTED_LANGUAGES = {

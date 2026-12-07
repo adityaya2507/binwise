@@ -1,10 +1,18 @@
 """JSON API routes."""
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
-from backend.config import AI_MODEL, AI_PROVIDER, MAX_IMAGE_CHARS, SUPPORTED_LANGUAGES
+from backend.config import (
+    AI_MODEL,
+    AI_PROVIDER,
+    ASK_PER_MINUTE,
+    CLASSIFY_PER_MINUTE,
+    MAX_IMAGE_CHARS,
+    STATS_PER_MINUTE,
+    SUPPORTED_LANGUAGES,
+)
 from backend.schemas import AskRequest, ClassifyRequest, ReportRequest
-from backend.services import ai, stats_store
+from backend.services import ai, limits, stats_store
 
 router = APIRouter(prefix="/api")
 
@@ -17,11 +25,13 @@ def health():
         "provider": AI_PROVIDER or "demo",
         "model": AI_MODEL,
         "languages": list(SUPPORTED_LANGUAGES),
+        **limits.daily_usage(),
     }
 
 
 @router.post("/classify")
-def classify(req: ClassifyRequest):
+def classify(req: ClassifyRequest, request: Request):
+    limits.check_rate_limit(request, "classify", CLASSIFY_PER_MINUTE)
     text = (req.text or "").strip() or None
     if not req.image and not text:
         raise HTTPException(400, "Send a photo or describe the item.")
@@ -34,7 +44,8 @@ def classify(req: ClassifyRequest):
 
 
 @router.post("/ask")
-def ask(req: AskRequest):
+def ask(req: AskRequest, request: Request):
+    limits.check_rate_limit(request, "ask", ASK_PER_MINUTE)
     if not req.question.strip():
         raise HTTPException(400, "Ask a question.")
     return ai.ask(req.question.strip(), req.context, req.language)
@@ -46,5 +57,6 @@ def get_stats():
 
 
 @router.post("/stats")
-def report_stats(req: ReportRequest):
+def report_stats(req: ReportRequest, request: Request):
+    limits.check_rate_limit(request, "stats", STATS_PER_MINUTE)
     return stats_store.record(req.bins)

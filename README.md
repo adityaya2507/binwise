@@ -50,6 +50,7 @@ binwise/
 │   ├── routes/api.py      # /api/health, /classify, /ask, /stats
 │   └── services/
 │       ├── ai.py          # Gemini / Claude / OpenAI calls with demo fallback
+│       ├── limits.py      # rate limits, answer cache, daily AI cap
 │       └── stats_store.py # community stats (thread-safe JSON store)
 ├── frontend/
 │   ├── index.html
@@ -61,7 +62,8 @@ binwise/
 │       ├── a11y.js        # speech, captions, vibration, flash, announcements
 │       ├── i18n.js        # 11-language UI strings
 │       ├── state.js  api.js  ui.js  constants.js
-└── tests/test_api.py      # pytest, runs without an API key
+├── tests/                 # pytest suite, runs without an API key
+└── render.yaml            # one-click free deploy
 ```
 
 ## Tech
@@ -90,6 +92,21 @@ BinWise works with any one of these. Put the key in `.env`:
 | OpenAI | Paid (prepaid credits) | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | `OPENAI_API_KEY=...` |
 
 The terminal prints which provider is active on startup, and `/api/health` reports it too.
+
+## Put it online for everyone (free)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/adityaya2507/binwise)
+
+1. Click the button above and sign in to Render with GitHub.
+2. When it asks for `GEMINI_API_KEY`, paste your key, then click **Deploy Blueprint**.
+3. In a few minutes you'll get a public link like `https://binwise.onrender.com`. HTTPS is included, so the phone camera and vibration work.
+
+Free-plan notes: the app sleeps after 15 minutes without visitors, and the first visit after that takes a few seconds to wake it up. Community stats reset when it restarts.
+
+### Built to survive real traffic
+- **Per-person rate limits**: 10 scans and 15 questions per minute per visitor (HTTP 429 with a friendly message after that).
+- **Answer cache**: identical questions and photos are answered from memory for 7 days, so "pizza box" costs one AI call, not hundreds.
+- **Daily AI cap** (`DAILY_AI_LIMIT`, default 1000): protects the free quota; after it, visitors get offline answers instead of errors.
+- **Graceful fallback**: if the AI provider is down or rate-limited, the app keeps working with offline answers.
 
 ## API
 | Method | Path | Body | Returns |

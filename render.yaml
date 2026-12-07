@@ -1,0 +1,16 @@
+# One-click deploy on Render (free plan). Render reads this file when you create a Blueprint.
+services:
+  - type: web
+    name: binwise
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GEMINI_API_KEY
+        sync: false          # Render asks you to paste it; it never goes in the repo
+      - key: DAILY_AI_LIMIT
+        value: "1000"
