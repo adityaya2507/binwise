@@ -275,3 +275,6 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 6
 .danger-zone summary { cursor: pointer; color: #b3261e; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 .danger-btn { background: #b3261e; border-color: #b3261e; color: #fff; }
 #accountInfo .btn.big { width: 100%; }
+
+.credit { margin-top: 6px; }
+.credit a { color: var(--brand-2); font-weight: 600; }
