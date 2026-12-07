@@ -482,9 +482,31 @@ export function t(key, vars = {}) {
   return s;
 }
 
+// Official links that should be clickable wherever they appear in translated text
+const LINKS = [
+  ["nyc.gov/recycle", "https://www.nyc.gov/recycle"],
+  ["DSNY", "https://www.nyc.gov/site/dsny/index.page"],
+];
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Text with the official links turned into real <a> tags (text is escaped first, so it stays safe)
+function linkify(text) {
+  let html = escapeHtml(text);
+  for (const [label, url] of LINKS) {
+    html = html.split(escapeHtml(label)).join(`<a href="${url}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`);
+  }
+  return html;
+}
+
 // Fill every [data-i18n] text and [data-i18n-placeholder] / [data-i18n-label] attribute.
 export function applyTranslations(root = document) {
-  root.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  root.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (el.hasAttribute("data-i18n-links")) el.innerHTML = linkify(t(el.dataset.i18n));
+    else el.textContent = t(el.dataset.i18n);
+  });
   root.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   root.querySelectorAll("[data-i18n-label]").forEach((el) => {
     el.setAttribute("aria-label", t(el.dataset.i18nLabel));
