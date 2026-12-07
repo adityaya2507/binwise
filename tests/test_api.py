@@ -1,8 +1,6 @@
 """Run with: pytest -q   (works without an API key — uses demo mode)."""
 
-import os
 
-os.environ["DEMO_MODE"] = "true"
 
 from fastapi.testclient import TestClient  # noqa: E402
 

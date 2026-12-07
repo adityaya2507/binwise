@@ -5,3 +5,4 @@ __pycache__/
 venv/
 community_stats.json
 .DS_Store
+binwise.db

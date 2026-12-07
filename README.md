@@ -35,6 +35,12 @@ which bin every item goes in, from a photo or a few typed words.
 
 **Motion-sensitive**: reduce-motion setting (also respects the OS setting).
 
+### Accounts & saved history
+- Sign up with email + password to save every search and see it on any device; works fine without an account too.
+- Passwords hashed with **scrypt** + per-user salt; sessions are random 256-bit tokens in **HttpOnly, SameSite** cookies (only a SHA-256 of each token is stored).
+- Login is rate-limited, error messages don't reveal which emails exist, and users only ever see their own history.
+- **Privacy:** photos are never stored, only the text query and the answer. Users can delete single searches, clear all, or delete their account (password required).
+
 ### Languages
 Full interface + AI answers in **11 languages**: English, Español, 中文, Русский, বাংলা, Kreyòl ayisyen, 한국어, العربية (right-to-left layout), Français, हिन्दी, मराठी. Auto-detects the browser language.
 
@@ -45,12 +51,15 @@ binwise/
 │   ├── main.py            # FastAPI app: mounts API + frontend
 │   ├── config.py          # env settings, constants, languages
 │   ├── schemas.py         # request models
+│   ├── db.py              # SQLAlchemy models: users, sessions, scans
 │   ├── rules.py           # NYC rules prompt + strict JSON output schema
 │   ├── demo.py            # offline fallback answers
 │   ├── routes/api.py      # /api/health, /classify, /ask, /stats
+│   ├── routes/accounts.py # sign up/in/out, history, delete account
 │   └── services/
 │       ├── ai.py          # Gemini / Claude / OpenAI calls with demo fallback
 │       ├── limits.py      # rate limits, answer cache, daily AI cap
+│       ├── auth.py        # scrypt passwords, session cookies
 │       └── stats_store.py # community stats (thread-safe JSON store)
 ├── frontend/
 │   ├── index.html
@@ -58,7 +67,7 @@ binwise/
 │   └── js/
 │       ├── main.js        # boot, tabs, settings dialog, shortcuts
 │       ├── scan.js        # photo/voice/text → results
-│       ├── ask.js  quiz.js  impact.js
+│       ├── ask.js  quiz.js  impact.js  account.js
 │       ├── a11y.js        # speech, captions, vibration, flash, announcements
 │       ├── i18n.js        # 11-language UI strings
 │       ├── state.js  api.js  ui.js  constants.js
@@ -100,7 +109,7 @@ The terminal prints which provider is active on startup, and `/api/health` repor
 2. When it asks for `GEMINI_API_KEY`, paste your key, then click **Deploy Blueprint**.
 3. In a few minutes you'll get a public link like `https://binwise.onrender.com`. HTTPS is included, so the phone camera and vibration work.
 
-Free-plan notes: the app sleeps after 15 minutes without visitors, and the first visit after that takes a few seconds to wake it up. Community stats reset when it restarts.
+Free-plan notes: the app sleeps after 15 minutes without visitors, and the first visit after that takes a few seconds to wake it up. Community stats reset when it restarts. Accounts and saved history live in the free Render Postgres database the Blueprint creates. Render's free databases expire after a while (check your dashboard), so upgrade it or point `DATABASE_URL` at another Postgres (e.g. Supabase or Neon free tiers) to keep data long-term.
 
 ### Built to survive real traffic
 - **Per-person rate limits**: 10 scans and 15 questions per minute per visitor (HTTP 429 with a friendly message after that).
@@ -115,6 +124,10 @@ Free-plan notes: the app sleeps after 15 minutes without visitors, and the first
 | POST | `/api/classify` | `{image?: dataURL, text?: string, language}` | items with bin, reason, prep steps, confidence |
 | POST | `/api/ask` | `{question, context?, language}` | `{answer}` |
 | GET/POST | `/api/stats` | `{bins: [...]}` | community totals |
+| POST | `/api/auth/signup` · `/login` · `/logout` | `{email, password}` | sets session cookie |
+| GET | `/api/auth/me` | – | current user or null |
+| GET / DELETE | `/api/history` · `/api/history/{id}` | – | your saved searches |
+| DELETE | `/api/account` | `{password}` | deletes account + history |
 
 `/api/classify` also returns `scene_description` (for blind users) and `fun_fact`.
 

@@ -27,9 +27,14 @@
         <span class="brand-name">BinWise</span>
         <span id="modeBadge" class="badge hidden" data-i18n="demo">Demo mode</span>
       </div>
+      <div class="hero-actions">
+      <button id="accountBtn" class="pill-btn" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">👤</span> <span id="accountBtnText" class="pill-text">Sign in</span>
+      </button>
       <button id="a11yBtn" class="pill-btn" type="button" aria-haspopup="dialog" data-i18n-label="a11y_btn">
         <span aria-hidden="true">♿ 🌐</span> <span class="pill-text" data-i18n="a11y_btn">Accessibility & language</span>
       </button>
+      </div>
     </div>
     <h1 class="hero-title" data-i18n="hero_title">Not sure which bin?</h1>
     <p class="hero-sub" data-i18n="hero_sub">Point your camera, say it out loud, or type it.</p>
@@ -143,6 +148,22 @@
         <div class="stat card"><div class="stat-num" id="commItems">0</div><div class="stat-label" data-i18n="stat_items">items sorted</div></div>
         <div class="stat card"><div class="stat-num" id="commScans">0</div><div class="stat-label" data-i18n="stat_scans">scans</div></div>
       </div>
+      <section class="saved card" aria-labelledby="savedHeading">
+        <h3 id="savedHeading"><span aria-hidden="true">☁️</span> <span data-i18n="saved_title">Saved searches</span></h3>
+        <div id="savedSignedOut">
+          <p class="muted" data-i18n="saved_pitch">Sign in to save every search and see it on any device.</p>
+          <button id="savedSignInBtn" type="button" class="btn primary" data-i18n="sign_in">Sign in</button>
+        </div>
+        <div id="savedSignedIn" class="hidden">
+          <div class="saved-head">
+            <span><strong id="savedCount">0</strong> <span data-i18n="total_saved">saved</span></span>
+            <button id="clearHistoryBtn" type="button" class="btn ghost small" data-i18n="clear_all">Clear all</button>
+          </div>
+          <ul id="savedHistory" class="saved-list"></ul>
+          <p class="muted small" data-i18n="privacy_note">We save what you searched and the answer — never your photos.</p>
+        </div>
+      </section>
+
       <h3 data-i18n="recent">Recent scans</h3>
       <ul id="history" class="history"></ul>
       <button id="resetBtn" type="button" class="btn ghost small" data-i18n="reset">Reset my stats</button>
@@ -189,6 +210,42 @@
       <li><kbd>R</kbd> <span data-i18n="sc_read">read result aloud</span></li>
       <li><kbd>Esc</kbd> ⏹</li>
     </ul>
+  </dialog>
+
+  <!-- ACCOUNT -->
+  <dialog id="accountDialog" class="a11y-dialog" aria-labelledby="authTitle">
+    <div class="dialog-head">
+      <h2 id="authTitle" data-i18n="sign_in">Sign in</h2>
+      <button id="closeAccount" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+    </div>
+    <p id="authError" class="error hidden" role="alert"></p>
+
+    <div id="authForms">
+      <p class="muted" data-i18n="saved_pitch">Sign in to save every search and see it on any device.</p>
+      <form id="authForm" class="auth-form">
+        <label for="authEmail" data-i18n="email">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required maxlength="254" />
+        <label for="authPassword" data-i18n="password">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" aria-describedby="passwordHint" />
+        <p id="passwordHint" class="muted small hidden" data-i18n="password_hint">At least 8 characters.</p>
+        <label class="toggle"><input type="checkbox" id="showPassword" /> <span data-i18n="show_password">Show password</span></label>
+        <button id="authSubmit" class="btn primary big" type="submit" data-i18n="sign_in">Sign in</button>
+      </form>
+      <button id="authSwitch" type="button" class="link-btn" data-i18n="no_account">New here? Create an account</button>
+    </div>
+
+    <div id="accountInfo" class="hidden">
+      <p><span data-i18n="signed_in_as">Signed in as</span> <strong id="accountEmail"></strong></p>
+      <button id="signOutBtn" type="button" class="btn big" data-i18n="sign_out">Sign out</button>
+      <details class="danger-zone">
+        <summary data-i18n="delete_account">Delete my account and history</summary>
+        <form id="deleteForm" class="auth-form">
+          <label for="deletePassword" data-i18n="delete_hint">Type your password to permanently delete your account.</label>
+          <input id="deletePassword" type="password" autocomplete="current-password" required />
+          <button class="btn danger-btn" type="submit" data-i18n="delete_account">Delete my account and history</button>
+        </form>
+      </details>
+    </div>
   </dialog>
 
   <footer class="footer"><p data-i18n="footer">Rules based on DSNY guidance.</p></footer>

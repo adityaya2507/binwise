@@ -250,3 +250,28 @@ kbd { display: inline-block; min-width: 26px; text-align: center; padding: 2px 6
   .bin-bar { grid-template-columns: 110px 1fr 30px; }
   .result-bin { font-size: 1.25rem; }
 }
+
+/* ===== Accounts ===== */
+.hero-actions { display: flex; gap: 8px; }
+.saved { padding: 16px 18px; margin-top: 22px; }
+.saved h3 { margin-top: 0; }
+.saved-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.saved-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; max-height: 420px; overflow-y: auto; }
+.saved-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.saved-main { flex: 1; min-width: 0; }
+.saved-query { font-weight: 700; margin-bottom: 4px; }
+.saved-items { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.mini-pill { font-size: .75rem; color: #fff; background: var(--bin); border-radius: 999px; padding: 2px 8px; }
+.icon-btn.danger { background: transparent; color: var(--ink); }
+.icon-btn.danger:hover { background: #fde4e4; }
+.auth-form { display: grid; gap: 8px; margin: 12px 0; }
+.auth-form label { font-weight: 600; }
+.auth-form input[type=email], .auth-form input[type=password], .auth-form input[type=text] {
+  min-height: 48px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font: inherit; }
+.link-btn { background: none; border: none; color: var(--brand-2); font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: underline; padding: 8px 0; min-height: 44px; }
+.danger-zone { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+.danger-zone summary { cursor: pointer; color: #b3261e; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.danger-btn { background: #b3261e; border-color: #b3261e; color: #fff; }
+#accountInfo .btn.big { width: 100%; }

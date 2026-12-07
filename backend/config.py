@@ -54,6 +54,20 @@ IMAGE_DETAIL = "low"             # fast + cheap, plenty for trash photos
 CLASSIFY_TEMPERATURE = 0.2
 ASK_TEMPERATURE = 0.4
 
+# ---------- accounts + saved history ----------
+# Local default: a SQLite file. On Render: the free Postgres database from render.yaml.
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{ROOT_DIR / 'binwise.db'}")
+SESSION_COOKIE = "binwise_session"
+SESSION_DAYS = 30
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "auto").lower()   # auto = secure when served over HTTPS
+MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
+MAX_EMAIL_LENGTH = 254
+HISTORY_PAGE_SIZE = 50
+MAX_HISTORY_PER_USER = 1000
+AUTH_PER_MINUTE = 10                                          # sign-in / sign-up attempts per person
+HISTORY_PER_MINUTE = 60
+
 # ---------- public-traffic protection ----------
 CLASSIFY_PER_MINUTE = int(os.getenv("CLASSIFY_PER_MINUTE", "10"))   # per person
 ASK_PER_MINUTE = int(os.getenv("ASK_PER_MINUTE", "15"))             # per person

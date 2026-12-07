@@ -5,6 +5,7 @@ import { t } from "./i18n.js";
 import { api } from "./api.js";
 import { state, streak, reset } from "./state.js";
 import { $, escapeHtml, bin, binLabel } from "./ui.js";
+import { renderSavedHistory } from "./account.js";
 
 export async function renderImpact() {
   const diverted = Object.entries(state.byBin).reduce((sum, [b, n]) => sum + (BINS[b]?.diverted ? n : 0), 0);
@@ -28,6 +29,7 @@ export async function renderImpact() {
         <time class="muted" datetime="${new Date(h.t).toISOString()}">${new Date(h.t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</time></li>`).join("")
     : `<li class="muted">${t("no_scans")}</li>`;
 
+  renderSavedHistory();
   try {
     const comm = await api("/api/stats");
     $("commItems").textContent = comm.total_items;

@@ -11,12 +11,16 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import FRONTEND_DIR
+from backend.db import init_db
+from backend.routes.accounts import router as accounts_router
 from backend.routes.api import router as api_router
 
 logging.basicConfig(level=logging.INFO)
 
 app = FastAPI(title="BinWise", version="2.0.0")
+init_db()
 app.include_router(api_router)
+app.include_router(accounts_router)
 
 
 @app.get("/", include_in_schema=False)

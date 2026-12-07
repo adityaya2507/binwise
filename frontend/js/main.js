@@ -9,6 +9,7 @@ import { initScan, startVoice, openCamera, readAllResults } from "./scan.js";
 import { initAsk } from "./ask.js";
 import { initQuiz, renderQuiz } from "./quiz.js";
 import { initImpact, renderImpact } from "./impact.js";
+import { initAccount, refreshAccountLabels } from "./account.js";
 
 const TOGGLES = ["highContrast", "autoRead", "captions", "vibration", "flash", "reduceMotion", "readableFont"];
 
@@ -56,6 +57,7 @@ function changeLanguage(code) {
   applyTranslations();
   renderQuiz();
   renderImpact();
+  refreshAccountLabels();
   announce(`${t("language")}: ${LANGUAGE_NAMES[code]}`);
 }
 
@@ -96,7 +98,7 @@ function initShortcuts() {
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
     if (e.key === "Escape") stopSpeaking();
-    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open) return;
+    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open || $("accountDialog").open) return;
     const scanTab = document.querySelector("[data-tab=scan]");
     if (e.key === "/") { e.preventDefault(); selectTab(scanTab); $("textInput").focus(); }
     else if (e.key === "c") { selectTab(scanTab); openCamera(); }
@@ -126,6 +128,7 @@ async function init() {
   initAsk();
   initQuiz();
   initImpact();
+  initAccount();
   initShortcuts();
   if ("speechSynthesis" in window) speechSynthesis.getVoices(); // warm up voice list
 }

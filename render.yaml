@@ -14,3 +14,13 @@ services:
         sync: false          # Render asks you to paste it; it never goes in the repo
       - key: DAILY_AI_LIMIT
         value: "1000"
+      - key: DATABASE_URL           # accounts + saved history live here (survives restarts)
+        fromDatabase:
+          name: binwise-db
+          property: connectionString
+
+databases:
+  - name: binwise-db
+    plan: free
+    databaseName: binwise
+    user: binwise

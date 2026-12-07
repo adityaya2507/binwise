@@ -81,6 +81,7 @@ export async function classify() {
     const result = await api("/api/classify", { image: currentImage, text: text || null, language: getLanguage() });
     lastResult = result;
     renderResults(result);
+    if (result.saved) toast(`☁️ ${t("saved_to_history")}`);
     if (result.items.length) {
       recordItems(result.items);
       api("/api/stats", { bins: result.items.map((it) => it.bin) }).catch(() => { /* best effort */ });
