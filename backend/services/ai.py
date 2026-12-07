@@ -232,8 +232,29 @@ def _ask_claude(route: Route, messages: list) -> str:
 
 
 # ---------- public ----------
+NOT_COMPOSTABLE = re.compile(r"alumin|foil|metal|steel|\btin\b|glass", re.IGNORECASE)
+SCRAPE_FIRST = "Scrape any food into the brown compost bin first"
+GUARD_REASON = "Metal and glass are never compost in NYC. Empty out the food, then recycle the container."
+
+
+def _apply_rule_guards(items: list) -> list:
+    """Catch model slips that break hard NYC rules (seen with fast models: a dirty foil tray sent to compost)."""
+    for it in items:
+        material = f"{it.get('material', '')} {it.get('name', '')}"
+        if it.get("bin") == "BROWN_COMPOST" and NOT_COMPOSTABLE.search(material) and "food" not in str(it.get("material", "")).lower():
+            it["bin"] = "BLUE_RECYCLING"
+            it["reason"] = GUARD_REASON
+            steps = list(it.get("prep_steps") or [])
+            if SCRAPE_FIRST not in steps:
+                steps.insert(0, SCRAPE_FIRST)
+            it["prep_steps"] = steps
+            it["confidence"] = min(float(it.get("confidence") or 1), 0.8)
+    return items
+
+
 def _normalize(result: dict) -> dict:
     result.setdefault("items", [])
+    result["items"] = _apply_rule_guards(result["items"])
     result.setdefault("needs_better_photo", False)
     result.setdefault("clarifying_question", "")
     result.setdefault("scene_description", "")

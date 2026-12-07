@@ -98,3 +98,13 @@ def test_status_hides_keys(monkeypatch):
     use_routes(monkeypatch, ("gemini", "AQ.secret-key-1234", "m", FakeCompat()))
     status = ai.routes_status()[0]
     assert status["key"] == "…1234" and "secret" not in json.dumps(status)
+
+
+def test_guard_moves_dirty_foil_tray_out_of_compost():
+    items = ai._apply_rule_guards([
+        {"name": "Aluminum foil tray", "material": "aluminum", "bin": "BROWN_COMPOST", "confidence": 0.9, "reason": "x", "prep_steps": []},
+        {"name": "Lasagna leftovers", "material": "food", "bin": "BROWN_COMPOST", "confidence": 0.9, "reason": "y", "prep_steps": []},
+        {"name": "Glass jar", "material": "glass", "bin": "BLUE_RECYCLING", "confidence": 0.9, "reason": "z", "prep_steps": []},
+    ])
+    assert [i["bin"] for i in items] == ["BLUE_RECYCLING", "BROWN_COMPOST", "BLUE_RECYCLING"]
+    assert items[0]["prep_steps"][0] == ai.SCRAPE_FIRST

@@ -59,6 +59,9 @@ DONATE_REUSE:
 GENERAL PRINCIPLES:
 - Mixed items: split into parts (e.g. coffee cup = cup → trash, lid → blue, sleeve → green, leftover coffee → pour out).
 - If a container still has food in it, empty it into compost first, then sort the container.
+  The CONTAINER is never compost: report the food and the container as separate items
+  (e.g. "lasagna leftovers" → BROWN_COMPOST, "aluminum foil tray" → BLUE_RECYCLING with prep "scrape food into compost").
+- BROWN_COMPOST never takes metal, glass or plastic of any kind, even if dirty.
 - If something is very dirty with food and can't be rinsed (e.g. greasy pizza box), paper goes to BROWN.
 - When genuinely unsure, say so honestly, give the most likely bin and lower the confidence. Never invent rules.
 - Do not rely on plastic resin numbers; NYC sorts by shape/rigidity.
