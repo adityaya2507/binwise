@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def judge(s: dict, r: dict) -> tuple[bool, bool, bool]:
+    """For one expected item, the AI may also list leftover food as its own item (DSNY: scrape food
+    into compost), so the expected item counts as found if any returned item has an accepted category."""
     items = r.get("items") or []
     cats = [i["c"] for i in items]
     bins = [i["b"] for i in items]
@@ -33,15 +35,18 @@ def judge(s: dict, r: dict) -> tuple[bool, bool, bool]:
         ident = all(c in cats for c in s["accept"] if c not in ("food_soiled_paper",)) and len(items) >= len(s["bins"])
         end = all(b in bins for b in s["bins"])
         return ident, True, end
-    ident = bool(items) and items[0]["c"] in s["accept"]
-    rule = (not ident) or items[0]["b"] in s["bins"]
-    end = bool(items) and items[0]["b"] in s["bins"]
+    match = next((i for i in items if i["c"] in s["accept"]), None)
+    main = match or (items[0] if items else None)
+    ident = match is not None
+    rule = (not ident) or match["b"] in s["bins"]
+    end = main is not None and main["b"] in s["bins"]
     return ident, rule, end
 
 
 def main(path: str) -> None:
     scenarios = {s["id"]: s for s in json.loads((ROOT / "tests/scenarios/scenarios.json").read_text())["scenarios"]}
     results = json.loads(Path(path).read_text())
+    results = results["results"] if isinstance(results, dict) else results
     by_kind = defaultdict(lambda: [0, 0, 0, 0])
     misses, ms, errors, demo = [], [], 0, 0
     for r in results:

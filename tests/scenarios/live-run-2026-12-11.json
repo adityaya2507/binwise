@@ -1,0 +1,3089 @@
+{
+"run": "2026-12-11 live production https://binwise-r55r.onrender.com, /api/classify text only, save=false, Gemini 3.1 Flash-Lite route (3.6 Flash failover). Latency rounded to 0.1 s; soiling not exported for S001-S037.",
+"results": [
+{
+"id": "S001",
+"status": 200,
+"ms": 10200,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S002",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S003",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear"
+}
+]
+},
+{
+"id": "S004",
+"status": 200,
+"ms": 3500,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S005",
+"status": 200,
+"ms": 3800,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear"
+},
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S006",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S007",
+"status": 200,
+"ms": 4800,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S008",
+"status": 200,
+"ms": 1200,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S009",
+"status": 200,
+"ms": 4800,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S010",
+"status": 200,
+"ms": 5500,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S011",
+"status": 200,
+"ms": 2300,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S012",
+"status": 200,
+"ms": 3400,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S013",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "paper_cup",
+"b": "GREEN_PAPER",
+"u": "clear"
+}
+]
+},
+{
+"id": "S014",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S015",
+"status": 200,
+"ms": 3800,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear"
+}
+]
+},
+{
+"id": "S016",
+"status": 200,
+"ms": 2800,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear"
+}
+]
+},
+{
+"id": "S017",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S018",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S019",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S020",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S021",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S022",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "plastic_tube_pouch",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S023",
+"status": 200,
+"ms": 5200,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S024",
+"status": 200,
+"ms": 8900,
+"demo": false,
+"items": [
+{
+"c": "ice_cream_tub",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S025",
+"status": 200,
+"ms": 4400,
+"demo": false,
+"items": [
+{
+"c": "wax_paper",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S026",
+"status": 200,
+"ms": 2400,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S027",
+"status": 200,
+"ms": 3600,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S028",
+"status": 200,
+"ms": 900,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S029",
+"status": 200,
+"ms": 14700,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S030",
+"status": 200,
+"ms": 2200,
+"demo": false,
+"items": [
+{
+"c": "yard_waste",
+"b": "BROWN_COMPOST",
+"u": "clear"
+}
+]
+},
+{
+"id": "S031",
+"status": 200,
+"ms": 6700,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear"
+}
+]
+},
+{
+"id": "S032",
+"status": 200,
+"ms": 7400,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear"
+}
+]
+},
+{
+"id": "S033",
+"status": 200,
+"ms": 5400,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear"
+}
+]
+},
+{
+"id": "S034",
+"status": 200,
+"ms": 3400,
+"demo": false,
+"items": [
+{
+"c": "large_appliance_refrigerant",
+"b": "SPECIAL_DROPOFF",
+"u": "clear"
+}
+]
+},
+{
+"id": "S035",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "battery_alkaline",
+"b": "TRASH",
+"u": "clear"
+}
+]
+},
+{
+"id": "S036",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear"
+}
+]
+},
+{
+"id": "S037",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "car_battery",
+"b": "SPECIAL_DROPOFF",
+"u": "clear"
+}
+]
+},
+{
+"id": "S038",
+"status": 200,
+"ms": 17200,
+"demo": false,
+"items": [
+{
+"c": "paint",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S039",
+"status": 200,
+"ms": 5300,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S040",
+"status": 200,
+"ms": 6500,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S041",
+"status": 200,
+"ms": 5400,
+"demo": false,
+"items": [
+{
+"c": "medication",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S042",
+"status": 200,
+"ms": 900,
+"demo": false,
+"items": [
+{
+"c": "sharps_medical",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S043",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S044",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S045",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "mattress",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S046",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "furniture",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S047",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S048",
+"status": 200,
+"ms": 6900,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S049",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "hygiene",
+"b": "TRASH",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S050",
+"status": 200,
+"ms": 900,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S051",
+"status": 200,
+"ms": 5400,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S052",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S053",
+"status": 200,
+"ms": 4800,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S054",
+"status": 200,
+"ms": 6000,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S055",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "unknown",
+"b": "UNKNOWN",
+"u": "unsure",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S056",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S057",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": []
+},
+{
+"id": "S058",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": []
+},
+{
+"id": "S059",
+"status": 200,
+"ms": 1800,
+"demo": false,
+"items": [
+{
+"c": "battery_alkaline",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S060",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S061",
+"status": 200,
+"ms": 4000,
+"demo": false,
+"items": [
+{
+"c": "car_battery",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S062",
+"status": 200,
+"ms": 19000,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S063",
+"status": 200,
+"ms": 1800,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S064",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S065",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S066",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S067",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S068",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "furniture",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S069",
+"status": 200,
+"ms": 1200,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S070",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S071",
+"status": 200,
+"ms": 2300,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S072",
+"status": 200,
+"ms": 18200,
+"demo": false,
+"items": [
+{
+"c": "hygiene",
+"b": "TRASH",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S073",
+"status": 200,
+"ms": 3500,
+"demo": false,
+"items": [
+{
+"c": "ice_cream_tub",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S074",
+"status": 200,
+"ms": 4200,
+"demo": false,
+"items": [
+{
+"c": "large_appliance_refrigerant",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S075",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "mattress",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S076",
+"status": 200,
+"ms": 3900,
+"demo": false,
+"items": [
+{
+"c": "medication",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S077",
+"status": 200,
+"ms": 2100,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S078",
+"status": 200,
+"ms": 11400,
+"demo": false,
+"items": [
+{
+"c": "paint",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S079",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S080",
+"status": 200,
+"ms": 3100,
+"demo": false,
+"items": [
+{
+"c": "paper_cup",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S081",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "plastic_tube_pouch",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S082",
+"status": 200,
+"ms": 3000,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S083",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "rug",
+"b": "TRASH",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S084",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "sharps_medical",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S085",
+"status": 200,
+"ms": 8200,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S086",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S087",
+"status": 200,
+"ms": 1100,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S088",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S089",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S090",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "wax_paper",
+"b": "TRASH",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S091",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "yard_waste",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S092",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "battery_alkaline",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "battery_alkaline",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S093",
+"status": 200,
+"ms": 3400,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S094",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S095",
+"status": 200,
+"ms": 14700,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S096",
+"status": 200,
+"ms": 14100,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S097",
+"status": 200,
+"ms": 15000,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S098",
+"status": 200,
+"ms": 13800,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S099",
+"status": 200,
+"ms": 15000,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S100",
+"status": 200,
+"ms": 14100,
+"demo": false,
+"items": [
+{
+"c": "furniture",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S101",
+"status": 200,
+"ms": 14100,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S102",
+"status": 200,
+"ms": 14100,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S103",
+"status": 200,
+"ms": 14100,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S104",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "likely",
+"s": "unknown"
+},
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S105",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "large_appliance_refrigerant",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S106",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S107",
+"status": 200,
+"ms": 2900,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S108",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "paper_cup",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S109",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "plastic_tube_pouch",
+"b": "TRASH",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S110",
+"status": 200,
+"ms": 2400,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "light"
+}
+]
+},
+{
+"id": "S111",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S112",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S113",
+"status": 200,
+"ms": 3400,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "unsure",
+"s": "none"
+}
+]
+},
+{
+"id": "S114",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S115",
+"status": 200,
+"ms": 1800,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S116",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "wax_paper",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S117",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "yard_waste",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S118",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S119",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S120",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S121",
+"status": 200,
+"ms": 5800,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S122",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S123",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S124",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "likely",
+"s": "light"
+}
+]
+},
+{
+"id": "S125",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S126",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S127",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S128",
+"status": 200,
+"ms": 2300,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S129",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "large_appliance_refrigerant",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S130",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S131",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S132",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "plastic_tube_pouch",
+"b": "TRASH",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S133",
+"status": 200,
+"ms": 2100,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S134",
+"status": 200,
+"ms": 2100,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S135",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S136",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S137",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S138",
+"status": 200,
+"ms": 5900,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "likely",
+"s": "none"
+},
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "none"
+},
+{
+"c": "unknown",
+"b": "UNKNOWN",
+"u": "unsure",
+"s": "none"
+}
+]
+},
+{
+"id": "S139",
+"status": 200,
+"ms": 1200,
+"demo": false,
+"items": [
+{
+"c": "wax_paper",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S140",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "yard_waste",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S141",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S142",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S143",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S144",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S145",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S146",
+"status": 200,
+"ms": 4200,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S147",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S148",
+"status": 200,
+"ms": 4200,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S149",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S150",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S151",
+"status": 200,
+"ms": 2100,
+"demo": false,
+"items": [
+{
+"c": "hygiene",
+"b": "TRASH",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S152",
+"status": 200,
+"ms": 2400,
+"demo": false,
+"items": [
+{
+"c": "large_appliance_refrigerant",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S153",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S154",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S155",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "plastic_tube_pouch",
+"b": "TRASH",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S156",
+"status": 200,
+"ms": 3800,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "light"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "light"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "light"
+},
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S157",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S158",
+"status": 200,
+"ms": 3900,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S159",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S160",
+"status": 200,
+"ms": 4400,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "likely",
+"s": "none"
+},
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S161",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S162",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "yard_waste",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S163",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S164",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S165",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S166",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S167",
+"status": 200,
+"ms": 2200,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S168",
+"status": 200,
+"ms": 2200,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S169",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "food_soiled_paper",
+"b": "BROWN_COMPOST",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S170",
+"status": 200,
+"ms": 2200,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "none"
+}
+]
+},
+{
+"id": "S171",
+"status": 200,
+"ms": 2700,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S172",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S173",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "hygiene",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S174",
+"status": 200,
+"ms": 2200,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S175",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S176",
+"status": 200,
+"ms": 9500,
+"demo": false,
+"items": [
+{
+"c": "plastic_tube_pouch",
+"b": "TRASH",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S177",
+"status": 200,
+"ms": 6200,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "likely",
+"s": "light"
+}
+]
+},
+{
+"id": "S178",
+"status": 200,
+"ms": 1800,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S179",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S180",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S181",
+"status": 200,
+"ms": 1200,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S182",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S183",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "yard_waste",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S184",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "battery_rechargeable",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S185",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S186",
+"status": 200,
+"ms": 2800,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S187",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S188",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S189",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S190",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "likely",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S191",
+"status": 200,
+"ms": 2500,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S192",
+"status": 200,
+"ms": 1700,
+"demo": false,
+"items": [
+{
+"c": "hazardous",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S193",
+"status": 200,
+"ms": 6400,
+"demo": false,
+"items": [
+{
+"c": "hygiene",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S194",
+"status": 200,
+"ms": 3300,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S195",
+"status": 200,
+"ms": 18700,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S196",
+"status": 200,
+"ms": 2800,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S197",
+"status": 200,
+"ms": 1200,
+"demo": false,
+"items": [
+{
+"c": "small_appliance",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S198",
+"status": 200,
+"ms": 1900,
+"demo": false,
+"items": [
+{
+"c": "small_trash_items",
+"b": "TRASH",
+"u": "clear",
+"s": "unknown"
+}
+]
+},
+{
+"id": "S199",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "soft_plastic",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S200",
+"status": 200,
+"ms": 2000,
+"demo": false,
+"items": [
+{
+"c": "tangler",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S201",
+"status": 200,
+"ms": 2400,
+"demo": false,
+"items": [
+{
+"c": "textiles",
+"b": "DONATE_REUSE",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S202",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S203",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "carton",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S204",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "electronics",
+"b": "SPECIAL_DROPOFF",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S205",
+"status": 200,
+"ms": 1300,
+"demo": false,
+"items": [
+{
+"c": "foam",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S206",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "food_scraps",
+"b": "BROWN_COMPOST",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S207",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "cardboard",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S208",
+"status": 200,
+"ms": 1600,
+"demo": false,
+"items": [
+{
+"c": "glass_other",
+"b": "TRASH",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S209",
+"status": 200,
+"ms": 5700,
+"demo": false,
+"items": [
+{
+"c": "glass_bottle_jar",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+},
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S210",
+"status": 200,
+"ms": 1400,
+"demo": false,
+"items": [
+{
+"c": "hygiene",
+"b": "TRASH",
+"u": "clear",
+"s": "heavy"
+}
+]
+},
+{
+"id": "S211",
+"status": 200,
+"ms": 1500,
+"demo": false,
+"items": [
+{
+"c": "metal",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "light"
+}
+]
+},
+{
+"id": "S212",
+"status": 200,
+"ms": 1000,
+"demo": false,
+"items": [
+{
+"c": "paper",
+"b": "GREEN_PAPER",
+"u": "clear",
+"s": "none"
+}
+]
+},
+{
+"id": "S213",
+"status": 200,
+"ms": 1200,
+"demo": false,
+"items": [
+{
+"c": "rigid_plastic",
+"b": "BLUE_RECYCLING",
+"u": "clear",
+"s": "none"
+}
+]
+}
+]
+}

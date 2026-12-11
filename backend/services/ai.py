@@ -11,6 +11,7 @@ Claude uses the Anthropic SDK with a forced tool call to get schema-shaped JSON.
 import json
 import logging
 import re
+from functools import lru_cache
 import threading
 import time
 from dataclasses import dataclass, field
@@ -259,10 +260,45 @@ def _apply_rule_guards(items: list) -> list:
     return items
 
 
+DANGER_RULES = {"hazardous", "paint", "medication", "sharps_medical", "battery_rechargeable", "car_battery",
+                "large_appliance_refrigerant"}
+
+
+@lru_cache
+def _danger_phrases() -> list[tuple[list[str], str]]:
+    """Names of guide items whose verified rule is a dangerous one, as word lists (longest first)."""
+    from backend import assistant  # the guide matcher's normalizer, so both read names the same way
+    out = []
+    for item in assistant.guide()["items"]:
+        if item["rule"] in DANGER_RULES:
+            words = assistant.normalize(item["name"].split(" (")[0]).split()
+            if words:
+                out.append((words, item["rule"]))
+    return sorted(out, key=lambda x: -len(x[0]))
+
+
+def _apply_danger_guard(items: list) -> list:
+    """If the AI names a dangerous item (e.g. 'nail polish bottle') but files it as glass or plastic, the
+    verified rule for that item wins. Seen in the live scenario run: nail polish → blue bin."""
+    from backend import assistant
+    for it in items:
+        if it.get("category") in DANGER_RULES:
+            continue
+        words = assistant.normalize(str(it.get("name", ""))).split()
+        for phrase, rule in _danger_phrases():
+            n = len(phrase)
+            if any(words[i:i + n] == phrase for i in range(len(words) - n + 1)):
+                it["category"] = rule
+                if it.get("certainty") == "clear":
+                    it["certainty"] = "likely"
+                break
+    return items
+
+
 def _normalize(result: dict) -> dict:
     """The AI said what each item is; the verified rules engine decides where it goes."""
     result.setdefault("items", [])
-    result["items"] = [rules_engine.apply(item) for item in _apply_rule_guards(result["items"])]
+    result["items"] = [rules_engine.apply(item) for item in _apply_danger_guard(_apply_rule_guards(result["items"]))]
     questions = [i["question"] for i in result["items"] if i.get("needs_confirmation") and i.get("question")]
     if questions and not result.get("clarifying_question"):
         result["clarifying_question"] = questions[0]
