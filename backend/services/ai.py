@@ -32,6 +32,7 @@ from backend.config import (
     language_name,
 )
 from backend.demo import demo_answer, demo_classify
+from backend import rules_engine
 from backend.rules import ASK_SYSTEM_PROMPT, CLASSIFY_SCHEMA, SYSTEM_PROMPT
 from backend.services.limits import cache_get, cache_key, cache_put, take_daily_ai_call
 
@@ -237,24 +238,35 @@ SCRAPE_FIRST = "Scrape any food into the brown compost bin first"
 GUARD_REASON = "Metal and glass are never compost in NYC. Empty out the food, then recycle the container."
 
 
+COMPOST_CATEGORIES = {"food_scraps", "food_soiled_paper", "yard_waste"}
+GLASS = re.compile(r"glass", re.IGNORECASE)
+
+
 def _apply_rule_guards(items: list) -> list:
-    """Catch model slips that break hard NYC rules (seen with fast models: a dirty foil tray sent to compost)."""
+    """Catch identification slips seen with fast models: a dirty foil tray called 'food scraps'.
+    Metal and glass are never compost; the food on them is its own item."""
     for it in items:
         material = f"{it.get('material', '')} {it.get('name', '')}"
-        if it.get("bin") == "BROWN_COMPOST" and NOT_COMPOSTABLE.search(material) and "food" not in str(it.get("material", "")).lower():
-            it["bin"] = "BLUE_RECYCLING"
-            it["reason"] = GUARD_REASON
-            steps = list(it.get("prep_steps") or [])
+        if it.get("category") in COMPOST_CATEGORIES and NOT_COMPOSTABLE.search(material) \
+                and "food" not in str(it.get("material", "")).lower():
+            it["category"] = "glass_bottle_jar" if GLASS.search(material) else "metal"
+            steps = list(it.get("extra_steps") or [])
             if SCRAPE_FIRST not in steps:
                 steps.insert(0, SCRAPE_FIRST)
-            it["prep_steps"] = steps
-            it["confidence"] = min(float(it.get("confidence") or 1), 0.8)
+            it["extra_steps"] = steps
+            if it.get("certainty") == "clear":
+                it["certainty"] = "likely"
     return items
 
 
 def _normalize(result: dict) -> dict:
+    """The AI said what each item is; the verified rules engine decides where it goes."""
     result.setdefault("items", [])
-    result["items"] = _apply_rule_guards(result["items"])
+    result["items"] = [rules_engine.apply(item) for item in _apply_rule_guards(result["items"])]
+    questions = [i["question"] for i in result["items"] if i.get("needs_confirmation") and i.get("question")]
+    if questions and not result.get("clarifying_question"):
+        result["clarifying_question"] = questions[0]
+    result["fun_fact"] = ""  # not verifiable; no longer shown
     result.setdefault("needs_better_photo", False)
     result.setdefault("clarifying_question", "")
     result.setdefault("scene_description", "")

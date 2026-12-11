@@ -17,6 +17,7 @@ from backend.config import (
 )
 from backend.db import Scan, User, get_db
 from backend.schemas import AskRequest, ClassifyRequest, ReportRequest
+from backend import rules_engine
 from backend.services import ai, limits, stats_store
 from backend.services.auth import optional_user
 
@@ -84,3 +85,23 @@ def get_stats():
 def report_stats(req: ReportRequest, request: Request):
     limits.check_rate_limit(request, "stats", STATS_PER_MINUTE)
     return stats_store.record(req.bins)
+
+
+@router.get("/rules")
+def get_rules():
+    """Every verified rule (for the guide and the material picker), with sources and check dates."""
+    data = rules_engine.load()
+    return {"version": data["version"], "jurisdiction": data["jurisdiction"],
+            "rules": [rules_engine.rule_card(key) | {"examples": rule["examples"]} for key, rule in data["rules"].items()]}
+
+
+@router.post("/decide")
+def decide(body: dict, request: Request):
+    """The rider corrected or confirmed what an item is: the verified rules decide again (no AI call)."""
+    limits.check_rate_limit(request, "decide", CLASSIFY_PER_MINUTE * 4)
+    category = str(body.get("category") or "")[:40]
+    if category not in rules_engine.categories():
+        raise HTTPException(400, "Unknown category.")
+    item = {"name": str(body.get("name") or "Item")[:80], "material": str(body.get("material") or "")[:80],
+            "category": category, "soiled": str(body.get("soiled") or "none"), "certainty": "clear"}
+    return rules_engine.apply(item) | {"corrected": True}

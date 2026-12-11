@@ -27,6 +27,7 @@ export const BINS = {
   GREEN_PAPER:     { color: "#23843a", icon: "📦", pattern: "pat-lines",   vibrate: [80, 60, 80],        diverted: true },
   BROWN_COMPOST:   { color: "#8a5426", icon: "🍂", pattern: "pat-waves",   vibrate: [200],               diverted: true },
   TRASH:           { color: "#383d44", icon: "🗑️", pattern: "pat-none",    vibrate: [300, 100, 300],     diverted: false },
+  UNKNOWN:         { color: "#5f6b66", icon: "?", pattern: "pat-none",    vibrate: [30, 60, 30], diverted: false },
   SPECIAL_DROPOFF: { color: "#c96500", icon: "⚡", pattern: "pat-zigzag",  vibrate: [60, 40, 60, 40, 60], diverted: true },
   DONATE_REUSE:    { color: "#7b3fa0", icon: "💜", pattern: "pat-cross",   vibrate: [120, 80, 120],      diverted: true },
 };
@@ -51,8 +52,17 @@ export const QUIZ_ITEMS = [
   { name: "Lithium-ion battery", emoji: "🔋", bin: "SPECIAL_DROPOFF", why: "Fire hazard — stores that sell them must take them back." },
   { name: "Wearable hoodie", emoji: "🧥", bin: "DONATE_REUSE", why: "Usable clothing should be donated." },
   { name: "Aluminum foil tray", emoji: "🍽️", bin: "BLUE_RECYCLING", why: "Foil wrap and trays are metal — blue bin." },
-  { name: "Plastic shopping bag", emoji: "🛍️", bin: "SPECIAL_DROPOFF", why: "Bags jam machines — use a store take-back bin." },
+  { name: "Plastic shopping bag", emoji: "🛍️", bin: "TRASH", why: "DSNY puts soft plastic in the trash: bags jam the recycling machines." },
   { name: "Junk mail", emoji: "✉️", bin: "GREEN_PAPER", why: "Mail and envelopes (even window ones) go green." },
   { name: "Coffee grounds", emoji: "☕", bin: "BROWN_COMPOST", why: "Grounds and paper filters compost." },
   { name: "Toothpaste tube", emoji: "🪥", bin: "TRASH", why: "Squeeze tubes aren't accepted in NYC recycling." },
+];
+
+// Materials a rider can pick when BinWise isn't sure (or got it wrong). Values are rule categories.
+export const MATERIAL_CHOICES = [
+  ["paper", "Paper"], ["cardboard", "Cardboard"], ["paper_cup", "Paper cup"], ["rigid_plastic", "Hard plastic"],
+  ["soft_plastic", "Plastic bag / film / wrapper"], ["foam", "Foam"], ["metal", "Metal"],
+  ["glass_bottle_jar", "Glass bottle or jar"], ["glass_other", "Other glass / ceramic"], ["carton", "Carton"],
+  ["food_scraps", "Food"], ["food_soiled_paper", "Greasy or food-soiled paper"], ["textiles", "Clothing / fabric"],
+  ["electronics", "Electronics"], ["battery_rechargeable", "Rechargeable battery"], ["battery_alkaline", "AA/AAA battery"],
 ];

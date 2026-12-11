@@ -1,6 +1,6 @@
 // Scan tab: photo / voice / text input → sorted results.
 
-import { MAX_IMAGE_SIDE, JPEG_QUALITY, LOW_CONFIDENCE, QUICK_ITEMS } from "./constants.js";
+import { MAX_IMAGE_SIDE, JPEG_QUALITY, MATERIAL_CHOICES, QUICK_ITEMS } from "./constants.js";
 import { api } from "./api.js";
 import { t, getLanguage } from "./i18n.js";
 import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y.js";
@@ -128,6 +128,48 @@ function siteTypeFor(item) {
   return null;
 }
 
+// What the AI itself said about how sure it is (a label, not an invented percentage).
+function certaintyLine(item) {
+  const key = { clear: "certainty_clear", likely: "certainty_likely", unsure: "certainty_unsure" }[item.certainty];
+  if (!key) return "";
+  return `<p class="certainty ${item.certainty}">${t(key)}</p>`;
+}
+
+// Where the rule comes from and when it was last checked; exceptions behind a disclosure.
+function ruleSource(item) {
+  const r = item.rule;
+  if (!r) return "";
+  const checked = r.verified
+    ? t("rule_checked", { date: new Date(`${r.verified}T12:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) })
+    : t("rule_official_only");
+  const exceptions = r.exceptions?.length
+    ? `<details class="rule-exceptions"><summary>${t("rule_exceptions")}</summary><ul>${r.exceptions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></details>` : "";
+  return `${exceptions}<p class="rule-source">${t("rule_source")}: <a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener">${escapeHtml(r.source_title)}</a> · ${checked}</p>`;
+}
+
+// "Not sure" asks for the material; every answer can be corrected the same way. No AI call.
+function correctionPicker(item, i) {
+  const open = item.bin === "UNKNOWN";
+  const question = open ? `<p class="clarify-q">${escapeHtml(item.question || t("pick_material"))}</p>` : "";
+  const buttons = MATERIAL_CHOICES.map(([value, label]) =>
+    `<button type="button" class="chip" data-fix="${i}" data-category="${value}">${escapeHtml(label)}</button>`).join("");
+  return `<details class="correct" ${open ? "open" : ""}><summary>${t(open ? "pick_material" : "wrong_answer")}</summary>${question}<div class="chips">${buttons}</div></details>`;
+}
+
+async function correctItem(index, category) {
+  const item = lastResult?.items?.[index];
+  if (!item) return;
+  try {
+    const fixed = await api("/api/decide", { category, name: item.name, material: item.material, soiled: item.soiled });
+    lastResult.items[index] = fixed;
+    renderResults(lastResult, { quiet: true });
+    announce(`${fixed.name}: ${binLabel(fixed.bin)}`);
+  } catch (e) {
+    $("notice").textContent = e.message;
+    show($("notice"));
+  }
+}
+
 function spokenSummary(item) {
   const steps = (item.prep_steps || []).join(". ");
   return `${item.name}: ${binLabel(item.bin)}. ${item.reason} ${steps}`.trim();
@@ -153,8 +195,6 @@ function renderResults(result, { quiet = false } = {}) {
 
   const cards = result.items.map((item, i) => {
     const b = bin(item.bin);
-    const conf = Math.round(Math.max(0, Math.min(1, Number(item.confidence) || 0)) * 100);
-    const unsure = conf < LOW_CONFIDENCE;
     const prep = item.prep_steps?.length
       ? `<div class="section-label">${t("prep")}</div>
          <ol class="prep">${item.prep_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : "";
@@ -184,11 +224,9 @@ function renderResults(result, { quiet = false } = {}) {
             ${prep}
             ${mistake}
             ${findBtn}
-            <div class="confidence ${unsure ? "low" : ""}">
-              <span>${t("confidence")}: ${conf}%${unsure ? ` — ${t("unsure")}` : ""}</span>
-              <div class="conf-bar" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${conf}"
-                   aria-label="${t("confidence")}"><div class="conf-fill" style="width:${conf}%"></div></div>
-            </div>
+            ${certaintyLine(item)}
+            ${ruleSource(item)}
+            ${correctionPicker(item, i)}
           </div>
         </article>
       </li>`;
@@ -211,6 +249,9 @@ function renderResults(result, { quiet = false } = {}) {
 
   $("results").querySelectorAll("[data-site]").forEach((btn) => {
     btn.addEventListener("click", () => showSitesFor(btn.dataset.site));
+  });
+  $("results").querySelectorAll("[data-fix]").forEach((btn) => {
+    btn.addEventListener("click", () => correctItem(Number(btn.dataset.fix), btn.dataset.category));
   });
   $("results").querySelectorAll("[data-speak]").forEach((btn) => {
     btn.addEventListener("click", () => speak(spokenSummary(result.items[Number(btn.dataset.speak)])));

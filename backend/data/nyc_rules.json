@@ -1,0 +1,288 @@
+{
+  "jurisdiction": "New York City (DSNY residential rules)",
+  "version": "2026-12-11",
+  "about": "Verified disposal rules. The AI only says what an item is (a category below and how dirty it is); these rules decide the bin. 'verified' is the date the rule was checked against the official source page; null means the rule points to official guidance instead of giving instructions.",
+  "sources": {
+    "mgp": {"title": "DSNY: Metal, Glass, Plastic, and Cartons", "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page"},
+    "paper": {"title": "DSNY: Mixed Paper and Cardboard", "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page"},
+    "compost": {"title": "DSNY: Curbside Composting", "url": "https://www.nyc.gov/compost"},
+    "compost311": {"title": "NYC 311: Curbside composting", "url": "https://portal.311.nyc.gov/article/?kanumber=KA-02030"},
+    "electronics": {"title": "DSNY: Electronics", "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/electronics.page"},
+    "furniture": {"title": "DSNY: Furniture, Mattresses, and Rugs", "url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/furniture-mattresses.page"},
+    "harmful": {"title": "DSNY: Harmful Household Products brochure", "url": "https://www.nyc.gov/assets/dsny/downloads/pdf/promotional-materials/harmful-products-brochure-06310-f.pdf"},
+    "safe": {"title": "DSNY: SAFE Disposal events and Special Waste Drop-Off", "url": "https://www.nyc.gov/safedisposal"},
+    "textiles": {"title": "DSNY: Clothing and textiles", "url": "https://www.nyc.gov/textiles"},
+    "medical311": {"title": "NYC 311: Medical waste (syringes, lancets)", "url": "https://portal.311.nyc.gov/kacategory/?id=311-50"},
+    "howto": {"title": "DSNY: How to Get Rid Of", "url": "https://www.nyc.gov/howtogetridof"}
+  },
+  "rules": {
+    "metal": {
+      "bin": "BLUE_RECYCLING", "title": "Metal", "source": "mgp", "verified": "2026-12-11",
+      "examples": "cans, aluminum foil and foil trays, metal caps and lids, coffee pods, empty aerosol and paint cans, wire hangers, pots and pans, metal hardware",
+      "method": "Recycle with metal, glass, plastic and cartons (blue bin or clear bag).",
+      "prep": ["Empty and rinse it.", "Caps and lids can stay on."],
+      "exceptions": ["Aerosol and paint cans only when empty.", "Cut off cables, wires and cords and put them in the trash."],
+      "mistake": "Throwing foil trays in the trash: they're recyclable once scraped clean."
+    },
+    "glass_bottle_jar": {
+      "bin": "BLUE_RECYCLING", "title": "Glass bottles and jars", "source": "mgp", "verified": "2026-12-11",
+      "examples": "glass bottles and glass jars (only these shapes of glass)",
+      "method": "Recycle with metal, glass, plastic and cartons.",
+      "prep": ["Empty and rinse it.", "Caps and lids can stay on."],
+      "exceptions": ["Only bottles and jars: drinking glasses, mirrors, windows and light bulbs go in the trash."],
+      "mistake": "Recycling drinking glasses or mirrors, which DSNY doesn't accept."
+    },
+    "glass_other": {
+      "bin": "TRASH", "title": "Other glass and ceramics", "source": "mgp", "verified": "2026-12-11",
+      "examples": "drinking glasses, eyeglasses, mirrors, window glass, glass furniture, light bulbs, ceramic or pottery dishes, cups and mugs",
+      "method": "Put it in the trash.",
+      "prep": ["Wrap broken glass so it can't cut anyone."],
+      "exceptions": [],
+      "mistake": "Putting a drinking glass or mug in recycling: only glass bottles and jars are accepted."
+    },
+    "rigid_plastic": {
+      "bin": "BLUE_RECYCLING", "title": "Rigid plastic", "source": "mgp", "verified": "2026-12-11",
+      "examples": "plastic bottles, jugs, jars, tubs, food and drink containers, deli and takeout containers, plastic cups and bowls, caps and lids, toys with batteries removed, rigid packaging, acetate boxes",
+      "method": "Recycle with metal, glass, plastic and cartons. The recycling number doesn't matter.",
+      "prep": ["Empty and rinse it.", "Caps and lids can stay on."],
+      "exceptions": ["Take batteries out of toys first.", "Mostly-plastic furniture and appliances go out on recycling day, with cords cut off and put in the trash."],
+      "mistake": "Checking the recycling number: in NYC rigid plastic is recycled whatever the number."
+    },
+    "carton": {
+      "bin": "BLUE_RECYCLING", "title": "Cartons", "source": "mgp", "verified": "2026-12-11",
+      "examples": "milk, juice and soup cartons, drink boxes, juice boxes",
+      "method": "Recycle with metal, glass and plastic, not with paper.",
+      "prep": ["Empty and rinse it."],
+      "exceptions": [],
+      "mistake": "Putting cartons with paper: they go with metal, glass and plastic."
+    },
+    "soft_plastic": {
+      "bin": "TRASH", "title": "Soft plastic (bags and film)", "source": "mgp", "verified": "2026-12-11",
+      "examples": "plastic bags, plastic film and wrap, bubble wrap, plastic mailing envelopes, candy and snack wrappers, chip bags",
+      "method": "Put it in the trash. DSNY doesn't recycle soft plastic.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Putting plastic bags in the recycling: they jam the sorting machines."
+    },
+    "plastic_tube_pouch": {
+      "bin": "TRASH", "title": "Squeeze tubes and pouches", "source": "mgp", "verified": "2026-12-11",
+      "examples": "toothpaste tubes, squeeze tubes, fruit and food pouches",
+      "method": "Put it in the trash.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Recycling squeeze tubes and pouches, which DSNY lists as not accepted."
+    },
+    "foam": {
+      "bin": "TRASH", "title": "Plastic foam", "source": "mgp", "verified": "2026-12-11",
+      "examples": "Styrofoam cups, plates and containers, foam packaging, packing peanuts",
+      "method": "Put it in the trash.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Recycling foam containers: foam is never accepted."
+    },
+    "ice_cream_tub": {
+      "bin": "TRASH", "title": "Ice cream tubs", "source": "mgp", "verified": "2026-12-11",
+      "examples": "paper ice cream tubs and pints",
+      "method": "Put it in the trash. DSNY lists ice cream tubs as not accepted in either recycling stream.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Putting ice cream tubs with paper or plastic."
+    },
+    "small_trash_items": {
+      "bin": "TRASH", "title": "Items DSNY lists as trash", "source": "mgp", "verified": "2026-12-11",
+      "examples": "condiment packets, markers and crayons, sports balls and bowling balls, CDs, DVDs, cassettes and VHS tapes, wooden items",
+      "method": "Put it in the trash.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": ""
+    },
+    "tangler": {
+      "bin": "TRASH", "title": "Cords, cables and other tanglers", "source": "mgp", "verified": "2026-12-11",
+      "examples": "cables, wires, extension cords, string lights, garden hoses, window blinds",
+      "method": "Put it in the trash. They tangle the recycling machines.",
+      "prep": [],
+      "exceptions": ["If the cable is part of an electronic device, the device is e-waste: see electronics."],
+      "mistake": "Putting cords in recycling."
+    },
+    "hygiene": {
+      "bin": "TRASH", "title": "Hygiene items", "source": "paper", "verified": "2026-12-11",
+      "examples": "diapers, feminine hygiene products, wet wipes, face masks, disposable gloves",
+      "method": "Put it in the trash.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": ""
+    },
+    "paper": {
+      "bin": "GREEN_PAPER", "title": "Mixed paper", "source": "paper", "verified": "2026-12-11",
+      "examples": "newspapers, magazines, white and colored paper, envelopes, wrapping paper, paperback books, notebooks, file folders, paper bags",
+      "method": "Recycle with mixed paper and cardboard (green bin or clear bag).",
+      "prep": ["Keep it clean and dry. Staples are fine."],
+      "exceptions": ["Hardcover books: remove the covers first.", "Notebooks: remove metal or plastic binding.", "Wax paper, parchment paper and soft tissues go in the trash."],
+      "mistake": "Putting cartons with paper: they go with metal, glass and plastic."
+    },
+    "cardboard": {
+      "bin": "GREEN_PAPER", "title": "Cardboard", "source": "paper", "verified": "2026-12-11",
+      "examples": "corrugated cardboard, shipping boxes, shoe boxes, gift boxes, cereal-type boxes, lightly soiled pizza boxes",
+      "method": "Recycle with mixed paper and cardboard.",
+      "prep": ["Flatten it.", "Bundle and tie cardboard with twine and set it next to your bins or bags."],
+      "exceptions": ["Don't use cardboard boxes as recycling bins.", "If it's greasy or has food on it, it goes in compost instead."],
+      "mistake": "Leaving boxes unflattened."
+    },
+    "paper_cup": {
+      "bin": "GREEN_PAPER", "title": "Paper cups", "source": "paper", "verified": "2026-12-11",
+      "examples": "paper coffee and drink cups",
+      "method": "Recycle with mixed paper, if it's empty and dry.",
+      "prep": ["Empty it and let it dry.", "Plastic lids go with metal, glass and plastic."],
+      "exceptions": ["Ice cream tubs are not accepted.", "A foam cup is trash."],
+      "mistake": "Throwing out a paper cup that could be recycled once it's empty and dry."
+    },
+    "wax_paper": {
+      "bin": "TRASH", "title": "Wax and parchment paper", "source": "paper", "verified": "2026-12-11",
+      "examples": "wax paper, parchment paper, candy wrappers",
+      "method": "Put it in the trash.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": ""
+    },
+    "food_soiled_paper": {
+      "bin": "BROWN_COMPOST", "title": "Food-soiled paper", "source": "compost311", "verified": "2026-12-11",
+      "examples": "greasy pizza boxes, greasy uncoated paper plates, used napkins and paper towels, tea bags, coffee filters",
+      "method": "Put it in your compost (brown bin or a labeled bin with a secure lid).",
+      "prep": ["Scrape any food in with it: food scraps are compost too."],
+      "exceptions": ["Coated or foam plates aren't compost.", "Clean paper and cardboard go in paper recycling instead."],
+      "mistake": "Putting a greasy pizza box in paper recycling."
+    },
+    "food_scraps": {
+      "bin": "BROWN_COMPOST", "title": "Food scraps", "source": "compost", "verified": "2026-12-11",
+      "examples": "fruit and vegetables, meat, bones, shells, dairy, cooked and prepared food, bread, coffee grounds",
+      "method": "Put it in your compost. Composting is mandatory for all NYC residents.",
+      "prep": ["Any bag or container is fine for collecting it at home; freezing scraps stops smells."],
+      "exceptions": ["Never metal, glass, plastic or cartons, even if dirty."],
+      "mistake": "Throwing food in the trash: since April 2025 property owners can be fined for it."
+    },
+    "yard_waste": {
+      "bin": "BROWN_COMPOST", "title": "Leaf and yard waste", "source": "compost", "verified": "2026-12-11",
+      "examples": "leaves, plants, flowers, grass, twigs, Christmas trees",
+      "method": "Put it in your compost.",
+      "prep": ["Extra leaves can go out in paper lawn bags or clear plastic bags."],
+      "exceptions": [],
+      "mistake": ""
+    },
+    "electronics": {
+      "bin": "SPECIAL_DROPOFF", "title": "Electronics", "source": "electronics", "verified": "2026-12-11",
+      "examples": "computers, laptops, tablets, phones, TVs, monitors, printers, keyboards, game consoles, e-readers",
+      "method": "Never in trash or recycling: it's illegal. Take it to an e-waste drop-off, a manufacturer take-back program, a community e-waste or SAFE Disposal event, or ecycleNYC if your building has 10+ units.",
+      "prep": ["Wipe your personal data first.", "Take out removable batteries and dispose of them separately."],
+      "exceptions": ["Microwaves, refrigerators, digital cameras and batteries aren't covered by the e-waste law but have their own rules."],
+      "mistake": "Leaving old electronics on the curb: it's illegal in NYC."
+    },
+    "battery_alkaline": {
+      "bin": "TRASH", "title": "Single-use alkaline batteries", "source": "mgp", "verified": "2026-12-11",
+      "examples": "AA, AAA, C, D and 9-volt alkaline batteries",
+      "method": "Trash is allowed: DSNY only requires lithium-ion and other non-alkaline batteries to be disposed of separately. A battery drop-off is better if one is near.",
+      "prep": [],
+      "exceptions": ["Rechargeable and lithium batteries are different: never in the trash."],
+      "mistake": "Putting batteries in recycling."
+    },
+    "battery_rechargeable": {
+      "bin": "SPECIAL_DROPOFF", "title": "Rechargeable and lithium batteries", "source": "harmful", "verified": "2026-12-11",
+      "examples": "lithium-ion, phone and laptop batteries, power banks, vape batteries, rechargeable AA batteries, button and coin batteries",
+      "method": "Never in trash or recycling: fire risk. Bring it to any store that sells rechargeable batteries, or a DSNY Special Waste Drop-Off site.",
+      "prep": ["Tape the terminals before you drop it off."],
+      "exceptions": [],
+      "mistake": "Throwing lithium batteries in the trash, where they start fires in trucks."
+    },
+    "car_battery": {
+      "bin": "SPECIAL_DROPOFF", "title": "Car batteries", "source": "harmful", "verified": "2026-12-11",
+      "examples": "car and other lead-acid batteries",
+      "method": "Return it to a service station or auto supply store, or bring it to a DSNY Special Waste Drop-Off site.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": ""
+    },
+    "paint": {
+      "bin": "SPECIAL_DROPOFF", "title": "Paint", "source": "harmful", "verified": "2026-12-11",
+      "examples": "leftover latex or oil paint",
+      "method": "Bring leftover latex paint to a DSNY Special Waste Drop-Off site. Latex and oil-based paint can also be dried out completely and then put in the trash.",
+      "prep": ["Empty, dry metal paint cans go in metal recycling."],
+      "exceptions": [],
+      "mistake": "Pouring paint down the drain."
+    },
+    "hazardous": {
+      "bin": "SPECIAL_DROPOFF", "title": "Harmful household products", "source": "safe", "verified": "2026-12-11",
+      "examples": "anything labeled hazardous or flammable: lighters, fuel and propane tanks, motor oil, solvents, pesticides, pool chemicals, mercury thermostats, fluorescent and CFL bulbs",
+      "method": "Never in trash or recycling. Bring it to a SAFE Disposal event or a DSNY Special Waste Drop-Off site.",
+      "prep": ["Keep it in its original container with the label."],
+      "exceptions": ["Exchange empty propane tanks at a propane dealer."],
+      "mistake": ""
+    },
+    "medication": {
+      "bin": "SPECIAL_DROPOFF", "title": "Medications", "source": "harmful", "verified": null,
+      "examples": "pills, liquid medicines, inhalers",
+      "method": "Use a pharmacy or other drug take-back site. Check the official guidance for what each site accepts.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Flushing medicines."
+    },
+    "sharps_medical": {
+      "bin": "SPECIAL_DROPOFF", "title": "Needles, syringes and medical waste", "source": "medical311", "verified": null,
+      "examples": "needles, syringes, lancets, sharps containers",
+      "method": "Medical waste and sharps must be disposed of separately. Follow NYC 311's medical-waste guidance: BinWise won't guess at instructions for this.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Putting loose needles in any bin."
+    },
+    "textiles": {
+      "bin": "DONATE_REUSE", "title": "Clothing and textiles", "source": "textiles", "verified": null,
+      "examples": "clothes, shoes, bags, linens, towels, curtains",
+      "method": "Donate it, or use a DSNY textile drop-off bin or a community textile collection event. Check the bin's sign for what it accepts.",
+      "prep": ["Bring it clean and dry, in a bag."],
+      "exceptions": [],
+      "mistake": "Putting clothes in the recycling."
+    },
+    "mattress": {
+      "bin": "TRASH", "title": "Mattresses and box springs", "source": "furniture", "verified": "2026-12-11",
+      "examples": "mattresses, box springs, futons",
+      "method": "Set it out on your trash-only day (not recycling day), sealed in a plastic bag.",
+      "prep": ["Seal it completely in a plastic bag (to stop bed bugs)."],
+      "exceptions": [],
+      "mistake": "Leaving a mattress out unbagged: you can be fined up to $300."
+    },
+    "furniture": {
+      "bin": "TRASH", "title": "Furniture (wood or upholstered)", "source": "furniture", "verified": "2026-12-11",
+      "examples": "wooden tables, chairs and dressers, sofas, upholstered chairs",
+      "method": "Free curbside removal: set large items out on your trash-only day. Donate it first if it still works.",
+      "prep": ["Take apart large items if you can.", "Remove any batteries."],
+      "exceptions": ["Mostly-metal or mostly-plastic furniture goes out on recycling day instead."],
+      "mistake": ""
+    },
+    "rug": {
+      "bin": "TRASH", "title": "Rugs and carpets", "source": "furniture", "verified": "2026-12-11",
+      "examples": "rugs, carpets, carpet pieces",
+      "method": "Roll it up, tie it securely with twine and set it out with the trash.",
+      "prep": ["Roll it up and tie it with twine."],
+      "exceptions": [],
+      "mistake": ""
+    },
+    "small_appliance": {
+      "bin": "BLUE_RECYCLING", "title": "Small appliances (not electronics)", "source": "mgp", "verified": "2026-12-11",
+      "examples": "mostly-metal or mostly-plastic small appliances such as toasters, kettles, fans, irons, microwaves",
+      "method": "Put it out on recycling day.",
+      "prep": ["Cut off the cord and put the cord in the trash.", "Take out any batteries."],
+      "exceptions": ["Computers, TVs, phones and other electronics are e-waste, not recycling."],
+      "mistake": "Leaving the cord on: cords tangle the sorting machines."
+    },
+    "large_appliance_refrigerant": {
+      "bin": "SPECIAL_DROPOFF", "title": "Refrigerators and air conditioners", "source": "howto", "verified": null,
+      "examples": "refrigerators, freezers, air conditioners, dehumidifiers, water coolers",
+      "method": "These must be disposed of separately: they contain refrigerant. Follow DSNY's How to Get Rid Of guidance (or call 311) to arrange it.",
+      "prep": [],
+      "exceptions": [],
+      "mistake": "Putting it out with regular recycling."
+    }
+  },
+  "soiled_overrides": {
+    "cardboard": {"heavy": "food_soiled_paper"},
+    "paper": {"heavy": "food_soiled_paper", "light": "food_soiled_paper"}
+  }
+}

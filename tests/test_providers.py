@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 from backend.services import ai, limits
 
-RESULT = {"items": [{"name": "Can", "material": "metal", "bin": "BLUE_RECYCLING", "confidence": 0.9,
-                     "reason": "Metal.", "prep_steps": [], "common_mistake": ""}],
+RESULT = {"items": [{"name": "Can", "material": "metal", "category": "metal", "soiled": "none",
+                     "certainty": "clear", "question": "", "extra_steps": []}],
           "needs_better_photo": False, "clarifying_question": "", "scene_description": "A can.", "fun_fact": ""}
 
 
@@ -101,10 +101,12 @@ def test_status_hides_keys(monkeypatch):
 
 
 def test_guard_moves_dirty_foil_tray_out_of_compost():
-    items = ai._apply_rule_guards([
-        {"name": "Aluminum foil tray", "material": "aluminum", "bin": "BROWN_COMPOST", "confidence": 0.9, "reason": "x", "prep_steps": []},
-        {"name": "Lasagna leftovers", "material": "food", "bin": "BROWN_COMPOST", "confidence": 0.9, "reason": "y", "prep_steps": []},
-        {"name": "Glass jar", "material": "glass", "bin": "BLUE_RECYCLING", "confidence": 0.9, "reason": "z", "prep_steps": []},
-    ])
+    def item(name, material, category):
+        return {"name": name, "material": material, "category": category, "soiled": "heavy",
+                "certainty": "clear", "question": "", "extra_steps": []}
+    result = ai._normalize({"items": [item("Aluminum foil tray", "aluminum", "food_scraps"),
+                                      item("Lasagna leftovers", "food", "food_scraps"),
+                                      item("Glass jar", "glass", "glass_bottle_jar")]})
+    items = result["items"]
     assert [i["bin"] for i in items] == ["BLUE_RECYCLING", "BROWN_COMPOST", "BLUE_RECYCLING"]
-    assert items[0]["prep_steps"][0] == ai.SCRAPE_FIRST
+    assert ai.SCRAPE_FIRST in items[0]["prep_steps"]

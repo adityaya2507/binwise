@@ -34,8 +34,8 @@ class CountingClient:
 
     def create(self, **kw):
         self.calls += 1
-        content = '{"items":[{"name":"Can","material":"metal","bin":"BLUE_RECYCLING","confidence":0.9,' \
-                  '"reason":"Metal.","prep_steps":[],"common_mistake":""}],"needs_better_photo":false,' \
+        content = '{"items":[{"name":"Can","material":"metal","category":"metal","soiled":"none",' \
+                  '"certainty":"clear","question":"","extra_steps":[]}],"needs_better_photo":false,' \
                   '"clarifying_question":"","scene_description":"","fun_fact":""}'
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
 
