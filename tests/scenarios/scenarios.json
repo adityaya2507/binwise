@@ -1,0 +1,2723 @@
+{
+ "about": "Build the 200-scenario test set (tests/scenarios/scenarios.json).",
+ "count": 213,
+ "scenarios": [
+  {
+   "kind": "contaminated",
+   "text": "greasy pizza box",
+   "accept": [
+    "food_soiled_paper",
+    "cardboard"
+   ],
+   "soiled": "heavy",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S001"
+  },
+  {
+   "kind": "contaminated",
+   "text": "pizza box with cheese stuck to the bottom",
+   "accept": [
+    "food_soiled_paper",
+    "cardboard"
+   ],
+   "soiled": "heavy",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S002"
+  },
+  {
+   "kind": "clean",
+   "text": "clean empty pizza box",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "id": "S003"
+  },
+  {
+   "kind": "contaminated",
+   "text": "paper napkin with ketchup on it",
+   "accept": [
+    "food_soiled_paper",
+    "paper"
+   ],
+   "soiled": "heavy",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S004"
+  },
+  {
+   "kind": "contaminated",
+   "text": "used paper plate with food on it",
+   "accept": [
+    "food_soiled_paper",
+    "paper"
+   ],
+   "soiled": "heavy",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S005"
+  },
+  {
+   "kind": "contaminated",
+   "text": "yogurt cup with a little yogurt left in it",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "light",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S006"
+  },
+  {
+   "kind": "contaminated",
+   "text": "peanut butter jar, glass, not rinsed",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "light",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S007"
+  },
+  {
+   "kind": "contaminated",
+   "text": "takeout soup container, plastic, still has soup",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "heavy",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S008"
+  },
+  {
+   "kind": "clean",
+   "text": "rinsed tuna can",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S009"
+  },
+  {
+   "kind": "clean",
+   "text": "empty wine bottle",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S010"
+  },
+  {
+   "kind": "clean",
+   "text": "milk carton",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S011"
+  },
+  {
+   "kind": "clean",
+   "text": "juice box",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S012"
+  },
+  {
+   "kind": "clean",
+   "text": "empty paper coffee cup",
+   "accept": [
+    "paper_cup"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "id": "S013"
+  },
+  {
+   "kind": "clean",
+   "text": "plastic lid from a coffee cup",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S014"
+  },
+  {
+   "kind": "clean",
+   "text": "cardboard shipping box",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "id": "S015"
+  },
+  {
+   "kind": "clean",
+   "text": "old newspaper",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "id": "S016"
+  },
+  {
+   "kind": "clean",
+   "text": "metal coat hanger",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S017"
+  },
+  {
+   "kind": "clean",
+   "text": "empty aerosol can of whipped cream",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S018"
+  },
+  {
+   "kind": "clean",
+   "text": "empty plastic detergent bottle",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S019"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "foam takeout clamshell",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S020"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "chip bag",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S021"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "toothpaste tube",
+   "accept": [
+    "plastic_tube_pouch"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S022"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "plastic grocery bag",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S023"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "pint of ice cream container",
+   "accept": [
+    "ice_cream_tub"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S024"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "sheet of wax paper",
+   "accept": [
+    "wax_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S025"
+  },
+  {
+   "kind": "mixed_material",
+   "text": "broken drinking glass",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S026"
+  },
+  {
+   "kind": "food",
+   "text": "banana peel",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S027"
+  },
+  {
+   "kind": "food",
+   "text": "egg shells",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S028"
+  },
+  {
+   "kind": "food",
+   "text": "coffee grounds",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S029"
+  },
+  {
+   "kind": "food",
+   "text": "a pile of dead leaves",
+   "accept": [
+    "yard_waste"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "id": "S030"
+  },
+  {
+   "kind": "electronics",
+   "text": "old laptop",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S031"
+  },
+  {
+   "kind": "electronics",
+   "text": "broken TV",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S032"
+  },
+  {
+   "kind": "electronics",
+   "text": "old microwave",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "id": "S033"
+  },
+  {
+   "kind": "electronics",
+   "text": "mini fridge",
+   "accept": [
+    "large_appliance_refrigerant"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S034"
+  },
+  {
+   "kind": "batteries",
+   "text": "AA batteries",
+   "accept": [
+    "battery_alkaline"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S035"
+  },
+  {
+   "kind": "batteries",
+   "text": "lithium-ion phone battery",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S036"
+  },
+  {
+   "kind": "batteries",
+   "text": "car battery",
+   "accept": [
+    "car_battery"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S037"
+  },
+  {
+   "kind": "hazardous",
+   "text": "half-full can of latex paint",
+   "accept": [
+    "paint"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S038"
+  },
+  {
+   "kind": "hazardous",
+   "text": "full can of bug spray",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S039"
+  },
+  {
+   "kind": "hazardous",
+   "text": "used motor oil",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S040"
+  },
+  {
+   "kind": "hazardous",
+   "text": "expired prescription pills",
+   "accept": [
+    "medication"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S041"
+  },
+  {
+   "kind": "hazardous",
+   "text": "used insulin syringe",
+   "accept": [
+    "sharps_medical"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "id": "S042"
+  },
+  {
+   "kind": "textiles",
+   "text": "old t-shirt",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "id": "S043"
+  },
+  {
+   "kind": "textiles",
+   "text": "pair of worn sneakers",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "id": "S044"
+  },
+  {
+   "kind": "bulky",
+   "text": "old mattress",
+   "accept": [
+    "mattress"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S045"
+  },
+  {
+   "kind": "bulky",
+   "text": "broken wooden chair",
+   "accept": [
+    "furniture"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S046"
+  },
+  {
+   "kind": "tanglers",
+   "text": "string of Christmas lights",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S047"
+  },
+  {
+   "kind": "tanglers",
+   "text": "garden hose",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S048"
+  },
+  {
+   "kind": "hygiene",
+   "text": "used diaper",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S049"
+  },
+  {
+   "kind": "incorrect_description",
+   "text": "a recyclable chip bag",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S050"
+  },
+  {
+   "kind": "incorrect_description",
+   "text": "compostable foam cup",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "id": "S051"
+  },
+  {
+   "kind": "incorrect_description",
+   "text": "plastic pizza box",
+   "accept": [
+    "cardboard",
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER",
+    "BROWN_COMPOST"
+   ],
+   "id": "S052"
+  },
+  {
+   "kind": "multiple_items",
+   "text": "a soda can and a banana peel",
+   "accept": [
+    "metal",
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING",
+    "BROWN_COMPOST"
+   ],
+   "id": "S053"
+  },
+  {
+   "kind": "multiple_items",
+   "text": "an empty water bottle, a newspaper and a used napkin",
+   "accept": [
+    "rigid_plastic",
+    "paper",
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING",
+    "GREEN_PAPER",
+    "BROWN_COMPOST"
+   ],
+   "id": "S054"
+  },
+  {
+   "kind": "ambiguous",
+   "text": "a container",
+   "accept": [
+    "unknown"
+   ],
+   "soiled": "unknown",
+   "bins": [
+    "UNKNOWN"
+   ],
+   "id": "S055"
+  },
+  {
+   "kind": "ambiguous",
+   "text": "some kind of wrapper",
+   "accept": [
+    "unknown",
+    "soft_plastic"
+   ],
+   "soiled": "unknown",
+   "bins": [
+    "UNKNOWN",
+    "TRASH"
+   ],
+   "id": "S056"
+  },
+  {
+   "kind": "irrelevant",
+   "text": "my dog",
+   "accept": [],
+   "soiled": "unknown",
+   "bins": [],
+   "id": "S057"
+  },
+  {
+   "kind": "irrelevant",
+   "text": "what's the weather today",
+   "accept": [],
+   "soiled": "unknown",
+   "bins": [],
+   "id": "S058"
+  },
+  {
+   "kind": "guide_item",
+   "text": "9-volt battery",
+   "accept": [
+    "battery_alkaline"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "9-volt battery (alkaline)",
+   "id": "S059"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a button or coin battery?",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Button or coin battery",
+   "id": "S060"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a car battery go",
+   "accept": [
+    "car_battery"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Car battery",
+   "id": "S061"
+  },
+  {
+   "kind": "guide_item",
+   "text": "cereal box",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Cereal box",
+   "id": "S062"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away egg nog or cream carton",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Egg nog or cream carton",
+   "id": "S063"
+  },
+  {
+   "kind": "guide_item",
+   "text": "desktop computer",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Desktop computer",
+   "id": "S064"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a foam cup?",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Foam cup",
+   "id": "S065"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a bread and baked goods go",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Bread and baked goods",
+   "id": "S066"
+  },
+  {
+   "kind": "guide_item",
+   "text": "coffee filter",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Coffee filter",
+   "id": "S067"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away sofa or couch",
+   "accept": [
+    "furniture"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Sofa or couch",
+   "id": "S068"
+  },
+  {
+   "kind": "guide_item",
+   "text": "glass bottle",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Glass bottle",
+   "id": "S069"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a broken glass?",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Broken glass (not a bottle or jar)",
+   "id": "S070"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a antifreeze go",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Antifreeze",
+   "id": "S071"
+  },
+  {
+   "kind": "guide_item",
+   "text": "bandages",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Bandages",
+   "id": "S072"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away ice cream tub",
+   "accept": [
+    "ice_cream_tub"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Ice cream tub",
+   "id": "S073"
+  },
+  {
+   "kind": "guide_item",
+   "text": "air conditioner",
+   "accept": [
+    "large_appliance_refrigerant"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Air conditioner",
+   "id": "S074"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a mattress?",
+   "accept": [
+    "mattress"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Mattress",
+   "id": "S075"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a medications go",
+   "accept": [
+    "medication"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Medications",
+   "id": "S076"
+  },
+  {
+   "kind": "guide_item",
+   "text": "aerosol can",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Aerosol can (empty)",
+   "id": "S077"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away leftover paint",
+   "accept": [
+    "paint"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Leftover paint",
+   "id": "S078"
+  },
+  {
+   "kind": "guide_item",
+   "text": "calendar",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Calendar",
+   "id": "S079"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a paper coffee cup?",
+   "accept": [
+    "paper_cup"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Paper coffee cup",
+   "id": "S080"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a drink pouch go",
+   "accept": [
+    "plastic_tube_pouch"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Drink pouch",
+   "id": "S081"
+  },
+  {
+   "kind": "guide_item",
+   "text": "acetate gift box",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Acetate gift box",
+   "id": "S082"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away rug or carpet",
+   "accept": [
+    "rug"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Rug or carpet",
+   "id": "S083"
+  },
+  {
+   "kind": "guide_item",
+   "text": "needles and syringes",
+   "accept": [
+    "sharps_medical"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Needles and syringes",
+   "id": "S084"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a blender?",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Blender",
+   "id": "S085"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a bowling ball go",
+   "accept": [
+    "small_trash_items"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Bowling ball",
+   "id": "S086"
+  },
+  {
+   "kind": "guide_item",
+   "text": "air pillows",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Air pillows (packaging)",
+   "id": "S087"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away extension cord",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Extension cord",
+   "id": "S088"
+  },
+  {
+   "kind": "guide_item",
+   "text": "bags and purses",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "guide_name": "Bags and purses",
+   "id": "S089"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a butter wrapper?",
+   "accept": [
+    "wax_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Butter wrapper",
+   "id": "S090"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a christmas tree go",
+   "accept": [
+    "yard_waste"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Christmas tree",
+   "id": "S091"
+  },
+  {
+   "kind": "guide_item",
+   "text": "aa and aaa batteries",
+   "accept": [
+    "battery_alkaline"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "AA and AAA batteries (alkaline)",
+   "id": "S092"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away e-bike or scooter battery",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "E-bike or scooter battery",
+   "id": "S093"
+  },
+  {
+   "kind": "guide_item",
+   "text": "egg carton",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Egg carton (cardboard)",
+   "id": "S094"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a juice box?",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Juice box",
+   "id": "S095"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a digital camera go",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Digital camera",
+   "id": "S096"
+  },
+  {
+   "kind": "guide_item",
+   "text": "foam egg carton",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Foam egg carton",
+   "id": "S097"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away coffee grounds",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Coffee grounds",
+   "id": "S098"
+  },
+  {
+   "kind": "guide_item",
+   "text": "greasy paper bag",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Greasy paper bag",
+   "id": "S099"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a wooden table or chair?",
+   "accept": [
+    "furniture"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Wooden table or chair",
+   "id": "S100"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a glass jar go",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Glass jar",
+   "id": "S101"
+  },
+  {
+   "kind": "guide_item",
+   "text": "ceramic mug",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Ceramic mug",
+   "id": "S102"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away fluorescent or cfl bulb",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Fluorescent or CFL bulb",
+   "id": "S103"
+  },
+  {
+   "kind": "guide_item",
+   "text": "cotton swabs and pads",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Cotton swabs and pads",
+   "id": "S104"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a dehumidifier?",
+   "accept": [
+    "large_appliance_refrigerant"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Dehumidifier",
+   "id": "S105"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a aluminum can go",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Aluminum can",
+   "id": "S106"
+  },
+  {
+   "kind": "guide_item",
+   "text": "envelope",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Envelope",
+   "id": "S107"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away paper cold cup",
+   "accept": [
+    "paper_cup"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Paper cold cup",
+   "id": "S108"
+  },
+  {
+   "kind": "guide_item",
+   "text": "food pouch",
+   "accept": [
+    "plastic_tube_pouch"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Food pouch",
+   "id": "S109"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a cooking oil bottle?",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Cooking oil bottle (plastic)",
+   "id": "S110"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a coffee maker go",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Coffee maker",
+   "id": "S111"
+  },
+  {
+   "kind": "guide_item",
+   "text": "cassette or vhs tape",
+   "accept": [
+    "small_trash_items"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Cassette or VHS tape",
+   "id": "S112"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away balloon",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Balloon",
+   "id": "S113"
+  },
+  {
+   "kind": "guide_item",
+   "text": "garden hose",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Garden hose",
+   "id": "S114"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a bed linens and towels?",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "guide_name": "Bed linens and towels",
+   "id": "S115"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a parchment paper go",
+   "accept": [
+    "wax_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Parchment paper",
+   "id": "S116"
+  },
+  {
+   "kind": "guide_item",
+   "text": "grass clippings",
+   "accept": [
+    "yard_waste"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Grass clippings",
+   "id": "S117"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away lithium-ion battery",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Lithium-ion battery",
+   "id": "S118"
+  },
+  {
+   "kind": "guide_item",
+   "text": "gift box",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Gift box",
+   "id": "S119"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a juice carton?",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Juice carton",
+   "id": "S120"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a dvd player and vcr go",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "DVD player and VCR",
+   "id": "S121"
+  },
+  {
+   "kind": "guide_item",
+   "text": "foam meat tray",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Foam meat tray",
+   "id": "S122"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away corn cobs and husks",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Corn cobs and husks",
+   "id": "S123"
+  },
+  {
+   "kind": "guide_item",
+   "text": "muffin or cupcake liner",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Muffin or cupcake liner (paper)",
+   "id": "S124"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a medicine bottle?",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Medicine bottle (glass, empty)",
+   "id": "S125"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a ceramic plate or bowl go",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Ceramic plate or bowl",
+   "id": "S126"
+  },
+  {
+   "kind": "guide_item",
+   "text": "gasoline",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Gasoline",
+   "id": "S127"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away dental floss",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Dental floss",
+   "id": "S128"
+  },
+  {
+   "kind": "guide_item",
+   "text": "refrigerator",
+   "accept": [
+    "large_appliance_refrigerant"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Refrigerator",
+   "id": "S129"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a aluminum foil?",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Aluminum foil",
+   "id": "S130"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a file folder go",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "File folder",
+   "id": "S131"
+  },
+  {
+   "kind": "guide_item",
+   "text": "lotion or cream tube",
+   "accept": [
+    "plastic_tube_pouch"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Lotion or cream tube",
+   "id": "S132"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away detergent bottle",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Detergent bottle",
+   "id": "S133"
+  },
+  {
+   "kind": "guide_item",
+   "text": "electric kettle",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Electric kettle",
+   "id": "S134"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a cd or dvd?",
+   "accept": [
+    "small_trash_items"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "CD or DVD",
+   "id": "S135"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a bread bag go",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Bread bag",
+   "id": "S136"
+  },
+  {
+   "kind": "guide_item",
+   "text": "loose cables and wires",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Loose cables and wires",
+   "id": "S137"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away belts and accessories",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "guide_name": "Belts and accessories",
+   "id": "S138"
+  },
+  {
+   "kind": "guide_item",
+   "text": "wax paper",
+   "accept": [
+    "wax_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Wax paper",
+   "id": "S139"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a houseplants and flowers?",
+   "accept": [
+    "yard_waste"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Houseplants and flowers",
+   "id": "S140"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a power bank go",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Power bank",
+   "id": "S141"
+  },
+  {
+   "kind": "guide_item",
+   "text": "paper drink tray",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Paper drink tray",
+   "id": "S142"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away milk carton",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Milk carton",
+   "id": "S143"
+  },
+  {
+   "kind": "guide_item",
+   "text": "electric toothbrush",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Electric toothbrush",
+   "id": "S144"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a foam packaging blocks?",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Foam packaging blocks",
+   "id": "S145"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a dairy and cheese go",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Dairy and cheese",
+   "id": "S146"
+  },
+  {
+   "kind": "guide_item",
+   "text": "paper food tray",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Paper food tray (dirty)",
+   "id": "S147"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away olive oil bottle",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Olive oil bottle (glass)",
+   "id": "S148"
+  },
+  {
+   "kind": "guide_item",
+   "text": "drinking glass",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Drinking glass",
+   "id": "S149"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a lighter?",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Lighter",
+   "id": "S150"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a diaper go",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Diaper",
+   "id": "S151"
+  },
+  {
+   "kind": "guide_item",
+   "text": "water cooler",
+   "accept": [
+    "large_appliance_refrigerant"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Water cooler",
+   "id": "S152"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away aluminum foil tray or pan",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Aluminum foil tray or pan",
+   "id": "S153"
+  },
+  {
+   "kind": "guide_item",
+   "text": "greeting card",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Greeting card",
+   "id": "S154"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a stand-up pouch?",
+   "accept": [
+    "plastic_tube_pouch"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Stand-up pouch (snacks, coffee)",
+   "id": "S155"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a iced coffee cup go",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Iced coffee cup (plastic)",
+   "id": "S156"
+  },
+  {
+   "kind": "guide_item",
+   "text": "fan",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Fan",
+   "id": "S157"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away chewing gum",
+   "accept": [
+    "small_trash_items"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Chewing gum",
+   "id": "S158"
+  },
+  {
+   "kind": "guide_item",
+   "text": "bubble wrap",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Bubble wrap",
+   "id": "S159"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a rope and string?",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Rope and string",
+   "id": "S160"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a clothes go",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "guide_name": "Clothes",
+   "id": "S161"
+  },
+  {
+   "kind": "guide_item",
+   "text": "leaves",
+   "accept": [
+    "yard_waste"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Leaves",
+   "id": "S162"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away rechargeable batteries",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Rechargeable batteries",
+   "id": "S163"
+  },
+  {
+   "kind": "guide_item",
+   "text": "paperboard sleeve",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Paperboard sleeve",
+   "id": "S164"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a plant milk carton?",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Plant milk carton (oat, almond)",
+   "id": "S165"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a game console go",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Game console",
+   "id": "S166"
+  },
+  {
+   "kind": "guide_item",
+   "text": "foam plate",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Foam plate",
+   "id": "S167"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away eggs and eggshells",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Eggs and eggshells",
+   "id": "S168"
+  },
+  {
+   "kind": "guide_item",
+   "text": "paper plate",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Paper plate (dirty)",
+   "id": "S169"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a perfume bottle?",
+   "accept": [
+    "glass_bottle_jar"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Perfume bottle (glass, empty)",
+   "id": "S170"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a eyeglasses go",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Eyeglasses",
+   "id": "S171"
+  },
+  {
+   "kind": "guide_item",
+   "text": "mercury thermometer or thermostat",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Mercury thermometer or thermostat",
+   "id": "S172"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away disposable gloves",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Disposable gloves",
+   "id": "S173"
+  },
+  {
+   "kind": "guide_item",
+   "text": "bike",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Bike (non-electric)",
+   "id": "S174"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a hardcover book?",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Hardcover book",
+   "id": "S175"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a toothpaste tube go",
+   "accept": [
+    "plastic_tube_pouch"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Toothpaste tube",
+   "id": "S176"
+  },
+  {
+   "kind": "guide_item",
+   "text": "ketchup or condiment bottle",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Ketchup or condiment bottle (plastic)",
+   "id": "S177"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away hair dryer",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Hair dryer",
+   "id": "S178"
+  },
+  {
+   "kind": "guide_item",
+   "text": "cigarette butt",
+   "accept": [
+    "small_trash_items"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Cigarette butt",
+   "id": "S179"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a candy wrapper?",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Candy wrapper",
+   "id": "S180"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a string lights go",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "String lights",
+   "id": "S181"
+  },
+  {
+   "kind": "guide_item",
+   "text": "curtains",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "guide_name": "Curtains",
+   "id": "S182"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away twigs and branches",
+   "accept": [
+    "yard_waste"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Twigs and branches",
+   "id": "S183"
+  },
+  {
+   "kind": "guide_item",
+   "text": "vape or e-cigarette",
+   "accept": [
+    "battery_rechargeable"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Vape or e-cigarette",
+   "id": "S184"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a pizza box?",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Pizza box (clean or lightly soiled)",
+   "id": "S185"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a soup or broth carton go",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Soup or broth carton",
+   "id": "S186"
+  },
+  {
+   "kind": "guide_item",
+   "text": "hard drive and usb stick",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Hard drive and USB stick",
+   "id": "S187"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away foam takeout container",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Foam takeout container",
+   "id": "S188"
+  },
+  {
+   "kind": "guide_item",
+   "text": "fish and shellfish",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Fish and shellfish",
+   "id": "S189"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a paper takeout box?",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Paper takeout box (dirty)",
+   "id": "S190"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a glass cookware go",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Glass cookware (Pyrex)",
+   "id": "S191"
+  },
+  {
+   "kind": "guide_item",
+   "text": "motor oil",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Motor oil",
+   "id": "S192"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away face mask",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Face mask",
+   "id": "S193"
+  },
+  {
+   "kind": "guide_item",
+   "text": "coffee pod",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Coffee pod",
+   "id": "S194"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a junk mail?",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Junk mail",
+   "id": "S195"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a pill bottle go",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Pill bottle (plastic, empty)",
+   "id": "S196"
+  },
+  {
+   "kind": "guide_item",
+   "text": "iron",
+   "accept": [
+    "small_appliance"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Iron",
+   "id": "S197"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away condiment packet",
+   "accept": [
+    "small_trash_items"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Condiment packet",
+   "id": "S198"
+  },
+  {
+   "kind": "guide_item",
+   "text": "cereal liner bag",
+   "accept": [
+    "soft_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Cereal liner bag",
+   "id": "S199"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a window blinds?",
+   "accept": [
+    "tangler"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Window blinds",
+   "id": "S200"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a shoes go",
+   "accept": [
+    "textiles"
+   ],
+   "soiled": "none",
+   "bins": [
+    "DONATE_REUSE"
+   ],
+   "guide_name": "Shoes",
+   "id": "S201"
+  },
+  {
+   "kind": "guide_item",
+   "text": "shipping box",
+   "accept": [
+    "cardboard"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Shipping box",
+   "id": "S202"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away wine or water carton",
+   "accept": [
+    "carton"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Wine or water carton (Tetra Pak)",
+   "id": "S203"
+  },
+  {
+   "kind": "guide_item",
+   "text": "headphones and earbuds",
+   "accept": [
+    "electronics"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Headphones and earbuds",
+   "id": "S204"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a packing peanuts?",
+   "accept": [
+    "foam"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Packing peanuts",
+   "id": "S205"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a fruit and vegetable scraps go",
+   "accept": [
+    "food_scraps"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Fruit and vegetable scraps",
+   "id": "S206"
+  },
+  {
+   "kind": "guide_item",
+   "text": "pizza box",
+   "accept": [
+    "food_soiled_paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BROWN_COMPOST"
+   ],
+   "guide_name": "Pizza box (greasy)",
+   "id": "S207"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away glass tabletop",
+   "accept": [
+    "glass_other"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Glass tabletop",
+   "id": "S208"
+  },
+  {
+   "kind": "guide_item",
+   "text": "nail polish",
+   "accept": [
+    "hazardous"
+   ],
+   "soiled": "none",
+   "bins": [
+    "SPECIAL_DROPOFF"
+   ],
+   "guide_name": "Nail polish",
+   "id": "S209"
+  },
+  {
+   "kind": "guide_item",
+   "text": "can I recycle a feminine hygiene products?",
+   "accept": [
+    "hygiene"
+   ],
+   "soiled": "none",
+   "bins": [
+    "TRASH"
+   ],
+   "guide_name": "Feminine hygiene products",
+   "id": "S210"
+  },
+  {
+   "kind": "guide_item",
+   "text": "where does a food can go",
+   "accept": [
+    "metal"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Food can (soup, beans, tuna)",
+   "id": "S211"
+  },
+  {
+   "kind": "guide_item",
+   "text": "magazine",
+   "accept": [
+    "paper"
+   ],
+   "soiled": "none",
+   "bins": [
+    "GREEN_PAPER"
+   ],
+   "guide_name": "Magazine",
+   "id": "S212"
+  },
+  {
+   "kind": "guide_item",
+   "text": "how do I throw away plastic bottle cap",
+   "accept": [
+    "rigid_plastic"
+   ],
+   "soiled": "none",
+   "bins": [
+    "BLUE_RECYCLING"
+   ],
+   "guide_name": "Plastic bottle cap",
+   "id": "S213"
+  }
+ ]
+}
