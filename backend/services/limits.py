@@ -27,10 +27,21 @@ _daily = {"day": date.today(), "count": 0}
 
 
 def client_ip(request: Request) -> str:
-    # Render / most hosts put the real visitor IP first in X-Forwarded-For
-    forwarded = request.headers.get("x-forwarded-for", "")
+    """The visitor's IP for rate limits.
+
+    Render sits behind Cloudflare, which sets CF-Connecting-IP itself (a client can't fake it). Render does
+    NOT strip a client-supplied X-Forwarded-For (it only appends), so its first entry can be forged; when
+    there is no Cloudflare header we use the entry Render's edge appended, i.e. the second from the right
+    (the rightmost is Cloudflare's own address), or the only entry if there is just one.
+    """
+    cf = request.headers.get("cf-connecting-ip", "").strip()
+    if cf:
+        return cf
+    forwarded = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    if len(forwarded) >= 2:
+        return forwarded[-2]
     if forwarded:
-        return forwarded.split(",")[0].strip()
+        return forwarded[0]
     return request.client.host if request.client else "unknown"
 
 

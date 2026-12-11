@@ -18,7 +18,7 @@ from backend.config import (
 from backend.db import Scan, User, get_db
 from backend.schemas import AskRequest, ClassifyRequest, ReportRequest
 from backend import rules_engine
-from backend.services import ai, barcode, limits, stats_store
+from backend.services import image_check, ai, barcode, limits, stats_store
 from backend.services.auth import optional_user
 
 router = APIRouter(prefix="/api")
@@ -57,10 +57,10 @@ def classify(req: ClassifyRequest, request: Request,
     if not req.image and not text:
         raise HTTPException(400, "Send a photo or describe the item.")
     if req.image:
-        if not req.image.startswith("data:image/"):
-            raise HTTPException(400, "Image must be a data:image/... URL.")
         if len(req.image) > MAX_IMAGE_CHARS:
             raise HTTPException(413, "Image too large.")
+        if not image_check.is_photo(req.image):
+            raise HTTPException(400, "That doesn't look like a JPEG, PNG or WebP photo.")
     result = dict(ai.classify(req.image, text, req.language))  # copy: never mutate cached answers
     if user and req.save and result.get("items"):
         _save_scan(db, user, text, bool(req.image), req.language, result["items"])

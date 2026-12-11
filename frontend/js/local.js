@@ -151,6 +151,9 @@ function renderPlaces() {
   });
 }
 
+// Coordinates leave the device rounded: ~100 m is plenty for "nearest site"; DSNY sections need ~10 m.
+const round = (x, places) => Math.round(x * 10 ** places) / 10 ** places;
+
 function loadLocation() {
   try { return JSON.parse(localStorage.getItem(LOCATION_KEY) || "null"); } catch { return null; }
 }
@@ -241,7 +244,7 @@ async function loadSites() {
   $("siteList").innerHTML = `<li class="muted">${t("loading_sites")}</li>`;
   try {
     const L = await loadLeaflet().catch(() => null);
-    const data = await api(`/api/local/sites?type=${activeType}&lat=${here.lat}&lng=${here.lng}&limit=${LIST_SIZE}`);
+    const data = await api(`/api/local/sites?type=${activeType}&lat=${round(here.lat, 3)}&lng=${round(here.lng, 3)}&limit=${LIST_SIZE}`);
     const sites = data.sites;
     shownSites = sites;
     $("siteSource").innerHTML = sourceHtml(data.source, data.accepts);
@@ -334,7 +337,7 @@ async function loadSchedule() {
   if (!here) return;
   $("schedule").innerHTML = `<p class="muted">${t("loading_schedule")}</p>`;
   try {
-    const cal = await api(`/api/local/calendar?lat=${here.lat}&lng=${here.lng}&weeks=${CALENDAR_WEEKS}`);
+    const cal = await api(`/api/local/calendar?lat=${round(here.lat, 4)}&lng=${round(here.lng, 4)}&weeks=${CALENDAR_WEEKS}`);
     const s = cal.schedule;
     lastSchedule = s;
     lastCalendar = cal;
