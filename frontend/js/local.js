@@ -17,6 +17,10 @@ const FIT_NEAREST = 3; // zoom the map to you + the 3 closest sites
 const GEO_TIMEOUT_MS = 10000;
 const REMINDER_HOUR = 20; // 8 pm the evening before pickup
 const LOCATION_KEY = "binwise_location_v1";
+const PLACES_KEY = "binwise_places_v1"; // saved addresses (this device; synced to the account when signed in)
+const MAX_PLACES = 5;
+const CALENDAR_WEEKS = 4;
+const TRANSIT_HUB = "https://nyc-transit-hub-bwtw.onrender.com/plan/";
 
 export const SITE_TYPES = {
   food_scraps: { icon: "🍂", color: "#8a5426" },
@@ -36,6 +40,57 @@ let youMarker = null;
 let activeType = "food_scraps";
 let here = loadLocation();
 let lastSchedule = null;
+let lastCalendar = null;
+let places = loadPlaces();
+
+function loadPlaces() {
+  try {
+    const list = JSON.parse(localStorage.getItem(PLACES_KEY) || "[]");
+    return Array.isArray(list) ? list.filter((p) => Number.isFinite(p?.lat) && Number.isFinite(p?.lng)).slice(0, MAX_PLACES) : [];
+  } catch { return []; }
+}
+
+function storePlaces() {
+  try { localStorage.setItem(PLACES_KEY, JSON.stringify(places)); } catch { /* ignore */ }
+  document.dispatchEvent(new CustomEvent("binwise:places", { detail: places }));
+}
+
+/** Saved addresses, for account sync. */
+export function getPlaces() { return places.slice(); }
+
+/** Replace saved addresses (from the account); keeps this device's extra ones up to the limit. */
+export function mergePlaces(list) {
+  const key = (p) => `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`;
+  const seen = new Set();
+  places = [...(list || []), ...places].filter((p) => Number.isFinite(p?.lat) && Number.isFinite(p?.lng))
+    .filter((p) => (seen.has(key(p)) ? false : seen.add(key(p)))).slice(0, MAX_PLACES);
+  try { localStorage.setItem(PLACES_KEY, JSON.stringify(places)); } catch { /* ignore */ }
+  renderPlaces();
+}
+
+function renderPlaces() {
+  const box = document.getElementById("savedPlaces");
+  if (!box) return;
+  const isSaved = here && places.some((p) => Math.abs(p.lat - here.lat) < 1e-4 && Math.abs(p.lng - here.lng) < 1e-4);
+  box.innerHTML = places.map((p, i) => `<span class="place-chip">
+      <button type="button" class="chip small" data-place="${i}">${escapeHtml(p.label || t("your_location"))}</button>
+      <button type="button" class="chip-x" data-remove="${i}" aria-label="${escapeHtml(t("remove_place", { name: p.label || "" }))}">×</button>
+    </span>`).join("")
+    + (here && !isSaved && places.length < MAX_PLACES && !here.gps
+      ? `<button type="button" class="btn small" id="savePlaceBtn">${t("save_place")}</button>` : "");
+  box.querySelectorAll("[data-place]").forEach((b) => b.addEventListener("click", () => setLocation(places[Number(b.dataset.place)])));
+  box.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => {
+    places.splice(Number(b.dataset.remove), 1);
+    storePlaces();
+    renderPlaces();
+  }));
+  document.getElementById("savePlaceBtn")?.addEventListener("click", () => {
+    places.push({ label: here.label, lat: here.lat, lng: here.lng });
+    storePlaces();
+    renderPlaces();
+    toast(t("place_saved"));
+  });
+}
 
 function loadLocation() {
   try { return JSON.parse(localStorage.getItem(LOCATION_KEY) || "null"); } catch { return null; }
@@ -88,11 +143,33 @@ function directionsUrl(site) {
   return `https://www.google.com/maps/dir/?api=1&destination=${site.lat},${site.lng}`;
 }
 
-function siteHtml(site) {
+// Subway/bus + walking directions in NYC Transit Hub (Aditya's own app); only the destination is sent.
+function transitUrl(site) {
+  const q = new URLSearchParams({ to_lat: site.lat.toFixed(5), to_lon: site.lng.toFixed(5), to_name: site.name.slice(0, 80) });
+  return `${TRANSIT_HUB}?${q}`;
+}
+
+function hoursHtml(site, source) {
+  if (!site.hours) return `<span class="site-hours unknown">${t("hours_unknown")}</span>`;
+  const when = source?.updated ? t("hours_listed_date", { date: source.updated }) : t("hours_listed");
+  return `<span class="site-hours"><span class="sr-only">${t("hours")}: </span>${escapeHtml(site.hours)} <span class="muted">(${when})</span></span>`;
+}
+
+function siteHtml(site, source) {
   return `<strong>${escapeHtml(site.name)}</strong><br>${escapeHtml(site.address)}
-    ${site.hours ? `<br><span class="muted">🕒 ${escapeHtml(site.hours)}</span>` : ""}
+    <br>${hoursHtml(site, source)}
     ${site.notes ? `<br><span class="muted">${escapeHtml(site.notes)}</span>` : ""}
-    <br><a href="${directionsUrl(site)}" target="_blank" rel="noopener">${t("directions")} ↗</a>`;
+    <br><a href="${directionsUrl(site)}" target="_blank" rel="noopener">${t("directions")}</a>
+    · <a href="${transitUrl(site)}" target="_blank" rel="noopener">${t("transit_directions")}</a>`;
+}
+
+function sourceHtml(source, accepts) {
+  const when = source.updated ? t("source_updated", { date: source.updated }) : t("source_no_date");
+  const acc = (accepts || []).map((a) => `<li><strong>${escapeHtml(a.title)}</strong>: ${escapeHtml(a.method)}
+      <a href="${escapeHtml(a.source_url)}" target="_blank" rel="noopener">${escapeHtml(a.source_title)}</a>
+      <span class="muted">(${t("rule_checked", { date: a.verified })})</span></li>`).join("");
+  return `<details class="accepts"><summary>${t("accepts_title")}</summary><ul>${acc}</ul></details>
+    <p class="muted small">${t("sites_from")} <a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.name)}</a> · ${when}</p>`;
 }
 
 // ---------- drop-off sites ----------
@@ -107,15 +184,17 @@ async function loadSites() {
     const L = await loadLeaflet().catch(() => null);
     const data = await api(`/api/local/sites?type=${activeType}&lat=${here.lat}&lng=${here.lng}&limit=${LIST_SIZE}`);
     const sites = data.sites;
+    $("siteSource").innerHTML = sourceHtml(data.source, data.accepts);
     $("siteList").innerHTML = sites.map((s, i) => `<li class="site-item">
         <button type="button" class="site-main" data-i="${i}">
           <span class="site-name">${escapeHtml(s.name)}</span>
           <span class="site-addr">${escapeHtml(s.address)}</span>
-          ${s.hours ? `<span class="site-hours">🕒 ${escapeHtml(s.hours)}</span>` : ""}
+          ${hoursHtml(s, data.source)}
         </button>
         <div class="site-side">
           <span class="site-dist">${s.miles} ${t("miles")}</span>
           <a class="btn small" href="${directionsUrl(s)}" target="_blank" rel="noopener">${t("directions")}</a>
+          <a class="btn small ghost" href="${transitUrl(s)}" target="_blank" rel="noopener">${t("transit_short")}</a>
         </div>
       </li>`).join("") || `<li class="muted">${t("no_sites")}</li>`;
     announce(t("sites_found", { n: sites.length }));
@@ -123,7 +202,7 @@ async function loadSites() {
     if (L && map) {
       markersLayer.clearLayers();
       const markers = sites.map((s) => L.marker([s.lat, s.lng], { icon: pin(L, activeType), title: s.name })
-        .bindPopup(siteHtml(s)).addTo(markersLayer));
+        .bindPopup(siteHtml(s, data.source)).addTo(markersLayer));
       map.invalidateSize();
       const bounds = L.latLngBounds([[here.lat, here.lng], ...sites.slice(0, FIT_NEAREST).map((s) => [s.lat, s.lng])]);
       map.fitBounds(bounds, { padding: [30, 30], maxZoom: NEAR_ZOOM });
@@ -173,12 +252,28 @@ function scheduleRow(key, icon, text) {
     <span class="sched-next">${t("next")}: <strong>${escapeHtml(nextText)}</strong></span></li>`;
 }
 
+function upcomingHtml(cal) {
+  const fmt = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+  const rows = cal.days.map((d) => `<li class="${d.holiday ? "holiday" : ""}">
+      <span class="up-date">${escapeHtml(fmt(d.date))}</span>
+      <span class="up-streams">${d.streams.map((k) => t(`sched_${k}`)).join(", ")}</span>
+      ${d.holiday ? `<span class="up-holiday">${t("holiday_no_pickup", { name: escapeHtml(d.holiday) })}</span>` : ""}
+    </li>`).join("");
+  const gaps = [...cal.missing, ...cal.unreadable].map((k) => t(`sched_${k}`));
+  return `<h4 class="up-title">${t("upcoming_title", { n: CALENDAR_WEEKS })}</h4><ul class="upcoming">${rows}</ul>
+    ${gaps.length ? `<p class="warn small">${t("sched_missing", { kinds: gaps.join(", ") })}</p>` : ""}
+    <p class="muted small">${escapeHtml(cal.holiday_note)} <a href="${escapeHtml(cal.holiday_source)}" target="_blank" rel="noopener">${t("holiday_source")}</a>
+      (${t("rule_checked", { date: cal.holiday_verified })})</p>`;
+}
+
 async function loadSchedule() {
   if (!here) return;
   $("schedule").innerHTML = `<p class="muted">${t("loading_schedule")}</p>`;
   try {
-    const s = await api(`/api/local/schedule?lat=${here.lat}&lng=${here.lng}`);
+    const cal = await api(`/api/local/calendar?lat=${here.lat}&lng=${here.lng}&weeks=${CALENDAR_WEEKS}`);
+    const s = cal.schedule;
     lastSchedule = s;
+    lastCalendar = cal;
     $("schedule").innerHTML = `<p class="muted small">${escapeHtml(here.label || "")} · DSNY ${escapeHtml(s.section)}</p>
       <ul class="sched-list">
         ${scheduleRow("trash", "🗑️", s.trash)}
@@ -186,7 +281,8 @@ async function loadSchedule() {
         ${scheduleRow("compost", "🟤", s.compost)}
         ${scheduleRow("bulk", "🛋️", s.bulk)}
       </ul>
-      <p class="muted small">${t("sched_note")}</p>`;
+      <p class="muted small">${t("sched_note")}</p>
+      ${upcomingHtml(cal)}`;
     show($("icsBtn"), true);
     announce(`${t("sched_recycling")}: ${s.recycling}. ${t("sched_trash")}: ${s.trash}.`);
   } catch (e) {
@@ -204,16 +300,30 @@ function downloadCalendar() {
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   const dt = `${start.getFullYear()}${pad(start.getMonth() + 1)}${pad(start.getDate())}T${pad(REMINDER_HOUR)}0000`;
   const kinds = [["trash", lastSchedule.trash], ["recycling", lastSchedule.recycling], ["compost", lastSchedule.compost]];
+  // No reminder the evening before a DSNY holiday (DSNY's list; make-up days are announced separately).
+  const exdates = (key) => (lastCalendar?.holidays || []).filter((h) => {
+    const d = new Date(`${h.date}T12:00:00`);
+    return parseDays(lastSchedule[key]).some((day) => DAY_INDEX[day] === d.getDay());
+  }).map((h) => {
+    const d = new Date(`${h.date}T12:00:00`);
+    d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(REMINDER_HOUR)}0000`;
+  });
   const events = kinds.filter(([, days]) => parseDays(days).length).map(([key, days], i) => {
     const byday = parseDays(days).map((d) => PREV_DAY[DAY_CODES[d]]).join(",");
+    const ex = exdates(key);
     return ["BEGIN:VEVENT", `UID:binwise-${key}-${now.getTime()}-${i}@binwise`, `DTSTAMP:${stamp}`,
       `DTSTART;TZID=America/New_York:${dt}`, "DURATION:PT15M", `RRULE:FREQ=WEEKLY;BYDAY=${byday}`,
+      ...(ex.length ? [`EXDATE;TZID=America/New_York:${ex.join(",")}`] : []),
       `SUMMARY:BinWise: put out ${t(`sched_${key}`)} tonight`,
-      "DESCRIPTION:DSNY picks up tomorrow. Set out after 4 PM (or 6 PM in bags). binwise",
+      "DESCRIPTION:DSNY picks up tomorrow. Set out after 4 PM (or 6 PM in bags). No reminder before DSNY holidays: check nyc.gov/sanitation for holiday changes.",
       "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Put your bins out", "END:VALARM",
       "END:VEVENT"].join("\r\n");
   });
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BinWise//NYC//EN", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"].join("\r\n");
+  // Calendar lines longer than 75 characters must be folded (RFC 5545), or strict apps reject the file.
+  const fold = (line) => line.match(/.{1,74}/g).join("\r\n ");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BinWise//NYC//EN", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"]
+    .join("\r\n").split("\r\n").map(fold).join("\r\n");
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: "binwise-pickup-reminders.ics" });
   document.body.appendChild(a);
@@ -233,6 +343,7 @@ async function setLocation(loc) {
     youMarker = window.L.circleMarker([loc.lat, loc.lng], { radius: 10, color: "#fff", weight: 3, fillColor: "#1764d6", fillOpacity: 1 })
       .addTo(map).bindTooltip(t("you_are_here"), { permanent: true, direction: "top", offset: [0, -10] });
   }
+  renderPlaces();
   loadSites();
   loadSchedule();
 }
@@ -244,7 +355,7 @@ function useMyLocation() {
   }
   $("locLabel").textContent = t("locating");
   navigator.geolocation.getCurrentPosition(
-    (pos) => setLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: t("your_location") }),
+    (pos) => setLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: t("your_location"), gps: true }),
     () => { toast(t("geo_denied")); $("addressInput").focus(); },
     { timeout: GEO_TIMEOUT_MS, maximumAge: 60000 },
   );
@@ -294,4 +405,5 @@ export function initLocal() {
   $("icsBtn").addEventListener("click", downloadCalendar);
   if (here) $("locLabel").textContent = here.label || t("your_location");
   renderTypeChips();
+  renderPlaces();
 }

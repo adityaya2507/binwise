@@ -440,3 +440,21 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .obj-num, .card-num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
   background: var(--bin, #333); color: #fff; font-weight: 800; font-size: .85rem; border: 2px solid #fff; }
 .obj-num { position: absolute; top: -12px; left: -12px; }
+
+/* ===== Near me: sources, hours, saved addresses, upcoming pickups ===== */
+.site-hours.unknown { color: var(--muted); font-style: italic; }
+.saved-places { margin-top: .5rem; align-items: center; }
+.place-chip { display: inline-flex; align-items: center; gap: 2px; }
+.chip-x { min-width: 32px; min-height: 32px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); cursor: pointer; }
+.chip-x:hover { color: var(--ink); border-color: var(--brand-2); }
+.accepts { margin: .6rem 0; }
+.accepts summary { cursor: pointer; font-weight: 600; }
+.accepts ul { padding-left: 1.1rem; display: grid; gap: .4rem; font-size: .9rem; }
+.up-title { margin: 1rem 0 .4rem; font-size: 1rem; }
+.upcoming { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.upcoming li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .2rem .6rem; padding: .45rem .6rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--brand-2) 6%, var(--card)); font-size: .92rem; }
+.upcoming li.holiday { background: color-mix(in srgb, #c96500 14%, var(--card)); }
+.up-date { font-weight: 600; }
+.up-holiday { grid-column: 1 / -1; font-size: .85rem; color: var(--ink); }
+.warn { color: #8a4b00; }
+@media (prefers-color-scheme: dark) { .warn { color: #f0b46a; } }

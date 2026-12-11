@@ -141,6 +141,7 @@
           <button class="btn" type="submit" data-i18n="go">Go</button>
         </form>
         <p class="muted small"><span aria-hidden="true">🏠</span> <span id="locLabel" data-i18n="no_location">No location set yet</span></p>
+        <div id="savedPlaces" class="chips saved-places" aria-label="Saved addresses"></div>
       </div>
 
       <section class="card pad" aria-labelledby="schedHeading">
@@ -156,7 +157,7 @@
         <div id="siteTypes" class="chips" role="group" data-i18n-label="sites_title"></div>
         <div id="map" class="map" role="region" data-i18n-label="map_label"></div>
         <ul id="siteList" class="site-list" aria-live="polite"></ul>
-        <p class="muted small" data-i18n="sites_source">Sites from NYC Open Data (DSNY). Hours change — check before you go.</p>
+        <div id="siteSource"><p class="muted small" data-i18n="sites_source">Sites from NYC Open Data (DSNY). Hours change — check before you go.</p></div>
       </section>
     </section>
 

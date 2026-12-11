@@ -23,6 +23,7 @@ log = logging.getLogger("binwise.local")
 SOCRATA = "https://data.cityofnewyork.us/resource/"
 ARCGIS = "https://services.arcgis.com/uKN48PkxmWiqJM9q/ArcGIS/rest/services/"
 GEOSEARCH_URL = "https://geosearch.planninglabs.nyc/v2/search"
+SOCRATA_META = "https://data.cityofnewyork.us/api/views/{}.json"
 
 SITES_TTL_SECONDS = 12 * 60 * 60
 SCHEDULE_TTL_SECONDS = 7 * 24 * 60 * 60
@@ -43,9 +44,29 @@ NYC_LNG_RANGE = (-74.30, -73.65)
 
 SITE_TYPES = ("food_scraps", "electronics", "textiles", "special_waste")
 
+# Where each list comes from (shown with every result) and how to read its last-update date.
+SOURCES = {
+    "food_scraps": {"name": "NYC Open Data: Food Scrap Drop-Off Locations", "url": "https://data.cityofnewyork.us/d/if26-z6xq",
+                    "meta": SOCRATA_META.format("if26-z6xq")},
+    "electronics": {"name": "NYC Open Data: Electronics Drop Off Locations", "url": "https://data.cityofnewyork.us/d/wshr-5vic",
+                    "meta": SOCRATA_META.format("wshr-5vic")},
+    "special_waste": {"name": "NYC Open Data: DSNY Special Waste Drop-off Sites", "url": "https://data.cityofnewyork.us/d/242c-ru4i",
+                      "meta": SOCRATA_META.format("242c-ru4i")},
+    "textiles": {"name": "DSNY: Textile Drop-Off Locations (ArcGIS)", "url": ARCGIS + "DSNY_TEXTILES_DROPOFF_LOCATIONS/FeatureServer/0",
+                 "meta": ARCGIS + "DSNY_TEXTILES_DROPOFF_LOCATIONS/FeatureServer/0"},
+}
+# What each kind of site takes, as verified BinWise rules (rule keys in backend/data/nyc_rules.json).
+ACCEPTS = {
+    "food_scraps": ["food_scraps"],
+    "electronics": ["electronics"],
+    "textiles": ["textiles"],
+    "special_waste": ["battery_rechargeable", "car_battery", "paint", "hazardous"],
+}
+
 _lock = threading.Lock()
 _sites_cache: dict[str, tuple[float, list]] = {}
 _schedule_cache: dict[str, tuple[float, dict]] = {}
+_meta_cache: dict[str, tuple[float, str]] = {}
 
 
 def _clean(value) -> str:
@@ -161,6 +182,38 @@ def get_sites(kind: str) -> list:
         raise
 
 
+def _updated_date(kind: str) -> str:
+    """The dataset's own last-update date (YYYY-MM-DD), or "" if the source doesn't say."""
+    url = SOURCES[kind]["meta"]
+    if "arcgis" in url:
+        data = _get_json(url, {"f": "json"})
+        ms = ((data.get("editingInfo") or {}).get("lastEditDate")
+              or (data.get("editingInfo") or {}).get("dataLastEditDate"))
+        seconds = ms / 1000 if isinstance(ms, (int, float)) else None
+    else:
+        data = _get_json(url)
+        seconds = data.get("rowsUpdatedAt") if isinstance(data.get("rowsUpdatedAt"), (int, float)) else None
+    return time.strftime("%Y-%m-%d", time.gmtime(seconds)) if seconds else ""
+
+
+def source_info(kind: str) -> dict:
+    """Name, link and last-update date of a site list. Never fails: an unknown date is just ""."""
+    now = time.time()
+    with _lock:
+        cached = _meta_cache.get(kind)
+    if cached and now - cached[0] < SITES_TTL_SECONDS:
+        updated = cached[1]
+    else:
+        try:
+            updated = _updated_date(kind)
+        except Exception:
+            log.warning("No update date for %s", kind)
+            updated = cached[1] if cached else ""
+        with _lock:
+            _meta_cache[kind] = (now, updated)
+    return {"name": SOURCES[kind]["name"], "url": SOURCES[kind]["url"], "updated": updated}
+
+
 def miles_between(lat1, lng1, lat2, lng2) -> float:
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp, dl = p2 - p1, math.radians(lng2 - lng1)
@@ -201,6 +254,7 @@ def get_schedule(lat: float, lng: float) -> dict | None:
     with _lock:
         if len(_schedule_cache) > SCHEDULE_CACHE_MAX:
             _schedule_cache.clear()
+        _meta_cache.clear()
         _schedule_cache[key] = (now, result)
     return result
 
@@ -221,3 +275,4 @@ def reset_for_tests() -> None:
     with _lock:
         _sites_cache.clear()
         _schedule_cache.clear()
+        _meta_cache.clear()
