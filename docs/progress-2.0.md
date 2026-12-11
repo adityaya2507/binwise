@@ -1,0 +1,57 @@
+# BinWise 2.0: progress checklist
+
+The assignment is in `docs/assignment-2.0.md`. This file is the hand-over between work sessions:
+each session reads it first, works on its items, and updates it before ending (status, commit,
+tests run, what is left).
+
+Status words: **done** (implemented and tested), **needs physical test** (implemented, only
+simulated or tested in a desktop browser), **partial**, **blocked** (needs credentials, money, data
+or a person), **not started**.
+
+## Standing rules (from Aditya)
+
+- Commit only as `adityaya2507 <ab.mahajan25@gmail.com>`: `git -c user.name=adityaya2507 -c user.email=ab.mahajan25@gmail.com commit ...`. No co-author or session lines.
+- **Render deploys every commit on `main` automatically** (render.yaml `autoDeployTrigger: commit`). So: pull and rebase, push to a fresh branch `work-N` (next unused number), wait for the GitHub "CI" workflow to pass, then fast-forward main: `git merge-base --is-ancestor origin/main HEAD && git push origin HEAD:main`. Never push main in the same command that waits on CI. Never push untested work to main.
+- Verify on https://binwise-r55r.onrender.com after each deploy (`/api/health`).
+- Never type passwords or API keys; never sign up for anything; free services only. No paid services, paid AI tiers or recurring costs without Aditya's approval. Never commit secrets.
+- Never invent sanitation rules, confidence percentages, locations, opening hours, collection schedules or impact figures. Every disposal rule carries an official source and a verification date.
+- Don't imply any partnership with NYU or any institution.
+- Keep working features working; no placeholder screens or fake buttons.
+- Don't mark anything done unless implemented and tested.
+
+## Session plan (usage resets around 11:20 and 16:20)
+
+- **Session A (11 Dec, 09:35):** audit + baseline, CI, the verified rules engine (Phase 3) and structured scan results (Phase 2 core).
+- **Session B (scheduled 11:30):** guide expansion to hundreds of items + search (6), barcode scanning with Open Food Facts (4), scan interface (5), quiz on verified rules (11), grounded assistant (12).
+- **Session C (scheduled 16:30):** map (7), collection calendar (8), campus mode + institutional dashboard (9, 18), impact (10), accounts (15), PWA (13), visual redesign (14), security/privacy (16), performance and costs (17), 200-scenario test set (19), final report (20).
+
+Each session takes the next unfinished items if the previous one ran out of time.
+
+## Checklist
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| P1 | Audit, baseline measurements, CI | in progress | Session A |
+| P3 | Verified rules engine: structured rules with method, prep, exceptions, source, verification date; AI identifies only; admin rule updates | not started | Session A |
+| P2 | AI recognition: multiple items, components, contamination, clarifying questions, corrections, honest uncertainty, image compression, no photo storage without consent | not started | Session A (structured result) / B |
+| P6 | Waste guide: hundreds of items, synonyms, misspellings, natural language, offline, search regression tests | not started | Session B |
+| P4 | Barcode scanning (camera), Open Food Facts packaging, verified vs inferred, corrections | not started | Session B |
+| P5 | Scan interface: preview, capture, crop, retake, barcode, voice, text, states, scan another | not started | Session B |
+| P11 | Quiz: levels, daily, timed, image, misconceptions, mistake review, achievements, team boards | not started | Session B |
+| P12 | Assistant grounded in rules + locations, sources, uncertainty, safe hazardous guidance | not started | Session B |
+| P7 | Disposal map: verified locations, accepted materials, hours (verified vs unknown), filters, directions, Transit Hub link | not started | Session C |
+| P8 | Collection calendar: address schedules, holidays, calendar export, reminders, saved addresses | not started | Session C |
+| P9 | Campus mode (configurable, NYU profile without implying partnership), QR codes | not started | Session C |
+| P10 | Impact: scanned vs reported disposed, documented methodology only | not started | Session C |
+| P13 | PWA / mobile app shell, offline guide | not started | Session C |
+| P14 | Visual redesign: green palette, icons not emoji, light/dark | not started | Session C |
+| P15 | Accounts and personalization, export, deletion | not started | Session C |
+| P16 | Security and privacy audit, AI provider retention check, privacy policy + terms drafts | not started | Session C |
+| P17 | Performance and cost estimates (100 / 1k / 10k daily users) | not started | Session C |
+| P18 | Institutional dashboard (aggregates only, multi-institution design) | not started | Session C |
+| P19 | 200-scenario test set, identification vs rule accuracy measured separately | not started | Session C |
+| P20 | Final report: screenshots, tests, architecture, API inventory, costs, licensing, limitations | not started | Session C |
+
+## Log
+
+- 11 Dec 09:35 (Session A): assignment saved, checklist created, CI workflow added.
