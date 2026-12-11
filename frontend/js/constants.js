@@ -37,27 +37,6 @@ export const QUICK_ITEMS = [
   "Styrofoam takeout box", "Banana peel", "Amazon box", "Vape pen", "Broken drinking glass",
 ];
 
-export const QUIZ_ITEMS = [
-  { name: "Greasy pizza box", emoji: "🍕", bin: "BROWN_COMPOST", why: "Grease ruins paper recycling, but food-soiled paper is compostable." },
-  { name: "Plastic water bottle", emoji: "🧴", bin: "BLUE_RECYCLING", why: "Rigid plastic bottles go blue. Cap can stay on." },
-  { name: "Foam takeout container", emoji: "🥡", bin: "TRASH", why: "NYC doesn't recycle plastic foam." },
-  { name: "Cereal box", emoji: "🥣", bin: "GREEN_PAPER", why: "Clean smooth cardboard goes green." },
-  { name: "Banana peel", emoji: "🍌", bin: "BROWN_COMPOST", why: "All food scraps go in the brown bin." },
-  { name: "Old laptop", emoji: "💻", bin: "SPECIAL_DROPOFF", why: "Electronics are illegal to trash in NYC." },
-  { name: "Milk carton", emoji: "🥛", bin: "BLUE_RECYCLING", why: "Cartons go with metal, glass & plastic — not paper!" },
-  { name: "Chip bag", emoji: "🥔", bin: "TRASH", why: "Shiny plastic film isn't recyclable curbside." },
-  { name: "Used napkin", emoji: "🧻", bin: "BROWN_COMPOST", why: "Food-soiled paper composts." },
-  { name: "Glass pasta sauce jar", emoji: "🫙", bin: "BLUE_RECYCLING", why: "Glass bottles and jars go blue. Rinse it." },
-  { name: "Broken drinking glass", emoji: "🥃", bin: "TRASH", why: "Only glass bottles & jars are recyclable; wrap it safely." },
-  { name: "Lithium-ion battery", emoji: "🔋", bin: "SPECIAL_DROPOFF", why: "Fire hazard — stores that sell them must take them back." },
-  { name: "Wearable hoodie", emoji: "🧥", bin: "DONATE_REUSE", why: "Usable clothing should be donated." },
-  { name: "Aluminum foil tray", emoji: "🍽️", bin: "BLUE_RECYCLING", why: "Foil wrap and trays are metal — blue bin." },
-  { name: "Plastic shopping bag", emoji: "🛍️", bin: "TRASH", why: "DSNY puts soft plastic in the trash: bags jam the recycling machines." },
-  { name: "Junk mail", emoji: "✉️", bin: "GREEN_PAPER", why: "Mail and envelopes (even window ones) go green." },
-  { name: "Coffee grounds", emoji: "☕", bin: "BROWN_COMPOST", why: "Grounds and paper filters compost." },
-  { name: "Toothpaste tube", emoji: "🪥", bin: "TRASH", why: "Squeeze tubes aren't accepted in NYC recycling." },
-];
-
 // Materials a rider can pick when BinWise isn't sure (or got it wrong). Values are rule categories.
 export const MATERIAL_CHOICES = [
   ["paper", "Paper"], ["cardboard", "Cardboard"], ["paper_cup", "Paper cup"], ["rigid_plastic", "Hard plastic"],

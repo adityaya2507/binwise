@@ -198,6 +198,20 @@ main:focus { outline: none; }
 .quiz-opt.right { outline: 4px solid var(--focus); outline-offset: 2px; }
 .quiz-opt.right::after { content: " ✓"; }
 .quiz-feedback { margin: 16px 0; font-size: 1rem; }
+.quiz-feedback { text-align: start; }
+.quiz-feedback p { margin: 6px 0; }
+.quiz-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
+.quiz-mode { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: start; min-height: 64px; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: inherit; font: inherit; cursor: pointer; }
+.quiz-mode:hover:not([disabled]) { border-color: var(--ink); }
+.quiz-mode[disabled] { opacity: .55; cursor: default; }
+.quiz-bar { gap: 8px; margin-bottom: 4px; }
+.quiz-timer { font-weight: 800; font-variant-numeric: tabular-nums; }
+.quiz-ach { text-align: start; margin-top: 8px; }
+.achievements { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; text-align: start; }
+.achievement { display: flex; gap: 8px; align-items: center; opacity: .6; }
+.achievement.earned { opacity: 1; font-weight: 600; }
+.action-row.center { justify-content: center; }
 
 /* ===== Impact ===== */
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }

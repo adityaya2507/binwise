@@ -16,6 +16,7 @@ const SAVE_RECENT_AFTER_MS = 1500;
 const COMMON = ["greasy pizza box", "coffee cup", "batteries", "plastic bag", "old clothes", "laptop", "styrofoam", "mattress"];
 
 let guide = null;
+let guidePromise = null;
 let activeBin = null;
 let announceTimer = null;
 let recentTimer = null;
@@ -28,15 +29,22 @@ function writeJSON(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
 }
 
-async function loadGuide() {
+async function fetchGuide() {
   try {
     const res = await fetch("/static/data/guide.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(res.statusText);
-    guide = await res.json();
-    writeJSON(CACHE_KEY, guide);
+    const data = await res.json();
+    writeJSON(CACHE_KEY, data);
+    return data;
   } catch {
-    guide = readJSON(CACHE_KEY, null); // offline: the copy from the last visit
+    return readJSON(CACHE_KEY, null); // offline: the copy from the last visit
   }
+}
+
+/** The guide data (items + verified rules), loaded once and shared with the quiz and barcode lookups. */
+export function loadGuide() {
+  if (!guidePromise) guidePromise = fetchGuide().then((data) => { guide = data; return data; });
+  return guidePromise;
 }
 
 const ruleOf = (item) => guide.rules[item.rule];

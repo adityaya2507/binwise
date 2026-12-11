@@ -169,11 +169,34 @@
     <section id="tab-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
       <div class="quiz-card card">
         <h2><span data-i18n="quiz_title">Which bin?</span> <span class="score" id="quizScore"></span></h2>
-        <div class="quiz-emoji" id="quizEmoji" aria-hidden="true"></div>
-        <p class="quiz-item" id="quizItem" tabindex="-1"></p>
-        <div class="quiz-options" id="quizOptions" role="group" data-i18n-label="quiz_title"></div>
-        <p class="quiz-feedback hidden" id="quizFeedback"></p>
-        <button class="btn primary hidden" id="quizNext" type="button"><span data-i18n="quiz_next">Next</span> <span aria-hidden="true">→</span></button>
+        <p id="quizOffline" class="notice hidden" data-i18n="guide_offline_none">The guide couldn't load.</p>
+        <div id="quizMenu">
+          <p class="muted" data-i18n="quiz_intro">Every answer comes from the verified NYC rules, with the source.</p>
+          <div id="quizModes" class="quiz-modes"></div>
+          <details class="quiz-ach">
+            <summary><span data-i18n="ach_title">Achievements</span> <span class="muted small" id="quizAchCount"></span></summary>
+            <ul id="quizAchievements" class="achievements"></ul>
+          </details>
+        </div>
+        <div id="quizPlay" class="hidden">
+          <div class="row-between quiz-bar">
+            <span class="muted small" id="quizModeLabel"></span>
+            <span class="muted small" id="quizProgress" aria-live="polite"></span>
+            <span class="quiz-timer hidden" id="quizTimer" role="timer"></span>
+          </div>
+          <p class="quiz-item" id="quizItem" tabindex="-1"></p>
+          <div class="quiz-options" id="quizOptions" role="group" data-i18n-label="quiz_title"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+          <div class="action-row center">
+            <button class="btn primary hidden" id="quizNext" type="button"><span id="quizNextText" data-i18n="quiz_next">Next</span> <span aria-hidden="true">→</span></button>
+            <button class="btn ghost small" id="quizQuit" type="button" data-i18n="quiz_quit">End round</button>
+          </div>
+        </div>
+        <div id="quizEnd" class="hidden">
+          <p class="quiz-item" id="quizEndScore" tabindex="-1"></p>
+          <div id="quizEndNewWrap" class="hidden"><h3 data-i18n="ach_new">New achievements</h3><ul id="quizEndNew" class="achievements"></ul></div>
+          <button class="btn primary" id="quizBack" type="button" data-i18n="quiz_menu">More quizzes</button>
+        </div>
       </div>
     </section>
 
