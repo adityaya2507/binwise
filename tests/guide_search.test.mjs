@@ -74,6 +74,21 @@ const CASES = [
   ["pots and pans", "Pots and pans", "BLUE_RECYCLING"],
   ["lightre", "Lighter", "SPECIAL_DROPOFF"],
   ["ketchup packet", "Condiment packet", "TRASH"],
+  // brand and product names
+  ["coke can", "Aluminum can", "BLUE_RECYCLING"],
+  ["poland spring bottle", "Plastic water bottle", "BLUE_RECYCLING"],
+  ["starbucks cup", "coffee cup", null],
+  ["amazon box", "Shipping box", "GREEN_PAPER"],
+  ["doritos", "Chip bag", "TRASH"],
+  ["capri sun", "Drink pouch", "TRASH"],
+  ["iphone", "Phone", "SPECIAL_DROPOFF"],
+  ["airpods", "Headphones", "SPECIAL_DROPOFF"],
+  ["pampers", "Diaper", "TRASH"],
+  ["ben and jerrys", "Ice cream tub", "TRASH"],
+  ["tupperware", "Plastic food storage", "BLUE_RECYCLING"],
+  ["oatly", "Plant milk carton", "BLUE_RECYCLING"],
+  ["saran wrap", "Plastic film", "TRASH"],
+  ["playstation", "Game console", "SPECIAL_DROPOFF"],
 ];
 
 test("the guide has hundreds of distinct items, each tied to a verified rule", () => {
@@ -93,6 +108,11 @@ for (const [query, expected, bin] of CASES) {
     if (bin) assert.equal(binOf(results[0]), bin);
   });
 }
+
+test("every item has a material group for the filter", () => {
+  const groups = new Set(["metal", "glass", "plastic", "paper", "food", "electronics", "hazardous", "textiles", "bulky", "other"]);
+  for (const item of items) assert.ok(groups.has(item.group), `${item.name}: ${item.group}`);
+});
 
 test("nonsense finds nothing rather than something random", () => {
   assert.equal(searchItems(items, "qwxzv").length, 0);

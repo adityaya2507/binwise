@@ -18,6 +18,8 @@ const COMMON = ["greasy pizza box", "coffee cup", "batteries", "plastic bag", "o
 let guide = null;
 let guidePromise = null;
 let activeBin = null;
+let activeGroup = null;
+const GROUPS = ["metal", "glass", "plastic", "paper", "food", "electronics", "hazardous", "textiles", "bulky", "other"];
 let announceTimer = null;
 let recentTimer = null;
 
@@ -95,12 +97,19 @@ export function renderGuide() {
   const query = $("guideSearch").value.trim();
   let list = searchItems(guide.items, query, { limit: query ? 60 : guide.items.length });
   if (activeBin) list = list.filter((it) => ruleOf(it).bin === activeBin);
+  if (activeGroup) list = list.filter((it) => it.group === activeGroup);
 
   $("guideFilters").innerHTML = [`<button type="button" class="chip ${activeBin ? "" : "active"}" data-bin="" aria-pressed="${!activeBin}">${t("all")}</button>`]
     .concat(Object.keys(BINS).filter((k) => k !== "UNKNOWN").map((key) => `<button type="button" class="chip ${activeBin === key ? "active" : ""}" data-bin="${key}" aria-pressed="${activeBin === key}">
       <span aria-hidden="true">${BINS[key].icon}</span> ${escapeHtml(binLabel(key))}</button>`)).join("");
   $("guideFilters").querySelectorAll("[data-bin]").forEach((b) => b.addEventListener("click", () => {
     activeBin = b.dataset.bin || null;
+    renderGuide();
+  }));
+  $("guideMaterials").innerHTML = [`<button type="button" class="chip small ${activeGroup ? "" : "active"}" data-group="" aria-pressed="${!activeGroup}">${t("all_materials")}</button>`]
+    .concat(GROUPS.map((g) => `<button type="button" class="chip small ${activeGroup === g ? "active" : ""}" data-group="${g}" aria-pressed="${activeGroup === g}">${escapeHtml(t(`group_${g}`))}</button>`)).join("");
+  $("guideMaterials").querySelectorAll("[data-group]").forEach((b) => b.addEventListener("click", () => {
+    activeGroup = b.dataset.group || null;
     renderGuide();
   }));
 

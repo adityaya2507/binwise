@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from backend import rules_engine  # noqa: E402
-from guide_items import ITEMS  # noqa: E402
+from guide_items import BRANDS, GROUPS, ITEMS  # noqa: E402
 
 OUT = ROOT / "frontend" / "data" / "guide.json"
 
@@ -19,10 +19,16 @@ OUT = ROOT / "frontend" / "data" / "guide.json"
 def build() -> dict:
     data = rules_engine.load()
     rules = {key: rules_engine.rule_card(key) for key in data["rules"]}
+    names = {item[0] for item in ITEMS}
+    unknown = set(BRANDS) - names
+    if unknown:
+        raise ValueError(f"BRANDS names items that don't exist: {sorted(unknown)}")
     items = []
     for name, category, aliases, soiled, note in ITEMS:
         card = rules_engine.decide(category, soiled)
-        items.append({"name": name, "aliases": aliases, "rule": card["id"], "note": note})
+        brands = BRANDS.get(name, "")
+        items.append({"name": name, "aliases": " ".join(x for x in (aliases, brands) if x), "rule": card["id"],
+                      "group": GROUPS[category], "note": note})
     return {"version": data["version"], "jurisdiction": data["jurisdiction"], "rules": rules,
             "items": sorted(items, key=lambda i: i["name"].lower())}
 

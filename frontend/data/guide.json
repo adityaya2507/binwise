@@ -454,1608 +454,1876 @@
 "name": "9-volt battery (alkaline)",
 "aliases": "9v battery",
 "rule": "battery_alkaline",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "AA and AAA batteries (alkaline)",
 "aliases": "double a triple a battery batteries",
 "rule": "battery_alkaline",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Acetate gift box",
 "aliases": "clear plastic box",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Aerosol can (empty)",
-"aliases": "spray can deodorant spray hairspray whipped cream can",
+"aliases": "spray can deodorant spray hairspray whipped cream can lysol febreze axe pam reddi wip",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Air conditioner",
 "aliases": "ac unit window ac",
 "rule": "large_appliance_refrigerant",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Air pillows (packaging)",
 "aliases": "inflatable packaging",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Aluminum can",
-"aliases": "soda can beer can seltzer can",
+"aliases": "soda can beer can seltzer can coca cola coke pepsi sprite red bull monster lacroix la croix white claw heineken budweiser",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Aluminum foil",
 "aliases": "tin foil kitchen foil wrap",
 "rule": "metal",
+"group": "metal",
 "note": "Scrape off food first."
 },
 {
 "name": "Aluminum foil tray or pan",
 "aliases": "foil pan baking tray takeout tray",
 "rule": "metal",
+"group": "metal",
 "note": "Scrape food into compost first."
 },
 {
 "name": "Antifreeze",
 "aliases": "coolant",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Bags and purses",
 "aliases": "backpack handbag",
 "rule": "textiles",
+"group": "textiles",
 "note": ""
 },
 {
 "name": "Balloon",
 "aliases": "mylar balloon",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Bandages",
 "aliases": "band-aid gauze",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Bed linens and towels",
 "aliases": "sheets blanket pillowcase",
 "rule": "textiles",
+"group": "textiles",
 "note": ""
 },
 {
 "name": "Belts and accessories",
 "aliases": "scarf hat gloves",
 "rule": "textiles",
+"group": "textiles",
 "note": ""
 },
 {
 "name": "Bike (non-electric)",
 "aliases": "bicycle",
 "rule": "metal",
+"group": "metal",
 "note": "Donate it if it still rides."
 },
 {
 "name": "Blender",
 "aliases": "mixer food processor",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Bowling ball",
 "aliases": "",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Bread and baked goods",
 "aliases": "bagel muffin pastry",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Bread bag",
 "aliases": "bagel bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Broken glass (not a bottle or jar)",
 "aliases": "shattered glass",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Bubble wrap",
 "aliases": "packing bubbles",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Butter wrapper",
 "aliases": "",
 "rule": "wax_paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Button or coin battery",
 "aliases": "watch battery cr2032",
 "rule": "battery_rechargeable",
+"group": "electronics",
 "note": "Keep away from children: they're dangerous if swallowed."
 },
 {
 "name": "Calendar",
 "aliases": "wall calendar",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Candy wrapper",
-"aliases": "chocolate wrapper snack wrapper granola bar wrapper",
+"aliases": "chocolate wrapper snack wrapper granola bar wrapper snickers kitkat kit kat reeses",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Car battery",
 "aliases": "auto battery lead acid battery",
 "rule": "car_battery",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Cassette or VHS tape",
 "aliases": "videotape audio cassette",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "CD or DVD",
 "aliases": "compact disc dvd blu-ray cd case",
 "rule": "small_trash_items",
+"group": "other",
 "note": "Donate discs that still play."
 },
 {
 "name": "Ceramic mug",
 "aliases": "coffee mug",
 "rule": "glass_other",
+"group": "glass",
 "note": "Donate it if it's not broken."
 },
 {
 "name": "Ceramic plate or bowl",
 "aliases": "dish dishes pottery china",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Cereal box",
-"aliases": "cracker box pasta box food box",
+"aliases": "cracker box pasta box food box cheerios kelloggs",
 "rule": "cardboard",
+"group": "paper",
 "note": "The plastic bag inside is soft plastic."
 },
 {
 "name": "Cereal liner bag",
 "aliases": "cereal bag inner bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Chewing gum",
 "aliases": "gum",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Chip bag",
-"aliases": "crisp packet snack bag",
+"aliases": "crisp packet snack bag doritos lays cheetos fritos tostitos",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Christmas tree",
 "aliases": "holiday tree",
 "rule": "yard_waste",
+"group": "food",
 "note": "Remove lights, ornaments and the stand."
 },
 {
 "name": "Cigarette butt",
 "aliases": "cigarette filter",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Clothes",
 "aliases": "clothing shirt pants jeans dress jacket textile textiles fabric",
 "rule": "textiles",
+"group": "textiles",
 "note": ""
 },
 {
 "name": "Coffee bag (foil-lined)",
 "aliases": "coffee bean bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Coffee filter",
 "aliases": "paper filter",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Coffee grounds",
 "aliases": "used coffee",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Coffee maker",
 "aliases": "coffee machine",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Coffee pod",
 "aliases": "k-cup nespresso capsule keurig pod",
 "rule": "metal",
+"group": "metal",
 "note": "Empty the grounds into compost."
 },
 {
 "name": "Condiment packet",
 "aliases": "ketchup packet soy sauce packet sauce packet",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Contact lenses",
-"aliases": "contacts",
+"aliases": "contacts acuvue",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Cooking oil bottle (plastic)",
 "aliases": "vegetable oil bottle",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Corn cobs and husks",
 "aliases": "corn",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Cotton swabs and pads",
-"aliases": "q-tip cotton ball makeup remover pad",
+"aliases": "q-tip cotton ball makeup remover pad q tips qtips",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Curtains",
 "aliases": "drapes",
 "rule": "textiles",
+"group": "textiles",
 "note": ""
 },
 {
 "name": "Dairy and cheese",
 "aliases": "milk yogurt cheese",
 "rule": "food_scraps",
+"group": "food",
 "note": "Pour liquids down the drain, not in the bin."
 },
 {
 "name": "Dehumidifier",
 "aliases": "",
 "rule": "large_appliance_refrigerant",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Dental floss",
 "aliases": "floss",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Desktop computer",
 "aliases": "pc tower",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Detergent bottle",
-"aliases": "laundry detergent jug bleach bottle",
+"aliases": "laundry detergent jug bleach bottle tide clorox gain downy persil",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Diaper",
-"aliases": "nappy baby diaper",
+"aliases": "nappy baby diaper pampers huggies",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Digital camera",
 "aliases": "camera",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Disposable gloves",
 "aliases": "latex gloves nitrile gloves",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Drink pouch",
-"aliases": "capri sun pouch juice pouch",
+"aliases": "capri sun pouch juice pouch capri sun",
 "rule": "plastic_tube_pouch",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Drinking glass",
 "aliases": "tumbler wine glass glassware",
 "rule": "glass_other",
+"group": "glass",
 "note": "Donate it if it's not broken."
 },
 {
 "name": "Dry cleaning bag",
 "aliases": "garment bag plastic",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Dryer sheet",
 "aliases": "",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "DVD player and VCR",
 "aliases": "blu-ray player",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "E-bike or scooter battery",
 "aliases": "ebike battery scooter battery",
 "rule": "battery_rechargeable",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Egg carton (cardboard)",
 "aliases": "paper egg carton",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Egg nog or cream carton",
 "aliases": "creamer carton",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Eggs and eggshells",
 "aliases": "egg shells",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Electric kettle",
 "aliases": "kettle",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Electric toothbrush",
-"aliases": "",
+"aliases": "sonicare oral b",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Envelope",
 "aliases": "window envelope",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Extension cord",
 "aliases": "power strip cord",
 "rule": "tangler",
+"group": "other",
 "note": ""
 },
 {
 "name": "Eyeglasses",
 "aliases": "glasses spectacles",
 "rule": "glass_other",
+"group": "glass",
 "note": "Many places collect old glasses for donation."
 },
 {
 "name": "Face mask",
 "aliases": "disposable mask surgical mask",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Fan",
 "aliases": "electric fan",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Feminine hygiene products",
 "aliases": "pad tampon",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "File folder",
 "aliases": "manila folder",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Fish and shellfish",
 "aliases": "shrimp shells crab shells oyster shells",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Fluorescent or CFL bulb",
 "aliases": "cfl tube light",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Foam cup",
 "aliases": "styrofoam cup",
 "rule": "foam",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Foam egg carton",
 "aliases": "styrofoam egg carton",
 "rule": "foam",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Foam meat tray",
 "aliases": "styrofoam tray",
 "rule": "foam",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Foam packaging blocks",
 "aliases": "styrofoam packaging electronics foam",
 "rule": "foam",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Foam plate",
 "aliases": "styrofoam plate",
 "rule": "foam",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Foam takeout container",
 "aliases": "styrofoam container clamshell",
 "rule": "foam",
+"group": "plastic",
 "note": "Scrape food into compost first."
 },
 {
 "name": "Food can (soup, beans, tuna)",
 "aliases": "tin can steel can canned food",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Food pouch",
-"aliases": "baby food pouch applesauce pouch fruit pouch",
+"aliases": "baby food pouch applesauce pouch fruit pouch gogo squeez",
 "rule": "plastic_tube_pouch",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Frozen food bag",
 "aliases": "frozen vegetable bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Fruit and vegetable scraps",
 "aliases": "peels banana peel apple core orange peel",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Game console",
-"aliases": "playstation xbox nintendo switch",
+"aliases": "playstation xbox nintendo switch playstation ps5 ps4 xbox nintendo switch",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Garbage bag",
-"aliases": "trash bag",
+"aliases": "trash bag glad hefty",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Garden hose",
 "aliases": "hose",
 "rule": "tangler",
+"group": "other",
 "note": ""
 },
 {
 "name": "Gasoline",
 "aliases": "gas fuel",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Gift box",
 "aliases": "",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Glass bottle",
 "aliases": "beer bottle wine bottle soda bottle",
 "rule": "glass_bottle_jar",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Glass cookware (Pyrex)",
 "aliases": "baking dish glass casserole",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Glass jar",
 "aliases": "pasta sauce jar jam jar pickle jar mason jar baby food jar",
 "rule": "glass_bottle_jar",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Glass tabletop",
 "aliases": "glass furniture",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Grass clippings",
 "aliases": "lawn clippings",
 "rule": "yard_waste",
+"group": "food",
 "note": ""
 },
 {
 "name": "Greasy paper bag",
 "aliases": "oily bag bakery bag",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Greeting card",
 "aliases": "birthday card",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Hair dryer",
 "aliases": "blow dryer straightener",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Hair ties and accessories",
 "aliases": "scrunchie hair clip",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Hard drive and USB stick",
 "aliases": "flash drive external drive",
 "rule": "electronics",
+"group": "electronics",
 "note": "Wipe or destroy your data first."
 },
 {
 "name": "Hardcover book",
 "aliases": "hardback",
 "rule": "paper",
+"group": "paper",
 "note": "Donate it if you can."
 },
 {
 "name": "Headphones and earbuds",
-"aliases": "airpods earphones",
+"aliases": "airpods earphones airpods beats",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Houseplants and flowers",
 "aliases": "dead plant bouquet",
 "rule": "yard_waste",
+"group": "food",
 "note": "Plastic pots go with rigid plastic."
 },
 {
 "name": "Ice cream tub",
-"aliases": "ice cream pint ice cream container",
+"aliases": "ice cream pint ice cream container ben and jerrys ben jerry haagen dazs",
 "rule": "ice_cream_tub",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Iced coffee cup (plastic)",
-"aliases": "cold brew cup clear plastic cup smoothie cup",
+"aliases": "cold brew cup clear plastic cup smoothie cup starbucks iced dunkin iced",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": "Empty the ice and drink."
 },
 {
 "name": "Iron",
 "aliases": "clothes iron",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Juice box",
-"aliases": "drink box capri sun box",
+"aliases": "drink box capri sun box honest kids apple and eve",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Juice carton",
 "aliases": "orange juice carton",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Junk mail",
 "aliases": "flyers mail letters",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Ketchup or condiment bottle (plastic)",
 "aliases": "mustard bottle mayo bottle squeeze bottle",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": "Empty and rinse it."
 },
 {
 "name": "Keyboard and mouse",
 "aliases": "computer mouse",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Keys",
 "aliases": "old keys",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Kitty litter",
 "aliases": "cat litter",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Laptop",
-"aliases": "computer notebook macbook",
+"aliases": "computer notebook macbook chromebook thinkpad",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Leaves",
 "aliases": "fallen leaves",
 "rule": "yard_waste",
+"group": "food",
 "note": ""
 },
 {
 "name": "Leftover paint",
 "aliases": "latex paint oil paint",
 "rule": "paint",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Leftovers",
 "aliases": "cooked food prepared food takeout leftovers",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Light bulb (incandescent or LED)",
 "aliases": "lightbulb led bulb",
 "rule": "glass_other",
+"group": "glass",
 "note": "CFL and fluorescent bulbs contain mercury: see harmful products."
 },
 {
 "name": "Lighter",
 "aliases": "bic lighter butane lighter",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Lithium-ion battery",
 "aliases": "li-ion battery phone battery laptop battery",
 "rule": "battery_rechargeable",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Loose cables and wires",
 "aliases": "wire cable",
 "rule": "tangler",
+"group": "other",
 "note": ""
 },
 {
 "name": "Lotion or cream tube",
 "aliases": "sunscreen tube hand cream tube",
 "rule": "plastic_tube_pouch",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Magazine",
 "aliases": "catalog",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Markers and crayons",
-"aliases": "sharpie highlighter crayon",
+"aliases": "sharpie highlighter crayon sharpie crayola expo",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Mattress",
 "aliases": "box spring futon",
 "rule": "mattress",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Meat and bones",
 "aliases": "chicken bones steak",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Medications",
-"aliases": "pills prescription drugs expired medicine",
+"aliases": "pills prescription drugs expired medicine tylenol advil",
 "rule": "medication",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Medicine bottle (glass, empty)",
 "aliases": "syrup bottle",
 "rule": "glass_bottle_jar",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Mercury thermometer or thermostat",
 "aliases": "mercury",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Metal baking sheet",
 "aliases": "cookie sheet sheet pan",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Metal bottle cap",
 "aliases": "beer cap crown cap",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Metal cutlery",
 "aliases": "fork spoon knife silverware",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Metal desk or filing cabinet",
 "aliases": "steel cabinet",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Metal jar lid",
 "aliases": "jar top",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Metal lid from a can",
 "aliases": "can lid",
 "rule": "metal",
+"group": "metal",
 "note": "Careful: the edge is sharp."
 },
 {
 "name": "Metal shelving or bed frame",
 "aliases": "metal shelf bed frame",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Metal tools",
 "aliases": "hammer wrench pliers",
 "rule": "metal",
+"group": "metal",
 "note": "Donate tools that still work."
 },
 {
 "name": "Microwave",
 "aliases": "microwave oven",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Milk carton",
 "aliases": "milk box half gallon carton",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Mirror",
 "aliases": "broken mirror",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Monitor",
 "aliases": "computer screen",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Motor oil",
 "aliases": "car oil used oil",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Muffin or cupcake liner (paper)",
 "aliases": "baking cup",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Nail polish",
 "aliases": "nail polish remover acetone",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Needles and syringes",
 "aliases": "sharps insulin needle lancet epipen",
 "rule": "sharps_medical",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Newspaper",
 "aliases": "newsprint",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Notebook",
 "aliases": "spiral notebook composition book",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Nuts and shells",
 "aliases": "peanut shells pistachio shells",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Office paper",
 "aliases": "printer paper copy paper",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Olive oil bottle (glass)",
 "aliases": "vinegar bottle",
 "rule": "glass_bottle_jar",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Packing peanuts",
 "aliases": "foam peanuts",
 "rule": "foam",
+"group": "plastic",
 "note": "Shipping stores often reuse them."
 },
 {
 "name": "Paint can (empty, dry)",
 "aliases": "empty paint tin",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Paint thinner and solvents",
 "aliases": "turpentine mineral spirits",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Paper bag",
 "aliases": "grocery paper bag brown bag",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Paper coffee cup",
-"aliases": "hot cup to-go cup starbucks cup",
+"aliases": "hot cup to-go cup starbucks cup starbucks dunkin hot cup",
 "rule": "paper_cup",
+"group": "paper",
 "note": "Lid goes with metal, glass and plastic."
 },
 {
 "name": "Paper cold cup",
 "aliases": "paper soda cup",
 "rule": "paper_cup",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Paper drink tray",
 "aliases": "cup carrier",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Paper food tray (dirty)",
 "aliases": "paper boat food tray",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Paper menu",
 "aliases": "takeout menu",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Paper plate (dirty)",
 "aliases": "greasy paper plate",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": "Coated or foam plates aren't compost."
 },
 {
 "name": "Paper takeout box (dirty)",
 "aliases": "chinese takeout box",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Paper towel roll tube",
 "aliases": "toilet paper roll cardboard tube",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Paperback book",
 "aliases": "book",
 "rule": "paper",
+"group": "paper",
 "note": "Donate books in good condition."
 },
 {
 "name": "Paperboard sleeve",
 "aliases": "coffee sleeve",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Parchment paper",
 "aliases": "baking paper",
 "rule": "wax_paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Pens",
 "aliases": "ballpoint pen",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Perfume bottle (glass, empty)",
 "aliases": "cologne bottle",
 "rule": "glass_bottle_jar",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Pesticides and weed killer",
 "aliases": "bug spray insecticide herbicide",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Pet food bag (plastic)",
 "aliases": "dog food bag cat litter bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Pet food can",
 "aliases": "cat food tin dog food can",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Phone",
-"aliases": "cell phone smartphone iphone android",
+"aliases": "cell phone smartphone iphone android iphone galaxy pixel android samsung",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Phone book",
 "aliases": "directory",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Phone charger",
 "aliases": "charging cable usb cable adapter laptop charger",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Photographs",
 "aliases": "photo prints",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Pill bottle (plastic, empty)",
 "aliases": "prescription bottle vitamin bottle",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": "Remove the label if it has personal information."
 },
 {
 "name": "Pizza box (clean or lightly soiled)",
 "aliases": "pizza box",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Pizza box (greasy)",
 "aliases": "greasy pizza box oily pizza box",
 "rule": "food_soiled_paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Pizza crusts",
 "aliases": "crust",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Plant milk carton (oat, almond)",
-"aliases": "oat milk almond milk",
+"aliases": "oat milk almond milk oatly silk almond breeze",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Plastic bottle cap",
 "aliases": "cap",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": "Leave it on the bottle."
 },
 {
 "name": "Plastic bucket",
 "aliases": "pail",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic chair",
 "aliases": "lawn chair patio chair",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic clamshell (berries, salad)",
 "aliases": "strawberry container salad box",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic cosmetics container",
 "aliases": "lotion jar makeup container",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic crate",
 "aliases": "milk crate",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic cup",
 "aliases": "solo cup party cup",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic cutlery",
 "aliases": "plastic fork plastic spoon plastic knife utensils",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic egg carton",
 "aliases": "clear egg carton",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic film and wrap",
-"aliases": "cling wrap saran wrap shrink wrap",
+"aliases": "cling wrap saran wrap shrink wrap saran wrap glad cling wrap",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic flower pot",
 "aliases": "plant pot nursery pot",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic food storage container",
-"aliases": "tupperware",
+"aliases": "tupperware tupperware",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic hanger",
 "aliases": "clothes hanger",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic laundry basket",
 "aliases": "hamper",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic lid",
 "aliases": "coffee lid cup lid",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic mailer envelope",
-"aliases": "poly mailer padded mailer",
+"aliases": "poly mailer padded mailer amazon mailer poly mailer",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic milk jug",
 "aliases": "gallon jug",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic packaging (blister pack)",
 "aliases": "clamshell packaging hard plastic packaging",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic packaging film around products",
 "aliases": "plastic sleeve plastic wrapper",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic plate or bowl",
 "aliases": "plastic dish",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic shopping bag",
 "aliases": "grocery bag plastic bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic soda bottle",
-"aliases": "coke bottle soda bottle",
+"aliases": "coke bottle soda bottle coca cola coke pepsi sprite gatorade",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic toy (no batteries)",
 "aliases": "toys lego action figure",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": "Donate toys that still work."
 },
 {
 "name": "Plastic tray (cookie or meat tray, not foam)",
 "aliases": "cookie tray insert",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic tub (butter, hummus, cream cheese)",
 "aliases": "margarine tub dip container",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Plastic water bottle",
-"aliases": "pet bottle water bottle",
+"aliases": "pet bottle water bottle poland spring dasani aquafina fiji smartwater evian",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Pool chemicals",
 "aliases": "chlorine",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Pots and pans",
 "aliases": "frying pan saucepan skillet cookware",
 "rule": "metal",
+"group": "metal",
 "note": "Donate them if they still work."
 },
 {
 "name": "Power bank",
-"aliases": "portable charger battery pack",
+"aliases": "portable charger battery pack anker mophie",
 "rule": "battery_rechargeable",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Printer",
 "aliases": "scanner fax machine",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Produce bag",
 "aliases": "vegetable bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Propane tank",
 "aliases": "bbq tank gas cylinder camping gas",
 "rule": "hazardous",
+"group": "hazardous",
 "note": ""
 },
 {
 "name": "Pumpkin",
 "aliases": "jack o lantern",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Razor (disposable)",
 "aliases": "shaving razor",
 "rule": "hygiene",
+"group": "other",
 "note": ""
 },
 {
 "name": "Rechargeable batteries",
 "aliases": "rechargeable aa nimh",
 "rule": "battery_rechargeable",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Refrigerator",
 "aliases": "fridge freezer",
 "rule": "large_appliance_refrigerant",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Rice and pasta",
 "aliases": "noodles grains",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Rope and string",
 "aliases": "twine cord",
 "rule": "tangler",
+"group": "other",
 "note": ""
 },
 {
 "name": "Router and modem",
 "aliases": "wifi router",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Rubber bands",
 "aliases": "elastic band",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Rug or carpet",
 "aliases": "area rug carpet",
 "rule": "rug",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Screws, nails and hardware",
 "aliases": "bolts nuts hinges",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Shampoo bottle",
-"aliases": "conditioner bottle body wash bottle",
+"aliases": "conditioner bottle body wash bottle dove pantene head and shoulders",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Shipping box",
-"aliases": "amazon box moving box corrugated box cardboard box",
+"aliases": "amazon box moving box corrugated box cardboard box amazon box ups fedex",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Shoe box",
 "aliases": "",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Shoes",
 "aliases": "sneakers boots",
 "rule": "textiles",
+"group": "textiles",
 "note": ""
 },
 {
 "name": "Shredded paper",
 "aliases": "",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Six-pack carrier (cardboard)",
 "aliases": "beer carrier",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Smartwatch and fitness tracker",
-"aliases": "apple watch fitbit",
+"aliases": "apple watch fitbit apple watch fitbit garmin",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Sofa or couch",
 "aliases": "loveseat upholstered furniture",
 "rule": "furniture",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Soup or broth carton",
 "aliases": "stock carton",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Speakers",
 "aliases": "bluetooth speaker",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Spoiled food",
 "aliases": "moldy food expired food",
 "rule": "food_scraps",
+"group": "food",
 "note": ""
 },
 {
 "name": "Sponge",
 "aliases": "kitchen sponge scrub sponge",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Sports ball",
 "aliases": "basketball soccer ball tennis ball football",
 "rule": "small_trash_items",
+"group": "other",
 "note": "Donate balls that still work."
 },
 {
 "name": "Spray bottle (plastic)",
-"aliases": "cleaner bottle trigger bottle",
+"aliases": "cleaner bottle trigger bottle windex",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Stand-up pouch (snacks, coffee)",
 "aliases": "resealable pouch",
 "rule": "plastic_tube_pouch",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Stickers and labels",
 "aliases": "sticker sheet",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Sticky notes",
 "aliases": "post-it",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "String lights",
 "aliases": "christmas lights fairy lights",
 "rule": "tangler",
+"group": "other",
 "note": ""
 },
 {
 "name": "Tablet",
-"aliases": "ipad kindle e-reader",
+"aliases": "ipad kindle e-reader ipad kindle",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Takeout container (hard plastic)",
 "aliases": "deli container plastic clamshell to-go container",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": "Scrape food into compost first."
 },
 {
 "name": "Tape",
 "aliases": "scotch tape duct tape",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Tea bag",
-"aliases": "teabag",
+"aliases": "teabag lipton",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Tissue box",
-"aliases": "kleenex box",
+"aliases": "kleenex box kleenex",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Toaster",
 "aliases": "toaster oven",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Toilet paper tube",
 "aliases": "",
 "rule": "cardboard",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Toothpaste tube",
-"aliases": "toothpaste",
+"aliases": "toothpaste colgate crest",
 "rule": "plastic_tube_pouch",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "TV",
 "aliases": "television flat screen",
 "rule": "electronics",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Twigs and branches",
 "aliases": "sticks",
 "rule": "yard_waste",
+"group": "food",
 "note": ""
 },
 {
 "name": "Used napkin",
 "aliases": "napkins",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Used paper towel",
-"aliases": "paper towels",
+"aliases": "paper towels bounty",
 "rule": "food_soiled_paper",
+"group": "food",
 "note": ""
 },
 {
 "name": "Vacuum cleaner",
 "aliases": "vacuum",
 "rule": "small_appliance",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Vape or e-cigarette",
 "aliases": "e-cig juul disposable vape",
 "rule": "battery_rechargeable",
+"group": "electronics",
 "note": ""
 },
 {
 "name": "Vase",
 "aliases": "flower vase",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Water cooler",
 "aliases": "water dispenser",
 "rule": "large_appliance_refrigerant",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Wax paper",
 "aliases": "",
 "rule": "wax_paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Wet wipes",
-"aliases": "baby wipes makeup wipes",
+"aliases": "baby wipes makeup wipes clorox wipes lysol wipes baby wipes",
 "rule": "hygiene",
+"group": "other",
 "note": "Never flush them."
 },
 {
 "name": "Window blinds",
 "aliases": "venetian blinds",
 "rule": "tangler",
+"group": "other",
 "note": ""
 },
 {
 "name": "Window glass",
 "aliases": "glass pane",
 "rule": "glass_other",
+"group": "glass",
 "note": ""
 },
 {
 "name": "Wine or water carton (Tetra Pak)",
 "aliases": "tetra pak boxed water",
 "rule": "carton",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Wire hanger",
 "aliases": "metal coat hanger dry cleaner hanger",
 "rule": "metal",
+"group": "metal",
 "note": ""
 },
 {
 "name": "Wooden item",
 "aliases": "wood chopsticks wooden spoon popsicle stick",
 "rule": "small_trash_items",
+"group": "other",
 "note": ""
 },
 {
 "name": "Wooden table or chair",
 "aliases": "wood furniture dresser bookshelf",
 "rule": "furniture",
+"group": "bulky",
 "note": ""
 },
 {
 "name": "Wrapping paper",
 "aliases": "gift wrap",
 "rule": "paper",
+"group": "paper",
 "note": ""
 },
 {
 "name": "Yogurt cup",
-"aliases": "yogurt container",
+"aliases": "yogurt container chobani fage yoplait",
 "rule": "rigid_plastic",
+"group": "plastic",
 "note": ""
 },
 {
 "name": "Ziploc bag",
 "aliases": "zip bag sandwich bag",
 "rule": "soft_plastic",
+"group": "plastic",
 "note": ""
 }
 ]
