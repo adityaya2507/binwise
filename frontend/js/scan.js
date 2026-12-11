@@ -38,8 +38,20 @@ async function setImageFile(file) {
   }
 }
 
+// Numbered boxes on the photo, matching the numbered result cards (only where the AI placed an item).
+function drawBoxes(items) {
+  const show_ = Boolean(currentImage) && items.some((it) => it.box);
+  $("boxes").innerHTML = show_ ? items.map((it, i) => {
+    if (!it.box) return "";
+    const [x, y, w, h] = it.box;
+    return `<div class="obj-box" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;--bin:${bin(it.bin).color}"><span class="obj-num">${i + 1}</span></div>`;
+  }).join("") : "";
+  return show_;
+}
+
 export function clearImage() {
   currentImage = null;
+  $("boxes").innerHTML = "";
   $("preview").removeAttribute("src");
   show($("preview"), false);
   show($("dropHint"));
@@ -65,6 +77,7 @@ export async function classify() {
   showError("");
   show($("notice"), false);
   $("results").innerHTML = "";
+  $("boxes").innerHTML = "";
   show($("summary"), false);
   show($("extras"), false);
   show($("productBox"), false);
@@ -193,7 +206,7 @@ async function correctItem(index, category) {
   if (!item) return;
   try {
     const fixed = await api("/api/decide", { category, name: item.name, material: item.material, soiled: item.soiled });
-    lastResult.items[index] = fixed;
+    lastResult.items[index] = { ...fixed, box: item.box };
     renderResults(lastResult, { quiet: true });
     announce(`${fixed.name}: ${binLabel(fixed.bin)}`);
   } catch (e) {
@@ -225,6 +238,7 @@ function renderResults(result, { quiet = false } = {}) {
   }
   if (!result.items.length) return;
 
+  const numbered = drawBoxes(result.items);
   const cards = result.items.map((item, i) => {
     const b = bin(item.bin);
     const prep = item.prep_steps?.length
@@ -250,7 +264,7 @@ function renderResults(result, { quiet = false } = {}) {
             </button>
           </div>
           <div class="result-body">
-            <p class="item-name"><span aria-hidden="true">${b.icon}</span> ${escapeHtml(item.name)}
+            <p class="item-name">${numbered && item.box ? `<span class="card-num" style="--bin:${b.color}" aria-hidden="true">${i + 1}</span>` : ""}<span aria-hidden="true">${b.icon}</span> ${escapeHtml(item.name)}
               ${item.material ? `<span class="material">${escapeHtml(item.material)}</span>` : ""}</p>
             <p>${escapeHtml(item.reason)}</p>
             ${prep}

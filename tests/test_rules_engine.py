@@ -80,3 +80,21 @@ def test_classify_runs_ai_output_through_the_rules(monkeypatch):
 def test_schema_offers_every_category():
     from backend.rules import ITEM_SCHEMA
     assert set(ITEM_SCHEMA["properties"]["category"]["enum"]) == set(rules_engine.categories()) | {"unknown"}
+
+
+def test_boxes_are_converted_and_bad_ones_dropped():
+    from backend.rules_engine import clean_box
+    assert clean_box([100, 200, 600, 700]) == [0.2, 0.1, 0.5, 0.5]
+    assert clean_box([]) is None
+    assert clean_box(None) is None
+    assert clean_box([600, 200, 100, 700]) is None      # upside down
+    assert clean_box([0, 0, 1200, 500]) is None         # off the image
+    assert clean_box([10, 10, 12, 12]) is None          # a speck
+    assert clean_box(["a", 1, 2, 3]) is None
+
+
+def test_apply_carries_the_box():
+    from backend.rules_engine import apply
+    out = apply({"name": "Can", "material": "aluminum", "category": "metal", "soiled": "none",
+                 "certainty": "clear", "box": [0, 0, 500, 500]})
+    assert out["box"] == [0.0, 0.0, 0.5, 0.5] and out["bin"] == "BLUE_RECYCLING"

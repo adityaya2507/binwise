@@ -434,3 +434,9 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .cam-shutter:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 #loadingTime { margin-inline-start: 6px; }
 .cam-row .btn[aria-pressed="true"] { background: rgba(255,255,255,.22); color: #fff; animation: none; }
+.preview-wrap { position: relative; display: inline-block; max-width: 100%; }
+.boxes { position: absolute; inset: 0; pointer-events: none; }
+.obj-box { position: absolute; border: 3px solid var(--bin); border-radius: 6px; box-shadow: 0 0 0 1px #fff; }
+.obj-num, .card-num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px;
+  background: var(--bin, #333); color: #fff; font-weight: 800; font-size: .85rem; border: 2px solid #fff; }
+.obj-num { position: absolute; top: -12px; left: -12px; }

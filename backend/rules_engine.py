@@ -69,6 +69,19 @@ def decide(category: str, soiled: str = "none") -> dict | None:
     return rule_card(override or category)
 
 
+def clean_box(box) -> list[float] | None:
+    """The AI's [ymin, xmin, ymax, xmax] (0-1000) as fractions [x, y, w, h], or None if it isn't usable."""
+    try:
+        ymin, xmin, ymax, xmax = (float(v) for v in box)
+    except (TypeError, ValueError):
+        return None
+    if not (0 <= xmin < xmax <= 1000 and 0 <= ymin < ymax <= 1000):
+        return None
+    if (xmax - xmin) < 10 or (ymax - ymin) < 10:  # a speck: not a real placement
+        return None
+    return [round(xmin / 1000, 4), round(ymin / 1000, 4), round((xmax - xmin) / 1000, 4), round((ymax - ymin) / 1000, 4)]
+
+
 def apply(item: dict) -> dict:
     """Turn the AI's identification of one item into a verified answer.
 
@@ -84,6 +97,7 @@ def apply(item: dict) -> dict:
         "soiled": soiled,
         "certainty": certainty,
         "ai_bin": item.get("bin"),
+        "box": clean_box(item.get("box")),
     }
     card = decide(category, soiled)
     if card is None:

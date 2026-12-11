@@ -32,6 +32,8 @@ HOW TO IDENTIFY:
   Use unsure, category unknown and a short 'question' when the material can't be told from the
   photo (e.g. "Is this cup paper or foam?"). Never pretend to be sure.
 - 'extra_steps': at most two item-specific steps (e.g. "Pour out the leftover coffee"); no rules.
+- 'box': for a photo, where the item is: [ymin, xmin, ymax, xmax] on a 0-1000 scale of the image.
+  Use an empty list for text-only requests or when you can't place the item.
 - Ignore people, hands, backgrounds and furniture that clearly aren't being thrown away.
 - If the photo is too blurry or dark, or shows nothing to throw away, set needs_better_photo=true,
   return no items, and say in clarifying_question what photo you need.
@@ -53,8 +55,9 @@ ITEM_SCHEMA = {
         "certainty": {"type": "string", "enum": list(rules_engine.CERTAINTY)},
         "question": {"type": "string"},
         "extra_steps": {"type": "array", "items": {"type": "string"}},
+        "box": {"type": "array", "items": {"type": "number"}},
     },
-    "required": ["name", "material", "category", "soiled", "certainty", "question", "extra_steps"],
+    "required": ["name", "material", "category", "soiled", "certainty", "question", "extra_steps", "box"],
     "additionalProperties": False,
 }
 
