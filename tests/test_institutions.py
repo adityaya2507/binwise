@@ -11,8 +11,18 @@ from backend.services import limits
 PASSWORD = "correct horse battery"
 
 
+CREATED = []
+
+
 def setup_function():
     limits.reset_for_tests()
+
+
+def teardown_function():
+    # delete this test's accounts so their scans and teams don't leak into other tests' leaderboards
+    limits.reset_for_tests()
+    while CREATED:
+        CREATED.pop().request("DELETE", "/api/account", json={"password": PASSWORD})
 
 
 def user(email, team=None, profile=None, scans=()):
@@ -24,6 +34,7 @@ def user(email, team=None, profile=None, scans=()):
         c.put("/api/account/prefs", json={"profile": profile})
     for text in scans:
         c.post("/api/classify", json={"text": text})
+    CREATED.append(c)
     return c
 
 
