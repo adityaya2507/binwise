@@ -134,8 +134,8 @@
         <label for="guideSearch" class="sr-only" data-i18n="guide_placeholder">Search items</label>
         <input id="guideSearch" type="search" autocomplete="off" data-i18n-placeholder="guide_placeholder" />
       </div>
-      <div id="guideFilters" class="chips" role="group" data-i18n-label="guide_filter"></div>
-      <div id="guideMaterials" class="chips" role="group" data-i18n-label="guide_material_filter"></div>
+      <div id="guideFilters" class="chips scroll-row" role="group" data-i18n-label="guide_filter"></div>
+      <div id="guideMaterials" class="chips scroll-row" role="group" data-i18n-label="guide_material_filter"></div>
       <p id="guideCount" class="muted small" aria-hidden="true"></p>
       <ul id="guideList" class="guide-list"></ul>
     </section>
@@ -164,7 +164,7 @@
 
       <section class="card pad" aria-labelledby="sitesHeading">
         <h3 id="sitesHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg> <span data-i18n="sites_title">Nearest drop-off sites</span></h3>
-        <div id="siteTypes" class="chips" role="group" data-i18n-label="sites_title"></div>
+        <div id="siteTypes" class="chips scroll-row" role="group" data-i18n-label="sites_title"></div>
         <div id="map" class="map" role="region" data-i18n-label="map_label"></div>
         <ul id="siteList" class="site-list" aria-live="polite"></ul>
         <div id="favSites" class="fav-sites hidden"></div>
@@ -241,6 +241,10 @@
         <div class="stat card"><div class="stat-num" id="statStreak">0</div><div class="stat-label" data-i18n="stat_streak">day streak</div></div>
         <div class="stat card"><div class="stat-num" id="statQuiz">–</div><div class="stat-label" data-i18n="stat_quiz">quiz accuracy</div></div>
       </div>
+      <section class="card pad" aria-labelledby="byBinHeading">
+        <h3 id="byBinHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg> <span data-i18n="by_bin">By bin</span></h3>
+        <ul id="binBars" class="bin-bars"></ul>
+      </section>
       <section class="card pad" aria-labelledby="learnHeading">
         <h3 id="learnHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg> <span data-i18n="learn_title">What you've learned</span></h3>
         <div class="learn-grid">
@@ -302,9 +306,7 @@
         <div id="campusAdmin" class="campus-admin hidden"></div>
       </section>
 
-      <h3 data-i18n="by_bin">By bin</h3>
-      <ul id="binBars" class="bin-bars"></ul>
-      <h3 data-i18n="community">Everyone using BinWise</h3>
+      <h3 class="section-title" data-i18n="community">Everyone using BinWise</h3>
       <div class="stats-grid">
         <div class="stat card"><div class="stat-num" id="commItems">0</div><div class="stat-label" data-i18n="stat_items">items sorted</div></div>
         <div class="stat card"><div class="stat-num" id="commScans">0</div><div class="stat-label" data-i18n="stat_scans">scans</div></div>
@@ -325,7 +327,7 @@
         </div>
       </section>
 
-      <h3 data-i18n="recent">Recent scans</h3>
+      <h3 class="section-title" data-i18n="recent">Recent scans</h3>
       <ul id="history" class="history"></ul>
       <button id="resetBtn" type="button" class="btn ghost small" data-i18n="reset">Reset my stats</button>
     </section>

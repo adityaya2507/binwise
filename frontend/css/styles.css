@@ -529,3 +529,19 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .campaign-form { display: grid; gap: .3rem; max-width: 420px; }
 .campaign-form input, .campaign-form textarea { font: inherit; padding: .5rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .site-side { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; align-items: center; }
+
+/* ===== Session C: calmer screens =====
+   The welcome header belongs to the Scan screen; other tabs get a compact app bar. */
+body[data-tab]:not([data-tab=scan]) .hero-title,
+body[data-tab]:not([data-tab=scan]) .hero-sub,
+body[data-tab]:not([data-tab=scan]) .bin-legend { display: none; }
+body[data-tab]:not([data-tab=scan]) .hero { padding-bottom: 14px; }
+main h2 { letter-spacing: -.01em; }
+.section-title { margin: 22px 0 8px; font-size: 1.02rem; }
+/* Long filter rows scroll sideways on phones instead of filling the screen */
+@media (max-width: 720px) {
+  .chips.scroll-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+    margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .chips.scroll-row::-webkit-scrollbar { display: none; }
+  .chips.scroll-row > * { flex: 0 0 auto; }
+}

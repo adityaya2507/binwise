@@ -37,3 +37,14 @@ def test_new_home_strings_exist_in_every_language():
         block = i18n[start:i18n.index("\n  },", start)]
         for key in ("scan_item", "alt_search", "alt_ways"):
             assert f"{key}:" in block, (lang, key)
+
+
+def test_other_tabs_get_a_compact_header_and_scrolling_filter_rows():
+    html = (FRONTEND / "index.html").read_text()
+    for row in ("guideFilters", "guideMaterials", "siteTypes"):
+        assert re.search(rf'id="{row}" class="chips scroll-row"', html), row
+    assert "document.body.dataset.tab = btn.dataset.tab" in (FRONTEND / "js" / "main.js").read_text()
+    css = (FRONTEND / "css" / "styles.css").read_text()
+    assert "body[data-tab]:not([data-tab=scan]) .hero-title" in css and ".chips.scroll-row" in css
+    impact = html[html.index('<section id="tab-impact"'):]
+    assert impact.index('id="binBars"') < impact.index('id="learnHeading"')  # your bins sit with your numbers

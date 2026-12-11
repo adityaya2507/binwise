@@ -30,6 +30,7 @@ function selectTab(btn, focus = false) {
     $(b.getAttribute("aria-controls")).hidden = !on;
   });
   if (focus) btn.focus();
+  document.body.dataset.tab = btn.dataset.tab; // the big "Not sure which bin?" header only on Scan
   try { sessionStorage.setItem(TAB_KEY, btn.id); } catch { /* ignore */ }
   if (btn.dataset.tab === "impact") { renderImpact(); renderCommunity(); }
   if (btn.dataset.tab === "local") onLocalTabShown();
