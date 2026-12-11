@@ -370,3 +370,14 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .correct .chip { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card, #fff); color: inherit; font: inherit; cursor: pointer; }
 .correct .chip:hover { border-color: var(--brand-2); }
 .clarify-q { margin: 8px 0 0; font-weight: 700; }
+
+/* Guide items open to show the verified rule */
+.guide-item { display: block; }
+.guide-item > details > summary { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; }
+.guide-item > details > summary::-webkit-details-marker { display: none; }
+.guide-text { display: grid; }
+.guide-detail { padding: 8px 0 2px 50px; font-size: .9rem; }
+.guide-detail ul { margin: 4px 0 8px; padding-left: 18px; }
+.guide-suggestions { list-style: none; display: grid; gap: 8px; }
+.guide-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.guide-suggest .chip.small { min-height: 32px; padding: 4px 10px; font-size: .85rem; }

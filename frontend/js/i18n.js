@@ -26,6 +26,8 @@ const STRINGS = {
     rule_official_only: "follow the official guidance", rule_exceptions: "Exceptions",
     pick_material: "What is it made of?", wrong_answer: "Wrong item or material? Correct it",
     UNKNOWN: "Not sure yet", UNKNOWN_sub: "Tell us the material",
+    guide_offline_none: "The guide hasn't loaded yet. Connect once and it will work offline after that.",
+    guide_recent: "Recent:", guide_common: "Common questions:",
     mistake: "Common mistake", prep: "Before you toss it",
     did_you_know: "Did you know?",
     follow_placeholder: "Follow-up: “what if it's dirty?”", btn_ask: "Ask",

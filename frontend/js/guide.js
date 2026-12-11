@@ -1,52 +1,110 @@
-// Guide tab: instant, offline A–Z search of NYC sorting rules (no AI call).
+// Guide tab: the offline A–Z guide (no AI call). Items and their verified rules come from
+// /static/data/guide.json, built from the same rules file the scanner uses; the last copy is kept
+// on the device so the guide works offline.
 
 import { BINS } from "./constants.js";
-import { GUIDE_ITEMS } from "./guide-data.js";
 import { t } from "./i18n.js";
 import { announce } from "./a11y.js";
 import { $, escapeHtml, bin, binLabel } from "./ui.js";
+import { searchItems } from "./guide-search.js";
 
 const ANNOUNCE_DELAY_MS = 600;
+const RECENT_KEY = "binwise_guide_recent";
+const CACHE_KEY = "binwise_guide_v2";
+const MAX_RECENT = 8;
+const SAVE_RECENT_AFTER_MS = 1500;
+const COMMON = ["greasy pizza box", "coffee cup", "batteries", "plastic bag", "old clothes", "laptop", "styrofoam", "mattress"];
+
+let guide = null;
 let activeBin = null;
 let announceTimer = null;
+let recentTimer = null;
 
-// "battery" should find "batteries", "cups" should find "cup"
-function variants(word) {
-  const v = [word];
-  if (word.endsWith("ies")) v.push(word.slice(0, -3) + "y");
-  else if (word.endsWith("y")) v.push(word.slice(0, -1) + "ies");
-  if (word.endsWith("es")) v.push(word.slice(0, -2));
-  if (word.endsWith("s")) v.push(word.slice(0, -1));
-  return v;
+function readJSON(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
 
-function matches(item, query) {
-  if (activeBin && item.bin !== activeBin) return false;
-  return !query || query.split(/\s+/).every((word) => variants(word).some((w) => item.search.includes(w)));
+function writeJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
+}
+
+async function loadGuide() {
+  try {
+    const res = await fetch("/static/data/guide.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.statusText);
+    guide = await res.json();
+    writeJSON(CACHE_KEY, guide);
+  } catch {
+    guide = readJSON(CACHE_KEY, null); // offline: the copy from the last visit
+  }
+}
+
+const ruleOf = (item) => guide.rules[item.rule];
+
+function rememberSearch(query) {
+  const q = query.trim();
+  if (q.length < 3) return;
+  const recent = readJSON(RECENT_KEY, []).filter((r) => r.toLowerCase() !== q.toLowerCase());
+  writeJSON(RECENT_KEY, [q, ...recent].slice(0, MAX_RECENT));
+}
+
+function chipRow(id, label, words) {
+  if (!words.length) return "";
+  return `<div class="guide-suggest" id="${id}"><span class="muted small">${escapeHtml(label)}</span>
+    ${words.map((w) => `<button type="button" class="chip small" data-query="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}</div>`;
+}
+
+function itemHtml(item) {
+  const rule = ruleOf(item);
+  const b = bin(rule.bin);
+  const checked = rule.verified
+    ? t("rule_checked", { date: new Date(`${rule.verified}T12:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) })
+    : t("rule_official_only");
+  const list = (xs) => (xs.length ? `<ul>${xs.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "");
+  return `<li class="guide-item" style="--bin:${b.color}">
+    <details>
+      <summary>
+        <span class="guide-dot ${b.pattern}" aria-hidden="true">${b.icon}</span>
+        <span class="guide-text"><span class="guide-name">${escapeHtml(item.name)}</span>
+          <span class="guide-tip">${escapeHtml(rule.method)}</span></span>
+        <span class="guide-bin">${escapeHtml(binLabel(rule.bin))}</span>
+      </summary>
+      <div class="guide-detail">
+        ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
+        ${rule.prep.length ? `<div class="section-label">${t("prep")}</div>${list(rule.prep)}` : ""}
+        ${rule.exceptions.length ? `<div class="section-label">${t("rule_exceptions")}</div>${list(rule.exceptions)}` : ""}
+        <p class="rule-source">${t("rule_source")}: <a href="${escapeHtml(rule.source_url)}" target="_blank" rel="noopener">${escapeHtml(rule.source_title)}</a> · ${checked}</p>
+      </div>
+    </details>
+  </li>`;
 }
 
 export function renderGuide() {
-  const query = $("guideSearch").value.trim().toLowerCase();
-  const list = GUIDE_ITEMS.filter((it) => matches(it, query));
+  if (!guide) {
+    $("guideList").innerHTML = `<li class="muted guide-empty">${t("guide_offline_none")}</li>`;
+    return;
+  }
+  const query = $("guideSearch").value.trim();
+  let list = searchItems(guide.items, query, { limit: query ? 60 : guide.items.length });
+  if (activeBin) list = list.filter((it) => ruleOf(it).bin === activeBin);
+
   $("guideFilters").innerHTML = [`<button type="button" class="chip ${activeBin ? "" : "active"}" data-bin="" aria-pressed="${!activeBin}">${t("all")}</button>`]
-    .concat(Object.keys(BINS).map((key) => `<button type="button" class="chip ${activeBin === key ? "active" : ""}" data-bin="${key}" aria-pressed="${activeBin === key}">
+    .concat(Object.keys(BINS).filter((k) => k !== "UNKNOWN").map((key) => `<button type="button" class="chip ${activeBin === key ? "active" : ""}" data-bin="${key}" aria-pressed="${activeBin === key}">
       <span aria-hidden="true">${BINS[key].icon}</span> ${escapeHtml(binLabel(key))}</button>`)).join("");
   $("guideFilters").querySelectorAll("[data-bin]").forEach((b) => b.addEventListener("click", () => {
     activeBin = b.dataset.bin || null;
     renderGuide();
   }));
 
-  $("guideList").innerHTML = list.length
-    ? list.map((it) => `<li class="guide-item" style="--bin:${bin(it.bin).color}">
-        <span class="guide-dot ${bin(it.bin).pattern}" aria-hidden="true">${bin(it.bin).icon}</span>
-        <div class="guide-text">
-          <div class="guide-name">${escapeHtml(it.name)}</div>
-          <div class="guide-tip">${escapeHtml(it.tip)}</div>
-        </div>
-        <span class="guide-bin">${escapeHtml(binLabel(it.bin))}</span>
-      </li>`).join("")
-    : `<li class="muted guide-empty">${t("guide_none")} <button type="button" class="link-btn" id="guideAskAi">${t("guide_ask_ai")}</button></li>`;
+  const suggest = query ? "" : chipRow("guideRecent", t("guide_recent"), readJSON(RECENT_KEY, [])) + chipRow("guideCommon", t("guide_common"), COMMON);
+  $("guideList").innerHTML = (suggest ? `<li class="guide-suggestions">${suggest}</li>` : "") + (list.length
+    ? list.map(itemHtml).join("")
+    : `<li class="muted guide-empty">${t("guide_none")} <button type="button" class="link-btn" id="guideAskAi">${t("guide_ask_ai")}</button></li>`);
   $("guideCount").textContent = t("guide_count", { n: list.length });
+  $("guideList").querySelectorAll("[data-query]").forEach((b) => b.addEventListener("click", () => {
+    $("guideSearch").value = b.dataset.query;
+    renderGuide();
+  }));
 
   const askAi = $("guideAskAi");
   if (askAi) askAi.addEventListener("click", () => {
@@ -57,9 +115,12 @@ export function renderGuide() {
 
   clearTimeout(announceTimer);
   announceTimer = setTimeout(() => announce(t("guide_count", { n: list.length })), ANNOUNCE_DELAY_MS);
+  clearTimeout(recentTimer);
+  if (query && list.length) recentTimer = setTimeout(() => rememberSearch(query), SAVE_RECENT_AFTER_MS);
 }
 
-export function initGuide() {
+export async function initGuide() {
   $("guideSearch").addEventListener("input", renderGuide);
+  await loadGuide();
   renderGuide();
 }

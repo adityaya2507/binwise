@@ -1,0 +1,2062 @@
+{
+"version": "2026-12-11",
+"jurisdiction": "New York City (DSNY residential rules)",
+"rules": {
+"metal": {
+"id": "metal",
+"title": "Metal",
+"bin": "BLUE_RECYCLING",
+"method": "Recycle with metal, glass, plastic and cartons (blue bin or clear bag).",
+"prep": [
+"Empty and rinse it.",
+"Caps and lids can stay on."
+],
+"exceptions": [
+"Aerosol and paint cans only when empty.",
+"Cut off cables, wires and cords and put them in the trash."
+],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"glass_bottle_jar": {
+"id": "glass_bottle_jar",
+"title": "Glass bottles and jars",
+"bin": "BLUE_RECYCLING",
+"method": "Recycle with metal, glass, plastic and cartons.",
+"prep": [
+"Empty and rinse it.",
+"Caps and lids can stay on."
+],
+"exceptions": [
+"Only bottles and jars: drinking glasses, mirrors, windows and light bulbs go in the trash."
+],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"glass_other": {
+"id": "glass_other",
+"title": "Other glass and ceramics",
+"bin": "TRASH",
+"method": "Put it in the trash.",
+"prep": [
+"Wrap broken glass so it can't cut anyone."
+],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"rigid_plastic": {
+"id": "rigid_plastic",
+"title": "Rigid plastic",
+"bin": "BLUE_RECYCLING",
+"method": "Recycle with metal, glass, plastic and cartons. The recycling number doesn't matter.",
+"prep": [
+"Empty and rinse it.",
+"Caps and lids can stay on."
+],
+"exceptions": [
+"Take batteries out of toys first.",
+"Mostly-plastic furniture and appliances go out on recycling day, with cords cut off and put in the trash."
+],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"carton": {
+"id": "carton",
+"title": "Cartons",
+"bin": "BLUE_RECYCLING",
+"method": "Recycle with metal, glass and plastic, not with paper.",
+"prep": [
+"Empty and rinse it."
+],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"soft_plastic": {
+"id": "soft_plastic",
+"title": "Soft plastic (bags and film)",
+"bin": "TRASH",
+"method": "Put it in the trash. DSNY doesn't recycle soft plastic.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"plastic_tube_pouch": {
+"id": "plastic_tube_pouch",
+"title": "Squeeze tubes and pouches",
+"bin": "TRASH",
+"method": "Put it in the trash.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"foam": {
+"id": "foam",
+"title": "Plastic foam",
+"bin": "TRASH",
+"method": "Put it in the trash.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"ice_cream_tub": {
+"id": "ice_cream_tub",
+"title": "Ice cream tubs",
+"bin": "TRASH",
+"method": "Put it in the trash. DSNY lists ice cream tubs as not accepted in either recycling stream.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"small_trash_items": {
+"id": "small_trash_items",
+"title": "Items DSNY lists as trash",
+"bin": "TRASH",
+"method": "Put it in the trash.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"tangler": {
+"id": "tangler",
+"title": "Cords, cables and other tanglers",
+"bin": "TRASH",
+"method": "Put it in the trash. They tangle the recycling machines.",
+"prep": [],
+"exceptions": [
+"If the cable is part of an electronic device, the device is e-waste: see electronics."
+],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"hygiene": {
+"id": "hygiene",
+"title": "Hygiene items",
+"bin": "TRASH",
+"method": "Put it in the trash.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Mixed Paper and Cardboard",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page",
+"verified": "2026-12-11"
+},
+"paper": {
+"id": "paper",
+"title": "Mixed paper",
+"bin": "GREEN_PAPER",
+"method": "Recycle with mixed paper and cardboard (green bin or clear bag).",
+"prep": [
+"Keep it clean and dry. Staples are fine."
+],
+"exceptions": [
+"Hardcover books: remove the covers first.",
+"Notebooks: remove metal or plastic binding.",
+"Wax paper, parchment paper and soft tissues go in the trash."
+],
+"source_title": "DSNY: Mixed Paper and Cardboard",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page",
+"verified": "2026-12-11"
+},
+"cardboard": {
+"id": "cardboard",
+"title": "Cardboard",
+"bin": "GREEN_PAPER",
+"method": "Recycle with mixed paper and cardboard.",
+"prep": [
+"Flatten it.",
+"Bundle and tie cardboard with twine and set it next to your bins or bags."
+],
+"exceptions": [
+"Don't use cardboard boxes as recycling bins.",
+"If it's greasy or has food on it, it goes in compost instead."
+],
+"source_title": "DSNY: Mixed Paper and Cardboard",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page",
+"verified": "2026-12-11"
+},
+"paper_cup": {
+"id": "paper_cup",
+"title": "Paper cups",
+"bin": "GREEN_PAPER",
+"method": "Recycle with mixed paper, if it's empty and dry.",
+"prep": [
+"Empty it and let it dry.",
+"Plastic lids go with metal, glass and plastic."
+],
+"exceptions": [
+"Ice cream tubs are not accepted.",
+"A foam cup is trash."
+],
+"source_title": "DSNY: Mixed Paper and Cardboard",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page",
+"verified": "2026-12-11"
+},
+"wax_paper": {
+"id": "wax_paper",
+"title": "Wax and parchment paper",
+"bin": "TRASH",
+"method": "Put it in the trash.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Mixed Paper and Cardboard",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/mixed-paper-cardboard.page",
+"verified": "2026-12-11"
+},
+"food_soiled_paper": {
+"id": "food_soiled_paper",
+"title": "Food-soiled paper",
+"bin": "BROWN_COMPOST",
+"method": "Put it in your compost (brown bin or a labeled bin with a secure lid).",
+"prep": [
+"Scrape any food in with it: food scraps are compost too."
+],
+"exceptions": [
+"Coated or foam plates aren't compost.",
+"Clean paper and cardboard go in paper recycling instead."
+],
+"source_title": "NYC 311: Curbside composting",
+"source_url": "https://portal.311.nyc.gov/article/?kanumber=KA-02030",
+"verified": "2026-12-11"
+},
+"food_scraps": {
+"id": "food_scraps",
+"title": "Food scraps",
+"bin": "BROWN_COMPOST",
+"method": "Put it in your compost. Composting is mandatory for all NYC residents.",
+"prep": [
+"Any bag or container is fine for collecting it at home; freezing scraps stops smells."
+],
+"exceptions": [
+"Never metal, glass, plastic or cartons, even if dirty."
+],
+"source_title": "DSNY: Curbside Composting",
+"source_url": "https://www.nyc.gov/compost",
+"verified": "2026-12-11"
+},
+"yard_waste": {
+"id": "yard_waste",
+"title": "Leaf and yard waste",
+"bin": "BROWN_COMPOST",
+"method": "Put it in your compost.",
+"prep": [
+"Extra leaves can go out in paper lawn bags or clear plastic bags."
+],
+"exceptions": [],
+"source_title": "DSNY: Curbside Composting",
+"source_url": "https://www.nyc.gov/compost",
+"verified": "2026-12-11"
+},
+"electronics": {
+"id": "electronics",
+"title": "Electronics",
+"bin": "SPECIAL_DROPOFF",
+"method": "Never in trash or recycling: it's illegal. Take it to an e-waste drop-off, a manufacturer take-back program, a community e-waste or SAFE Disposal event, or ecycleNYC if your building has 10+ units.",
+"prep": [
+"Wipe your personal data first.",
+"Take out removable batteries and dispose of them separately."
+],
+"exceptions": [
+"Microwaves, refrigerators, digital cameras and batteries aren't covered by the e-waste law but have their own rules."
+],
+"source_title": "DSNY: Electronics",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/electronics.page",
+"verified": "2026-12-11"
+},
+"battery_alkaline": {
+"id": "battery_alkaline",
+"title": "Single-use alkaline batteries",
+"bin": "TRASH",
+"method": "Trash is allowed: DSNY only requires lithium-ion and other non-alkaline batteries to be disposed of separately. A battery drop-off is better if one is near.",
+"prep": [],
+"exceptions": [
+"Rechargeable and lithium batteries are different: never in the trash."
+],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"battery_rechargeable": {
+"id": "battery_rechargeable",
+"title": "Rechargeable and lithium batteries",
+"bin": "SPECIAL_DROPOFF",
+"method": "Never in trash or recycling: fire risk. Bring it to any store that sells rechargeable batteries, or a DSNY Special Waste Drop-Off site.",
+"prep": [
+"Tape the terminals before you drop it off."
+],
+"exceptions": [],
+"source_title": "DSNY: Harmful Household Products brochure",
+"source_url": "https://www.nyc.gov/assets/dsny/downloads/pdf/promotional-materials/harmful-products-brochure-06310-f.pdf",
+"verified": "2026-12-11"
+},
+"car_battery": {
+"id": "car_battery",
+"title": "Car batteries",
+"bin": "SPECIAL_DROPOFF",
+"method": "Return it to a service station or auto supply store, or bring it to a DSNY Special Waste Drop-Off site.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Harmful Household Products brochure",
+"source_url": "https://www.nyc.gov/assets/dsny/downloads/pdf/promotional-materials/harmful-products-brochure-06310-f.pdf",
+"verified": "2026-12-11"
+},
+"paint": {
+"id": "paint",
+"title": "Paint",
+"bin": "SPECIAL_DROPOFF",
+"method": "Bring leftover latex paint to a DSNY Special Waste Drop-Off site. Latex and oil-based paint can also be dried out completely and then put in the trash.",
+"prep": [
+"Empty, dry metal paint cans go in metal recycling."
+],
+"exceptions": [],
+"source_title": "DSNY: Harmful Household Products brochure",
+"source_url": "https://www.nyc.gov/assets/dsny/downloads/pdf/promotional-materials/harmful-products-brochure-06310-f.pdf",
+"verified": "2026-12-11"
+},
+"hazardous": {
+"id": "hazardous",
+"title": "Harmful household products",
+"bin": "SPECIAL_DROPOFF",
+"method": "Never in trash or recycling. Bring it to a SAFE Disposal event or a DSNY Special Waste Drop-Off site.",
+"prep": [
+"Keep it in its original container with the label."
+],
+"exceptions": [
+"Exchange empty propane tanks at a propane dealer."
+],
+"source_title": "DSNY: SAFE Disposal events and Special Waste Drop-Off",
+"source_url": "https://www.nyc.gov/safedisposal",
+"verified": "2026-12-11"
+},
+"medication": {
+"id": "medication",
+"title": "Medications",
+"bin": "SPECIAL_DROPOFF",
+"method": "Use a pharmacy or other drug take-back site. Check the official guidance for what each site accepts.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: Harmful Household Products brochure",
+"source_url": "https://www.nyc.gov/assets/dsny/downloads/pdf/promotional-materials/harmful-products-brochure-06310-f.pdf",
+"verified": null
+},
+"sharps_medical": {
+"id": "sharps_medical",
+"title": "Needles, syringes and medical waste",
+"bin": "SPECIAL_DROPOFF",
+"method": "Medical waste and sharps must be disposed of separately. Follow NYC 311's medical-waste guidance: BinWise won't guess at instructions for this.",
+"prep": [],
+"exceptions": [],
+"source_title": "NYC 311: Medical waste (syringes, lancets)",
+"source_url": "https://portal.311.nyc.gov/kacategory/?id=311-50",
+"verified": null
+},
+"textiles": {
+"id": "textiles",
+"title": "Clothing and textiles",
+"bin": "DONATE_REUSE",
+"method": "Donate it, or use a DSNY textile drop-off bin or a community textile collection event. Check the bin's sign for what it accepts.",
+"prep": [
+"Bring it clean and dry, in a bag."
+],
+"exceptions": [],
+"source_title": "DSNY: Clothing and textiles",
+"source_url": "https://www.nyc.gov/textiles",
+"verified": null
+},
+"mattress": {
+"id": "mattress",
+"title": "Mattresses and box springs",
+"bin": "TRASH",
+"method": "Set it out on your trash-only day (not recycling day), sealed in a plastic bag.",
+"prep": [
+"Seal it completely in a plastic bag (to stop bed bugs)."
+],
+"exceptions": [],
+"source_title": "DSNY: Furniture, Mattresses, and Rugs",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/furniture-mattresses.page",
+"verified": "2026-12-11"
+},
+"furniture": {
+"id": "furniture",
+"title": "Furniture (wood or upholstered)",
+"bin": "TRASH",
+"method": "Free curbside removal: set large items out on your trash-only day. Donate it first if it still works.",
+"prep": [
+"Take apart large items if you can.",
+"Remove any batteries."
+],
+"exceptions": [
+"Mostly-metal or mostly-plastic furniture goes out on recycling day instead."
+],
+"source_title": "DSNY: Furniture, Mattresses, and Rugs",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/furniture-mattresses.page",
+"verified": "2026-12-11"
+},
+"rug": {
+"id": "rug",
+"title": "Rugs and carpets",
+"bin": "TRASH",
+"method": "Roll it up, tie it securely with twine and set it out with the trash.",
+"prep": [
+"Roll it up and tie it with twine."
+],
+"exceptions": [],
+"source_title": "DSNY: Furniture, Mattresses, and Rugs",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/furniture-mattresses.page",
+"verified": "2026-12-11"
+},
+"small_appliance": {
+"id": "small_appliance",
+"title": "Small appliances (not electronics)",
+"bin": "BLUE_RECYCLING",
+"method": "Put it out on recycling day.",
+"prep": [
+"Cut off the cord and put the cord in the trash.",
+"Take out any batteries."
+],
+"exceptions": [
+"Computers, TVs, phones and other electronics are e-waste, not recycling."
+],
+"source_title": "DSNY: Metal, Glass, Plastic, and Cartons",
+"source_url": "https://www.nyc.gov/site/dsny/collection/get-rid-of/metal-glass-plastic-cartons.page",
+"verified": "2026-12-11"
+},
+"large_appliance_refrigerant": {
+"id": "large_appliance_refrigerant",
+"title": "Refrigerators and air conditioners",
+"bin": "SPECIAL_DROPOFF",
+"method": "These must be disposed of separately: they contain refrigerant. Follow DSNY's How to Get Rid Of guidance (or call 311) to arrange it.",
+"prep": [],
+"exceptions": [],
+"source_title": "DSNY: How to Get Rid Of",
+"source_url": "https://www.nyc.gov/howtogetridof",
+"verified": null
+}
+},
+"items": [
+{
+"name": "9-volt battery (alkaline)",
+"aliases": "9v battery",
+"rule": "battery_alkaline",
+"note": ""
+},
+{
+"name": "AA and AAA batteries (alkaline)",
+"aliases": "double a triple a battery batteries",
+"rule": "battery_alkaline",
+"note": ""
+},
+{
+"name": "Acetate gift box",
+"aliases": "clear plastic box",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Aerosol can (empty)",
+"aliases": "spray can deodorant spray hairspray whipped cream can",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Air conditioner",
+"aliases": "ac unit window ac",
+"rule": "large_appliance_refrigerant",
+"note": ""
+},
+{
+"name": "Air pillows (packaging)",
+"aliases": "inflatable packaging",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Aluminum can",
+"aliases": "soda can beer can seltzer can",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Aluminum foil",
+"aliases": "tin foil kitchen foil wrap",
+"rule": "metal",
+"note": "Scrape off food first."
+},
+{
+"name": "Aluminum foil tray or pan",
+"aliases": "foil pan baking tray takeout tray",
+"rule": "metal",
+"note": "Scrape food into compost first."
+},
+{
+"name": "Antifreeze",
+"aliases": "coolant",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Bags and purses",
+"aliases": "backpack handbag",
+"rule": "textiles",
+"note": ""
+},
+{
+"name": "Balloon",
+"aliases": "mylar balloon",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Bandages",
+"aliases": "band-aid gauze",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Bed linens and towels",
+"aliases": "sheets blanket pillowcase",
+"rule": "textiles",
+"note": ""
+},
+{
+"name": "Belts and accessories",
+"aliases": "scarf hat gloves",
+"rule": "textiles",
+"note": ""
+},
+{
+"name": "Bike (no battery)",
+"aliases": "bicycle",
+"rule": "metal",
+"note": "Donate it if it still rides."
+},
+{
+"name": "Blender",
+"aliases": "mixer food processor",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Bowling ball",
+"aliases": "",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Bread and baked goods",
+"aliases": "bagel muffin pastry",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Bread bag",
+"aliases": "bagel bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Broken glass (not a bottle or jar)",
+"aliases": "shattered glass",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Bubble wrap",
+"aliases": "packing bubbles",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Butter wrapper",
+"aliases": "",
+"rule": "wax_paper",
+"note": ""
+},
+{
+"name": "Button or coin battery",
+"aliases": "watch battery cr2032",
+"rule": "battery_rechargeable",
+"note": "Keep away from children: they're dangerous if swallowed."
+},
+{
+"name": "Calendar",
+"aliases": "wall calendar",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Candy wrapper",
+"aliases": "chocolate wrapper snack wrapper granola bar wrapper",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Car battery",
+"aliases": "auto battery lead acid battery",
+"rule": "car_battery",
+"note": ""
+},
+{
+"name": "Cassette or VHS tape",
+"aliases": "videotape audio cassette",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "CD or DVD",
+"aliases": "compact disc dvd blu-ray cd case",
+"rule": "small_trash_items",
+"note": "Donate discs that still play."
+},
+{
+"name": "Ceramic mug",
+"aliases": "coffee mug",
+"rule": "glass_other",
+"note": "Donate it if it's not broken."
+},
+{
+"name": "Ceramic plate or bowl",
+"aliases": "dish dishes pottery china",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Cereal box",
+"aliases": "cracker box pasta box food box",
+"rule": "cardboard",
+"note": "The plastic bag inside is soft plastic."
+},
+{
+"name": "Cereal liner bag",
+"aliases": "cereal bag inner bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Chewing gum",
+"aliases": "gum",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Chip bag",
+"aliases": "crisp packet snack bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Christmas tree",
+"aliases": "holiday tree",
+"rule": "yard_waste",
+"note": "Remove lights, ornaments and the stand."
+},
+{
+"name": "Cigarette butt",
+"aliases": "cigarette filter",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Clothes",
+"aliases": "clothing shirt pants jeans dress jacket",
+"rule": "textiles",
+"note": ""
+},
+{
+"name": "Coffee bag (foil-lined)",
+"aliases": "coffee bean bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Coffee filter",
+"aliases": "paper filter",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Coffee grounds",
+"aliases": "used coffee",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Coffee maker",
+"aliases": "coffee machine",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Coffee pod",
+"aliases": "k-cup nespresso capsule keurig pod",
+"rule": "metal",
+"note": "Empty the grounds into compost."
+},
+{
+"name": "Condiment packet",
+"aliases": "ketchup packet soy sauce packet sauce packet",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Contact lenses",
+"aliases": "contacts",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Cooking oil bottle (plastic)",
+"aliases": "vegetable oil bottle",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Corn cobs and husks",
+"aliases": "corn",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Cotton swabs and pads",
+"aliases": "q-tip cotton ball makeup remover pad",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Curtains",
+"aliases": "drapes",
+"rule": "textiles",
+"note": ""
+},
+{
+"name": "Dairy and cheese",
+"aliases": "milk yogurt cheese",
+"rule": "food_scraps",
+"note": "Pour liquids down the drain, not in the bin."
+},
+{
+"name": "Dehumidifier",
+"aliases": "",
+"rule": "large_appliance_refrigerant",
+"note": ""
+},
+{
+"name": "Dental floss",
+"aliases": "floss",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Desktop computer",
+"aliases": "pc tower",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Detergent bottle",
+"aliases": "laundry detergent jug bleach bottle",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Diaper",
+"aliases": "nappy baby diaper",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Digital camera",
+"aliases": "camera",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Disposable gloves",
+"aliases": "latex gloves nitrile gloves",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Drink pouch",
+"aliases": "capri sun pouch juice pouch",
+"rule": "plastic_tube_pouch",
+"note": ""
+},
+{
+"name": "Drinking glass",
+"aliases": "tumbler wine glass glassware",
+"rule": "glass_other",
+"note": "Donate it if it's not broken."
+},
+{
+"name": "Dry cleaning bag",
+"aliases": "garment bag plastic",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Dryer sheet",
+"aliases": "",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "DVD player and VCR",
+"aliases": "blu-ray player",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "E-bike or scooter battery",
+"aliases": "ebike battery scooter battery",
+"rule": "battery_rechargeable",
+"note": ""
+},
+{
+"name": "Egg carton (cardboard)",
+"aliases": "paper egg carton",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Egg nog or cream carton",
+"aliases": "creamer carton",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Eggs and eggshells",
+"aliases": "egg shells",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Electric kettle",
+"aliases": "kettle",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Electric toothbrush",
+"aliases": "",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Envelope",
+"aliases": "window envelope",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Extension cord",
+"aliases": "power strip cord",
+"rule": "tangler",
+"note": ""
+},
+{
+"name": "Eyeglasses",
+"aliases": "glasses spectacles",
+"rule": "glass_other",
+"note": "Many places collect old glasses for donation."
+},
+{
+"name": "Face mask",
+"aliases": "disposable mask surgical mask",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Fan",
+"aliases": "electric fan",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Feminine hygiene products",
+"aliases": "pad tampon",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "File folder",
+"aliases": "manila folder",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Fish and shellfish",
+"aliases": "shrimp shells crab shells oyster shells",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Fluorescent or CFL bulb",
+"aliases": "cfl tube light",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Foam cup",
+"aliases": "styrofoam cup",
+"rule": "foam",
+"note": ""
+},
+{
+"name": "Foam egg carton",
+"aliases": "styrofoam egg carton",
+"rule": "foam",
+"note": ""
+},
+{
+"name": "Foam meat tray",
+"aliases": "styrofoam tray",
+"rule": "foam",
+"note": ""
+},
+{
+"name": "Foam packaging blocks",
+"aliases": "styrofoam packaging electronics foam",
+"rule": "foam",
+"note": ""
+},
+{
+"name": "Foam plate",
+"aliases": "styrofoam plate",
+"rule": "foam",
+"note": ""
+},
+{
+"name": "Foam takeout container",
+"aliases": "styrofoam container clamshell",
+"rule": "foam",
+"note": "Scrape food into compost first."
+},
+{
+"name": "Food can (soup, beans, tuna)",
+"aliases": "tin can steel can canned food",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Food pouch",
+"aliases": "baby food pouch applesauce pouch fruit pouch",
+"rule": "plastic_tube_pouch",
+"note": ""
+},
+{
+"name": "Frozen food bag",
+"aliases": "frozen vegetable bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Fruit and vegetable scraps",
+"aliases": "peels banana peel apple core orange peel",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Game console",
+"aliases": "playstation xbox nintendo switch",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Garbage bag",
+"aliases": "trash bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Garden hose",
+"aliases": "hose",
+"rule": "tangler",
+"note": ""
+},
+{
+"name": "Gasoline",
+"aliases": "gas fuel",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Gift box",
+"aliases": "",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Glass bottle",
+"aliases": "beer bottle wine bottle soda bottle",
+"rule": "glass_bottle_jar",
+"note": ""
+},
+{
+"name": "Glass cookware (Pyrex)",
+"aliases": "baking dish glass casserole",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Glass jar",
+"aliases": "pasta sauce jar jam jar pickle jar mason jar baby food jar",
+"rule": "glass_bottle_jar",
+"note": ""
+},
+{
+"name": "Glass tabletop",
+"aliases": "glass furniture",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Grass clippings",
+"aliases": "lawn clippings",
+"rule": "yard_waste",
+"note": ""
+},
+{
+"name": "Greasy paper bag",
+"aliases": "oily bag bakery bag",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Greeting card",
+"aliases": "birthday card",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Hair dryer",
+"aliases": "blow dryer straightener",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Hair ties and accessories",
+"aliases": "scrunchie hair clip",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Hard drive and USB stick",
+"aliases": "flash drive external drive",
+"rule": "electronics",
+"note": "Wipe or destroy your data first."
+},
+{
+"name": "Hardcover book",
+"aliases": "hardback",
+"rule": "paper",
+"note": "Donate it if you can."
+},
+{
+"name": "Headphones and earbuds",
+"aliases": "airpods earphones",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Houseplants and flowers",
+"aliases": "dead plant bouquet",
+"rule": "yard_waste",
+"note": "Plastic pots go with rigid plastic."
+},
+{
+"name": "Ice cream tub",
+"aliases": "ice cream pint ice cream container",
+"rule": "ice_cream_tub",
+"note": ""
+},
+{
+"name": "Iced coffee cup (plastic)",
+"aliases": "cold brew cup clear plastic cup smoothie cup",
+"rule": "rigid_plastic",
+"note": "Empty the ice and drink."
+},
+{
+"name": "Iron",
+"aliases": "clothes iron",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Juice box",
+"aliases": "drink box capri sun box",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Juice carton",
+"aliases": "orange juice carton",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Junk mail",
+"aliases": "flyers mail letters",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Ketchup or condiment bottle (plastic)",
+"aliases": "mustard bottle mayo bottle squeeze bottle",
+"rule": "rigid_plastic",
+"note": "Empty and rinse it."
+},
+{
+"name": "Keyboard and mouse",
+"aliases": "computer mouse",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Keys",
+"aliases": "old keys",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Kitty litter",
+"aliases": "cat litter",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Laptop",
+"aliases": "computer notebook macbook",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Leaves",
+"aliases": "fallen leaves",
+"rule": "yard_waste",
+"note": ""
+},
+{
+"name": "Leftover paint",
+"aliases": "latex paint oil paint",
+"rule": "paint",
+"note": ""
+},
+{
+"name": "Leftovers",
+"aliases": "cooked food prepared food takeout leftovers",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Light bulb (incandescent or LED)",
+"aliases": "lightbulb led bulb",
+"rule": "glass_other",
+"note": "CFL and fluorescent bulbs contain mercury: see harmful products."
+},
+{
+"name": "Lighter",
+"aliases": "bic lighter butane lighter",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Lithium-ion battery",
+"aliases": "li-ion battery phone battery laptop battery",
+"rule": "battery_rechargeable",
+"note": ""
+},
+{
+"name": "Loose cables and wires",
+"aliases": "wire cable",
+"rule": "tangler",
+"note": ""
+},
+{
+"name": "Lotion or cream tube",
+"aliases": "sunscreen tube hand cream tube",
+"rule": "plastic_tube_pouch",
+"note": ""
+},
+{
+"name": "Magazine",
+"aliases": "catalog",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Markers and crayons",
+"aliases": "sharpie highlighter crayon",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Mattress",
+"aliases": "box spring futon",
+"rule": "mattress",
+"note": ""
+},
+{
+"name": "Meat and bones",
+"aliases": "chicken bones steak",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Medications",
+"aliases": "pills prescription drugs expired medicine",
+"rule": "medication",
+"note": ""
+},
+{
+"name": "Medicine bottle (glass, empty)",
+"aliases": "syrup bottle",
+"rule": "glass_bottle_jar",
+"note": ""
+},
+{
+"name": "Mercury thermometer or thermostat",
+"aliases": "mercury",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Metal baking sheet",
+"aliases": "cookie sheet sheet pan",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Metal bottle cap",
+"aliases": "beer cap crown cap",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Metal cutlery",
+"aliases": "fork spoon knife silverware",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Metal desk or filing cabinet",
+"aliases": "steel cabinet",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Metal jar lid",
+"aliases": "jar top",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Metal lid from a can",
+"aliases": "can lid",
+"rule": "metal",
+"note": "Careful: the edge is sharp."
+},
+{
+"name": "Metal shelving or bed frame",
+"aliases": "metal shelf bed frame",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Metal tools",
+"aliases": "hammer wrench pliers",
+"rule": "metal",
+"note": "Donate tools that still work."
+},
+{
+"name": "Microwave",
+"aliases": "microwave oven",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Milk carton",
+"aliases": "milk box half gallon carton",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Mirror",
+"aliases": "broken mirror",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Monitor",
+"aliases": "computer screen",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Motor oil",
+"aliases": "car oil used oil",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Muffin or cupcake liner (paper)",
+"aliases": "baking cup",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Nail polish",
+"aliases": "nail polish remover acetone",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Needles and syringes",
+"aliases": "sharps insulin needle lancet epipen",
+"rule": "sharps_medical",
+"note": ""
+},
+{
+"name": "Newspaper",
+"aliases": "newsprint",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Notebook",
+"aliases": "spiral notebook composition book",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Nuts and shells",
+"aliases": "peanut shells pistachio shells",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Office paper",
+"aliases": "printer paper copy paper",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Olive oil bottle (glass)",
+"aliases": "vinegar bottle",
+"rule": "glass_bottle_jar",
+"note": ""
+},
+{
+"name": "Packing peanuts",
+"aliases": "foam peanuts",
+"rule": "foam",
+"note": "Shipping stores often reuse them."
+},
+{
+"name": "Paint can (empty, dry)",
+"aliases": "empty paint tin",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Paint thinner and solvents",
+"aliases": "turpentine mineral spirits",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Paper bag",
+"aliases": "grocery paper bag brown bag",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Paper coffee cup",
+"aliases": "hot cup to-go cup starbucks cup",
+"rule": "paper_cup",
+"note": "Lid goes with metal, glass and plastic."
+},
+{
+"name": "Paper cold cup",
+"aliases": "paper soda cup",
+"rule": "paper_cup",
+"note": ""
+},
+{
+"name": "Paper drink tray",
+"aliases": "cup carrier",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Paper food tray (dirty)",
+"aliases": "paper boat food tray",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Paper menu",
+"aliases": "takeout menu",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Paper plate (dirty)",
+"aliases": "greasy paper plate",
+"rule": "food_soiled_paper",
+"note": "Coated or foam plates aren't compost."
+},
+{
+"name": "Paper takeout box (dirty)",
+"aliases": "chinese takeout box",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Paper towel roll tube",
+"aliases": "toilet paper roll cardboard tube",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Paperback book",
+"aliases": "book",
+"rule": "paper",
+"note": "Donate books in good condition."
+},
+{
+"name": "Paperboard sleeve",
+"aliases": "coffee sleeve",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Parchment paper",
+"aliases": "baking paper",
+"rule": "wax_paper",
+"note": ""
+},
+{
+"name": "Pens",
+"aliases": "ballpoint pen",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Perfume bottle (glass, empty)",
+"aliases": "cologne bottle",
+"rule": "glass_bottle_jar",
+"note": ""
+},
+{
+"name": "Pesticides and weed killer",
+"aliases": "bug spray insecticide herbicide",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Pet food bag (plastic)",
+"aliases": "dog food bag cat litter bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Pet food can",
+"aliases": "cat food tin dog food can",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Phone",
+"aliases": "cell phone smartphone iphone android",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Phone book",
+"aliases": "directory",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Phone charger",
+"aliases": "charging cable usb cable adapter laptop charger",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Photographs",
+"aliases": "photo prints",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Pill bottle (plastic, empty)",
+"aliases": "prescription bottle vitamin bottle",
+"rule": "rigid_plastic",
+"note": "Remove the label if it has personal information."
+},
+{
+"name": "Pizza box (clean or lightly soiled)",
+"aliases": "pizza box",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Pizza box (greasy)",
+"aliases": "greasy pizza box oily pizza box",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Pizza crusts",
+"aliases": "crust",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Plant milk carton (oat, almond)",
+"aliases": "oat milk almond milk",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Plastic bottle cap",
+"aliases": "cap",
+"rule": "rigid_plastic",
+"note": "Leave it on the bottle."
+},
+{
+"name": "Plastic bucket",
+"aliases": "pail",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic chair",
+"aliases": "lawn chair patio chair",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic clamshell (berries, salad)",
+"aliases": "strawberry container salad box",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic cosmetics container",
+"aliases": "lotion jar makeup container",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic crate",
+"aliases": "milk crate",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic cup",
+"aliases": "solo cup party cup",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic cutlery",
+"aliases": "plastic fork plastic spoon plastic knife utensils",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic egg carton",
+"aliases": "clear egg carton",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic film and wrap",
+"aliases": "cling wrap saran wrap shrink wrap",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Plastic flower pot",
+"aliases": "plant pot nursery pot",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic food storage container",
+"aliases": "tupperware",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic hanger",
+"aliases": "clothes hanger",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic laundry basket",
+"aliases": "hamper",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic lid",
+"aliases": "coffee lid cup lid",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic mailer envelope",
+"aliases": "poly mailer padded mailer",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Plastic milk jug",
+"aliases": "gallon jug",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic packaging (blister pack)",
+"aliases": "clamshell packaging hard plastic packaging",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic packaging film around products",
+"aliases": "plastic sleeve plastic wrapper",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Plastic plate or bowl",
+"aliases": "plastic dish",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic shopping bag",
+"aliases": "grocery bag plastic bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Plastic soda bottle",
+"aliases": "coke bottle soda bottle",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic toy (no batteries)",
+"aliases": "toys lego action figure",
+"rule": "rigid_plastic",
+"note": "Donate toys that still work."
+},
+{
+"name": "Plastic tray (cookie or meat tray, not foam)",
+"aliases": "cookie tray insert",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic tub (butter, hummus, cream cheese)",
+"aliases": "margarine tub dip container",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Plastic water bottle",
+"aliases": "pet bottle water bottle",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Pool chemicals",
+"aliases": "chlorine",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Pots and pans",
+"aliases": "frying pan saucepan skillet cookware",
+"rule": "metal",
+"note": "Donate them if they still work."
+},
+{
+"name": "Power bank",
+"aliases": "portable charger battery pack",
+"rule": "battery_rechargeable",
+"note": ""
+},
+{
+"name": "Printer",
+"aliases": "scanner fax machine",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Produce bag",
+"aliases": "vegetable bag",
+"rule": "soft_plastic",
+"note": ""
+},
+{
+"name": "Propane tank",
+"aliases": "bbq tank gas cylinder camping gas",
+"rule": "hazardous",
+"note": ""
+},
+{
+"name": "Pumpkin",
+"aliases": "jack o lantern",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Razor (disposable)",
+"aliases": "shaving razor",
+"rule": "hygiene",
+"note": ""
+},
+{
+"name": "Rechargeable batteries",
+"aliases": "rechargeable aa nimh",
+"rule": "battery_rechargeable",
+"note": ""
+},
+{
+"name": "Refrigerator",
+"aliases": "fridge freezer",
+"rule": "large_appliance_refrigerant",
+"note": ""
+},
+{
+"name": "Rice and pasta",
+"aliases": "noodles grains",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Rope and string",
+"aliases": "twine cord",
+"rule": "tangler",
+"note": ""
+},
+{
+"name": "Router and modem",
+"aliases": "wifi router",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Rubber bands",
+"aliases": "elastic band",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Rug or carpet",
+"aliases": "area rug carpet",
+"rule": "rug",
+"note": ""
+},
+{
+"name": "Screws, nails and hardware",
+"aliases": "bolts nuts hinges",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Shampoo bottle",
+"aliases": "conditioner bottle body wash bottle",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Shipping box",
+"aliases": "amazon box moving box corrugated box cardboard box",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Shoe box",
+"aliases": "",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Shoes",
+"aliases": "sneakers boots",
+"rule": "textiles",
+"note": ""
+},
+{
+"name": "Shredded paper",
+"aliases": "",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Six-pack carrier (cardboard)",
+"aliases": "beer carrier",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Smartwatch and fitness tracker",
+"aliases": "apple watch fitbit",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Sofa or couch",
+"aliases": "loveseat upholstered furniture",
+"rule": "furniture",
+"note": ""
+},
+{
+"name": "Soup or broth carton",
+"aliases": "stock carton",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Speakers",
+"aliases": "bluetooth speaker",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Spoiled food",
+"aliases": "moldy food expired food",
+"rule": "food_scraps",
+"note": ""
+},
+{
+"name": "Sponge",
+"aliases": "kitchen sponge scrub sponge",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Sports ball",
+"aliases": "basketball soccer ball tennis ball football",
+"rule": "small_trash_items",
+"note": "Donate balls that still work."
+},
+{
+"name": "Spray bottle (plastic)",
+"aliases": "cleaner bottle trigger bottle",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Stand-up pouch (snacks, coffee)",
+"aliases": "resealable pouch",
+"rule": "plastic_tube_pouch",
+"note": ""
+},
+{
+"name": "Stickers and labels",
+"aliases": "sticker sheet",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Sticky notes",
+"aliases": "post-it",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "String lights",
+"aliases": "christmas lights fairy lights",
+"rule": "tangler",
+"note": ""
+},
+{
+"name": "Tablet",
+"aliases": "ipad kindle e-reader",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Takeout container (hard plastic)",
+"aliases": "deli container plastic clamshell to-go container",
+"rule": "rigid_plastic",
+"note": "Scrape food into compost first."
+},
+{
+"name": "Tape",
+"aliases": "scotch tape duct tape",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Tea bag",
+"aliases": "teabag",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Tissue box",
+"aliases": "kleenex box",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Toaster",
+"aliases": "toaster oven",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Toilet paper tube",
+"aliases": "",
+"rule": "cardboard",
+"note": ""
+},
+{
+"name": "Toothpaste tube",
+"aliases": "toothpaste",
+"rule": "plastic_tube_pouch",
+"note": ""
+},
+{
+"name": "TV",
+"aliases": "television flat screen",
+"rule": "electronics",
+"note": ""
+},
+{
+"name": "Twigs and branches",
+"aliases": "sticks",
+"rule": "yard_waste",
+"note": ""
+},
+{
+"name": "Used napkin",
+"aliases": "napkins",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Used paper towel",
+"aliases": "paper towels",
+"rule": "food_soiled_paper",
+"note": ""
+},
+{
+"name": "Vacuum cleaner",
+"aliases": "vacuum",
+"rule": "small_appliance",
+"note": ""
+},
+{
+"name": "Vape or e-cigarette",
+"aliases": "e-cig juul disposable vape",
+"rule": "battery_rechargeable",
+"note": ""
+},
+{
+"name": "Vase",
+"aliases": "flower vase",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Water cooler",
+"aliases": "water dispenser",
+"rule": "large_appliance_refrigerant",
+"note": ""
+},
+{
+"name": "Wax paper",
+"aliases": "",
+"rule": "wax_paper",
+"note": ""
+},
+{
+"name": "Wet wipes",
+"aliases": "baby wipes makeup wipes",
+"rule": "hygiene",
+"note": "Never flush them."
+},
+{
+"name": "Window blinds",
+"aliases": "venetian blinds",
+"rule": "tangler",
+"note": ""
+},
+{
+"name": "Window glass",
+"aliases": "glass pane",
+"rule": "glass_other",
+"note": ""
+},
+{
+"name": "Wine or water carton (Tetra Pak)",
+"aliases": "tetra pak boxed water",
+"rule": "carton",
+"note": ""
+},
+{
+"name": "Wire hanger",
+"aliases": "metal coat hanger dry cleaner hanger",
+"rule": "metal",
+"note": ""
+},
+{
+"name": "Wooden item",
+"aliases": "wood chopsticks wooden spoon popsicle stick",
+"rule": "small_trash_items",
+"note": ""
+},
+{
+"name": "Wooden table or chair",
+"aliases": "wood furniture dresser bookshelf",
+"rule": "furniture",
+"note": ""
+},
+{
+"name": "Wrapping paper",
+"aliases": "gift wrap",
+"rule": "paper",
+"note": ""
+},
+{
+"name": "Yogurt cup",
+"aliases": "yogurt container",
+"rule": "rigid_plastic",
+"note": ""
+},
+{
+"name": "Ziploc bag",
+"aliases": "zip bag sandwich bag",
+"rule": "soft_plastic",
+"note": ""
+}
+]
+}
