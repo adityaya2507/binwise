@@ -20,6 +20,7 @@ from backend.routes.api import router as api_router
 from backend.routes.community import router as community_router
 from backend.routes.institutions import router as institutions_router
 from backend.routes.local import router as local_router
+from backend.routes.quiz import router as quiz_router
 from backend.routes.rules_admin import load_at_startup as load_rule_changes, router as rules_admin_router
 
 logging.basicConfig(level=logging.INFO)
@@ -84,6 +85,7 @@ app.include_router(community_router)
 app.include_router(institutions_router)
 app.include_router(local_router)
 app.include_router(rules_admin_router)
+app.include_router(quiz_router)
 
 
 @app.get("/", include_in_schema=False)

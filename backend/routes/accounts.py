@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.config import AUTH_PER_MINUTE, HISTORY_PAGE_SIZE, HISTORY_PER_MINUTE
-from backend.db import Campaign, Membership, Preferences, Scan, User, get_db, utcnow
+from backend.db import Campaign, Membership, Preferences, QuizResult, Scan, User, get_db, utcnow
 from backend.services import limits
 from backend.services.auth import (
     authenticate,
@@ -129,6 +129,7 @@ def delete_account(body: DeleteAccountRequest, request: Request, response: Respo
     db.execute(delete(Membership).where(Membership.user_id == user.id))
     db.execute(delete(Preferences).where(Preferences.user_id == user.id))
     db.execute(delete(Campaign).where(Campaign.created_by == user.id))
+    db.execute(delete(QuizResult).where(QuizResult.user_id == user.id))
     db.delete(user)
     db.commit()
     return {"ok": True}
@@ -200,6 +201,7 @@ def export_account(request: Request, user: User = Depends(require_user), db: Ses
     scans = db.scalars(select(Scan).where(Scan.user_id == user.id).order_by(Scan.id)).all()
     membership = db.get(Membership, user.id)
     prefs = db.get(Preferences, user.id)
+    quiz = db.scalars(select(QuizResult).where(QuizResult.user_id == user.id).order_by(QuizResult.day)).all()
     return {
         "exported_at": _iso_utc(utcnow()),
         "account": _public(user),
@@ -207,5 +209,6 @@ def export_account(request: Request, user: User = Depends(require_user), db: Ses
         "preferences": prefs.data if prefs else {},
         "history": [{"created_at": _iso_utc(s.created_at), "query_text": s.query_text, "had_photo": s.had_photo,
                      "language": s.language, "items": s.items} for s in scans],
+        "daily_quiz": [{"day": q.day, "right": q.right, "total": q.total, "team": q.team} for q in quiz],
         "not_stored": ["photos", "your password (only a one-way hash of it)", "your GPS position (only addresses you chose to save)"],
     }

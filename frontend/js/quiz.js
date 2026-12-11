@@ -7,6 +7,8 @@ import { announce, vibrate, speak, settings } from "./a11y.js";
 import { recordQuiz } from "./state.js";
 import { $, escapeHtml, show, binLabel } from "./ui.js";
 import { loadGuide } from "./guide.js";
+import { api } from "./api.js";
+import { getUser, onUserChange } from "./account.js";
 import {
   ANSWER_BINS, LEVELS, TIMED_SECONDS, DAILY_SIZE, ACHIEVEMENTS, buildQuestions, dailyQuestions, levelQuestions,
   reviewQuestions, recordAnswer, earnedAchievements, defaultProgress, dayKey, shuffle,
@@ -79,7 +81,7 @@ function startRound(mode) {
   if (LEVELS.includes(mode) && !progress.levelsPlayed.includes(mode)) {
     progress.levelsPlayed = [...progress.levelsPlayed, mode];
   }
-  round = { mode, deck, index: 0, right: 0, answered: false, endsAt: null, timer: null, earnedBefore: new Set(earnedAchievements(progress)) };
+  round = { mode, deck, answers: [], index: 0, right: 0, answered: false, endsAt: null, timer: null, earnedBefore: new Set(earnedAchievements(progress)) };
   show($("quizMenu"), false);
   show($("quizEnd"), false);
   show($("quizPlay"));
@@ -135,6 +137,7 @@ function answer(choice) {
   const q = round.deck[round.index];
   const correct = choice === q.bin;
   if (correct) round.right += 1;
+  round.answers.push({ name: q.name, bin: choice });
   progress = recordAnswer(progress, q, correct);
   saveProgress();
   recordQuiz(correct); // the Impact tab's quiz accuracy
@@ -177,8 +180,10 @@ function endRound() {
   stopTimer();
   const { mode, right, deck } = round;
   const before = round.earnedBefore;
+  show($("quizEndTeam"), false);
   if (mode === "daily") {
     const today = dayKey(new Date());
+    if (round.answers.length === deck.length) submitDaily(today, round.answers);
     if (progress.dailyResults[today] === undefined) {
       progress.dailyResults = { ...progress.dailyResults, [today]: right };
       progress.dailyDays = [...new Set([...progress.dailyDays, today])];
@@ -200,6 +205,37 @@ function endRound() {
   $("quizEndScore").focus();
 }
 
+// ---------- team quiz board (scored on the server) ----------
+async function submitDaily(day, answers) {
+  const el = $("quizEndTeam");
+  if (!getUser()) { el.textContent = t("quiz_team_signin"); show(el); return; }
+  try {
+    const res = await api("/api/quiz/daily", { day, answers });
+    el.textContent = res.already ? t("quiz_team_already", { n: res.right, total: res.total })
+      : res.team ? t("quiz_team_counted", { team: res.team }) : t("quiz_team_counted_none");
+    renderBoard();
+  } catch (e) {
+    el.textContent = t("quiz_team_failed", { error: e.message });
+  }
+  show(el);
+}
+
+async function renderBoard() {
+  try {
+    const data = await api("/api/quiz/leaderboard");
+    $("quizBoardMonth").textContent = data.month;
+    $("quizBoard").innerHTML = data.teams.length
+      ? data.teams.map((row, i) => `<li class="lb-row ${row.team === data.my_team ? "mine" : ""}">
+          <span class="lb-rank" aria-hidden="true">${i + 1}</span>
+          <span class="lb-team">${escapeHtml(row.team)}${row.team === data.my_team ? ` <span class="badge-mini">${t("your_team")}</span>` : ""}</span>
+          <span class="lb-stat muted small">${escapeHtml(t("quiz_board_row", row))}</span>
+        </li>`).join("")
+      : `<li class="muted">${escapeHtml(t("quiz_board_empty"))}</li>`;
+  } catch {
+    $("quizBoard").innerHTML = ""; // offline: the quiz itself still works
+  }
+}
+
 export function renderQuiz() {
   if (round) { // language changed mid-round: re-label the bins and the current question
     $("quizModeLabel").textContent = t(`quiz_mode_${round.mode}`);
@@ -218,4 +254,6 @@ export async function initQuiz() {
   questions = guide ? buildQuestions(guide) : [];
   show($("quizOffline"), !questions.length);
   renderMenu();
+  $("quizBoardWrap").addEventListener("toggle", (e) => { if (e.target.open) renderBoard(); });
+  onUserChange(() => { if ($("quizBoardWrap").open) renderBoard(); });
 }

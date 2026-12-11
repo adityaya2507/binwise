@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, create_engine
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
 from backend.config import DATABASE_URL
@@ -104,6 +104,21 @@ class Campaign(Base):
     message: Mapped[str] = mapped_column(String(400))
     created_by: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class QuizResult(Base):
+    """One account's daily-challenge result, scored by the server. One per account per day: the first counts."""
+
+    __tablename__ = "quiz_results"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_quiz_user_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    day: Mapped[str] = mapped_column(String(10), index=True)      # the player's local date, YYYY-MM-DD
+    team: Mapped[str | None] = mapped_column(String(40), nullable=True, index=True)  # team at the time
+    right: Mapped[int] = mapped_column(Integer)
+    total: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
 
 
 class RuleChange(Base):

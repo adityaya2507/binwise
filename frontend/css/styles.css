@@ -392,7 +392,7 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .lb-team { grid-area: team; font-weight: 700; }
 .lb-stat:nth-of-type(3) { grid-area: month; }
 .lb-stat:nth-of-type(4) { grid-area: all; }
-.badge-mini { font-size: .7rem; background: var(--brand-2); color: #fff; border-radius: 999px; padding: 1px 7px; vertical-align: middle; }
+.badge-mini { white-space: nowrap; font-size: .7rem; background: var(--brand-2); color: #fff; border-radius: 999px; padding: 1px 7px; vertical-align: middle; }
 .team-picker label { font-weight: 600; }
 
 /* ===== About ===== */
