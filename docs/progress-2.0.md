@@ -31,9 +31,9 @@ Each session takes the next unfinished items if the previous one ran out of time
 
 | # | Item | Status | Notes |
 |---|---|---|---|
-| P1 | Audit, baseline measurements, CI | in progress | Session A |
-| P3 | Verified rules engine: structured rules with method, prep, exceptions, source, verification date; AI identifies only; admin rule updates | not started | Session A |
-| P2 | AI recognition: multiple items, components, contamination, clarifying questions, corrections, honest uncertainty, image compression, no photo storage without consent | not started | Session A (structured result) / B |
+| P1 | Audit, baseline measurements, CI | done | Baseline: 34 backend tests passing, no CI, no rules separation (the AI prompt both identified and chose bins), several answers contradicting current DSNY pages (paper cups, coffee pods, plastic cutlery, plastic bags). GitHub CI added (pytest, JS syntax, pip-audit: 0 known vulnerabilities). Now 47 tests. |
+| P3 | Verified rules engine: structured rules with method, prep, exceptions, source, verification date; AI identifies only; admin rule updates | partial | `backend/data/nyc_rules.json` (33 rules, 11 official sources; checked 11 Dec 2026 against DSNY pages; medication, sharps, textiles and refrigerant appliances point to official guidance instead of instructions) + `backend/rules_engine.py`. The AI's own bin is ignored (kept as `ai_bin` for auditing). `/api/rules`, `/api/decide`. Admin updating: today by editing the JSON in a PR (CI checks every rule has a source and date); a web admin screen is still to do. Commit 99da22c, deployed. |
+| P2 | AI recognition: multiple items, components, contamination, clarifying questions, corrections, honest uncertainty, image compression, no photo storage without consent | partial | Done: structured identification (category, soiling none/light/heavy, certainty clear/likely/unsure as the AI's own label, never a %), unknown material asks instead of guessing, material picker to correct any answer (no AI call). Photos are not stored today (only scan text/items for signed-in users who choose to save). Still to do: bounding boxes, blurry/irrelevant photo handling review, EXIF stripping check. |
 | P6 | Waste guide: hundreds of items, synonyms, misspellings, natural language, offline, search regression tests | not started | Session B |
 | P4 | Barcode scanning (camera), Open Food Facts packaging, verified vs inferred, corrections | not started | Session B |
 | P5 | Scan interface: preview, capture, crop, retake, barcode, voice, text, states, scan another | not started | Session B |
@@ -55,3 +55,4 @@ Each session takes the next unfinished items if the previous one ran out of time
 ## Log
 
 - 11 Dec 09:35 (Session A): assignment saved, checklist created, CI workflow added.
+- 11 Dec 10:10 (Session A): verified rules engine merged and deployed (99da22c); guide/quiz contradictions with DSNY fixed. Next session: build the expanded guide (P6) FROM the rules file so the guide, quiz, scan and assistant all share one source of truth.
