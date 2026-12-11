@@ -83,8 +83,10 @@
 
       <div class="chips" id="quickChips"></div>
 
-      <div id="loading" class="loading hidden" aria-hidden="true">
-        <div class="spinner"></div><span data-i18n="loading">Checking NYC rules…</span>
+      <div id="loading" class="loading hidden">
+        <div class="spinner" aria-hidden="true"></div><span id="loadingText" data-i18n="loading">Checking NYC rules…</span>
+        <span id="loadingTime" class="muted small" aria-hidden="true"></span>
+        <button id="cancelBtn" type="button" class="btn ghost small hidden" data-i18n="cancel">Cancel</button>
       </div>
       <div id="error" class="error hidden"></div>
       <div id="notice" class="notice hidden"></div>
@@ -95,7 +97,10 @@
       <ul id="results" class="results" aria-labelledby="resultsHeading"></ul>
 
       <div id="extras" class="extras hidden">
-        <button id="readAllBtn" type="button" class="btn ghost small"><span aria-hidden="true">🔊</span> <span data-i18n="read_aloud">Read aloud</span></button>
+        <div class="action-row">
+          <button id="scanAnotherBtn" type="button" class="btn primary"><span aria-hidden="true">📷</span> <span data-i18n="scan_another">Scan another item</span></button>
+          <button id="readAllBtn" type="button" class="btn ghost small"><span aria-hidden="true">🔊</span> <span data-i18n="read_aloud">Read aloud</span></button>
+        </div>
         <div id="scene" class="info-box">
           <strong><span aria-hidden="true">👁️</span> <span data-i18n="we_see">What I see</span>:</strong> <span id="sceneText"></span>
         </div>
@@ -292,11 +297,27 @@
       <h2 id="camTitle">Scan a barcode</h2>
       <button id="camClose" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
     </div>
-    <div class="cam-stage">
+    <div id="camStage" class="cam-stage">
       <video id="camVideo" playsinline muted></video>
       <div id="camGuide" class="cam-guide" aria-hidden="true"></div>
     </div>
+    <div id="camReview" class="cam-stage hidden">
+      <div class="cam-review-wrap">
+        <img id="camReviewImg" alt="" data-i18n-label="cam_review_alt" />
+        <div id="cropBox" class="crop-box hidden" tabindex="0" role="group" data-i18n-label="cam_crop_help"><span id="cropHandle" class="crop-handle" aria-hidden="true"></span></div>
+      </div>
+    </div>
     <p id="camStatus" class="cam-status" role="status"></p>
+    <div id="camShutterRow" class="cam-row hidden">
+      <button id="camUpload" type="button" class="btn ghost cam-side"><span aria-hidden="true">🖼️</span> <span data-i18n="cam_upload">Upload</span></button>
+      <button id="camShutter" type="button" class="cam-shutter" data-i18n-label="cam_shutter"></button>
+      <span class="cam-side" aria-hidden="true"></span>
+    </div>
+    <div id="camReviewRow" class="cam-row hidden">
+      <button id="camRetake" type="button" class="btn ghost"><span aria-hidden="true">↺</span> <span data-i18n="cam_retake">Retake</span></button>
+      <button id="camCropBtn" type="button" class="btn ghost" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="camCropText" data-i18n="cam_crop">Crop</span></button>
+      <button id="camUse" type="button" class="btn primary"><span data-i18n="btn_sort">Sort it</span> <span aria-hidden="true">→</span></button>
+    </div>
     <form id="barcodeForm" class="search-bar cam-form">
       <label for="barcodeInput" class="sr-only" data-i18n="barcode_type">Type the barcode number</label>
       <input id="barcodeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="20" data-i18n-placeholder="barcode_type" />

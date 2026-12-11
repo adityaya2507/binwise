@@ -1,13 +1,16 @@
 // Scan tab: photo / voice / text input → sorted results.
 
-import { MAX_IMAGE_SIDE, JPEG_QUALITY, MATERIAL_CHOICES, QUICK_ITEMS } from "./constants.js";
+import { MATERIAL_CHOICES, QUICK_ITEMS } from "./constants.js";
 import { api } from "./api.js";
 import { t, getLanguage } from "./i18n.js";
 import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y.js";
 import { recordItems } from "./state.js";
 import { $, escapeHtml, show, bin, binLabel, binSub, binIcon } from "./ui.js";
 import { showSitesFor } from "./local.js";
-import { openBarcodeScanner } from "./camera.js";
+import { openBarcodeScanner, openPhotoCamera, reviewPhotoFile } from "./camera.js";
+
+const SLOW_AFTER_SECONDS = 8;
+let inFlight = null; // { controller, timer } while a scan is running
 
 const ELECTRONICS_PATTERN = /phone|laptop|computer|tablet|tv|television|monitor|charger|cable|electronic|printer|console|headphone|camera|e-waste/i;
 
@@ -15,36 +18,21 @@ let currentImage = null;
 let lastResult = null;
 let lastQuery = null; // what produced lastResult, so we can re-ask in another language
 
-function resizeImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Couldn't read that file."));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("That doesn't look like an image."));
-      img.onload = () => {
-        const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.width, img.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", JPEG_QUALITY));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
+function usePhoto(dataUrl) {
+  currentImage = dataUrl;
+  $("preview").src = currentImage;
+  show($("preview"));
+  show($("dropHint"), false);
+  show($("clearBtn"));
+  classify();
 }
 
+// A picked, dropped or pasted photo opens in the review sheet (crop / retake / sort).
 async function setImageFile(file) {
   if (!file) return;
+  if (!file.type.startsWith("image/")) { showError(t("not_an_image")); return; }
   try {
-    currentImage = await resizeImage(file);
-    $("preview").src = currentImage;
-    show($("preview"));
-    show($("dropHint"), false);
-    show($("clearBtn"));
-    classify();
+    await reviewPhotoFile(file, usePhoto);
   } catch (e) {
     showError(e.message);
   }
@@ -76,15 +64,16 @@ export async function classify() {
   }
   showError("");
   show($("notice"), false);
-  show($("loading"));
-  announce(t("loading"));
   $("results").innerHTML = "";
+  show($("summary"), false);
   show($("extras"), false);
   show($("productBox"), false);
   $("sortBtn").disabled = true;
   $("results").setAttribute("aria-busy", "true");
+  startStages();
   try {
-    const result = await api("/api/classify", { image: currentImage, text: text || null, language: getLanguage() });
+    const result = await api("/api/classify", { image: currentImage, text: text || null, language: getLanguage() },
+      { signal: inFlight.controller.signal });
     lastQuery = { image: currentImage, text: text || null };
     lastResult = result;
     renderResults(result);
@@ -94,12 +83,53 @@ export async function classify() {
       api("/api/stats", { bins: result.items.map((it) => it.bin) }).catch(() => { /* best effort */ });
     }
   } catch (e) {
-    showError(e.message);
+    showError(e.name === "AbortError" ? t("cancelled") : e.message);
   } finally {
-    show($("loading"), false);
+    stopStages();
     $("sortBtn").disabled = false;
     $("results").setAttribute("aria-busy", "false");
   }
+}
+
+// What's happening while a scan runs: a clear stage, elapsed seconds, and a way to stop.
+function startStages() {
+  const started = Date.now();
+  const controller = new AbortController();
+  $("loadingText").textContent = t("stage_identify");
+  $("loadingTime").textContent = "";
+  show($("cancelBtn"));
+  show($("loading"));
+  announce(t("stage_identify"));
+  let saidSlow = false;
+  const timer = setInterval(() => {
+    const secs = Math.round((Date.now() - started) / 1000);
+    if (secs >= 3) $("loadingTime").textContent = `${secs} s`;
+    if (secs >= SLOW_AFTER_SECONDS && !saidSlow) {
+      saidSlow = true;
+      $("loadingText").textContent = t("stage_slow");
+      announce(t("stage_slow"));
+    }
+  }, 1000);
+  inFlight = { controller, timer };
+}
+
+function stopStages() {
+  if (inFlight) clearInterval(inFlight.timer);
+  inFlight = null;
+  show($("loading"), false);
+  show($("cancelBtn"), false);
+}
+
+export function scanAnother() {
+  clearImage();
+  $("textInput").value = "";
+  $("results").innerHTML = "";
+  show($("summary"), false);
+  show($("extras"), false);
+  show($("productBox"), false);
+  show($("notice"), false);
+  showError("");
+  openCamera();
 }
 
 // Language changed after a scan: ask again in the new language (cached per language, not re-saved).
@@ -312,6 +342,8 @@ export async function lookupBarcode(code) {
   $("results").innerHTML = "";
   show($("summary"), false);
   show($("extras"), false);
+  $("loadingText").textContent = t("barcode_looking", { code });
+  $("loadingTime").textContent = "";
   show($("loading"));
   announce(t("barcode_looking", { code }));
   try {
@@ -347,7 +379,7 @@ export function startVoice() {
 }
 
 export function openCamera() {
-  $("fileInput").click();
+  openPhotoCamera(usePhoto);
 }
 
 export function renderQuickChips() {
@@ -372,6 +404,8 @@ export function initScan() {
   $("clearBtn").addEventListener("click", clearImage);
   $("scanForm").addEventListener("submit", (e) => { e.preventDefault(); classify(); });
   $("readAllBtn").addEventListener("click", readAllResults);
+  $("scanAnotherBtn").addEventListener("click", scanAnother);
+  $("cancelBtn").addEventListener("click", () => inFlight?.controller.abort());
   $("followUpForm").addEventListener("submit", (e) => { e.preventDefault(); followUp(); });
 
   ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag"); }));

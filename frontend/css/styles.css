@@ -421,3 +421,16 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .cam-form { margin: 0 16px max(16px, env(safe-area-inset-bottom)); }
 .product-box p { margin: 4px 0; }
 .inferred { font-size: .85rem; color: var(--muted); }
+.cam-review-wrap { position: relative; max-width: 100%; max-height: 100%; }
+.cam-review-wrap img { display: block; max-width: 100%; max-height: calc(100dvh - 220px); }
+.crop-box { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0,0,0,.5); touch-action: none; cursor: move; }
+.crop-box:focus-visible { outline: 3px solid var(--focus); }
+.crop-handle { position: absolute; right: -14px; bottom: -14px; width: 28px; height: 28px; border-radius: 50%; background: #fff; cursor: nwse-resize; }
+.cam-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 16px max(16px, env(safe-area-inset-bottom)); }
+.cam-row .btn.ghost { color: #fff; }
+.cam-side { min-width: 96px; }
+.cam-shutter { width: 72px; height: 72px; border-radius: 50%; border: 5px solid #fff; background: rgba(255,255,255,.85); cursor: pointer; flex: none; }
+.cam-shutter:active { transform: scale(.94); }
+.cam-shutter:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+#loadingTime { margin-inline-start: 6px; }
+.cam-row .btn[aria-pressed="true"] { background: rgba(255,255,255,.22); color: #fff; animation: none; }
