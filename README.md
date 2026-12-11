@@ -20,11 +20,11 @@ that will take it.
 
 | | Section | What you get |
 |---|---|---|
-| 📷 | **Scan** | Photo, voice or text → every item gets its bin, a reason, prep steps, the common mistake and a confidence meter. Mixed items are split into parts (cup → trash, lid → blue, sleeve → green). |
-| 📘 | **Guide** | Searchable A–Z rules for 75+ common items. Instant, works offline, no AI call. |
+| 📷 | **Scan** | Live camera (crop, retake), barcode, voice or text → every item gets its bin from the verified DSNY rules, prep steps, the official source and check date, and an honest "how sure" label. Mixed items are split into parts and numbered on the photo. Barcodes look up packaging in Open Food Facts. |
+| 📘 | **Guide** | 268 items built from the verified rules, searchable by name, brand, material, misspelling or question, with bin and material filters. Works offline, no AI call. |
 | 📍 | **Near me** | Your **DSNY pickup days** for any NYC address, with **calendar reminders** the night before, plus a **map of the nearest drop-off sites** for food scraps, electronics, clothes and hazardous waste (live NYC Open Data). |
-| 💬 | **Ask** | Free-form questions: "where do old laptops go?" |
-| 🎯 | **Quiz** | "Which bin?" game to learn the rules. |
+| 💬 | **Ask** | Questions answered from the verified rules and NYC data first ("where can I dispose of batteries?", "when is my next compost pickup?"), with sources and uncertainty labels. |
+| 🎯 | **Quiz** | Daily challenge, three levels (the hardest is common myths), a timed round, mistake review and achievements. Every answer comes from the verified rules. |
 | 🌱 | **Impact** | Personal dashboard (30-day chart, where your items went, your trickiest items), a **dorm & team leaderboard**, saved history, community totals. |
 
 Every scan result for compost, e-waste, hazardous waste or clothes has a **"Find a drop-off near me"** button that opens the map, already filtered.
@@ -98,7 +98,7 @@ binwise/
 │   ├── index.html  css/styles.css
 │   └── js/  main · scan · guide · local · ask · quiz · impact · community · account
 │            a11y (speech, captions, vibration) · i18n (11 languages) · guide-data
-├── tests/                   # 24 pytest tests, run without an API key or internet
+├── tests/                   # 90 pytest + 101 Node tests, run without an API key or internet
 └── render.yaml              # one-click free deploy (web service + Postgres)
 ```
 
@@ -129,7 +129,8 @@ Click, paste your `GEMINI_API_KEY`, and **Deploy Blueprint**. You get HTTPS (nee
 |---|---|---|
 | GET | `/api/health` | provider, model, languages, today's AI usage |
 | POST | `/api/classify` `{image?, text?, language, save?}` | items with bin, reason, prep steps, confidence, scene description |
-| POST | `/api/ask` `{question, context?, language}` | `{answer}` |
+| POST | `/api/ask` `{question, context?, language, lat?, lng?}` | `{answer, kind, rules, sources, uncertain, safety, sites}` |
+| GET | `/api/barcode/{code}` | Open Food Facts product, listed packaging, inferred items with verified bins |
 | GET | `/api/local/geocode?q=` | NYC address → coordinates |
 | GET | `/api/local/sites?type=&lat=&lng=` | nearest `food_scraps` · `electronics` · `textiles` · `special_waste` sites |
 | GET | `/api/local/schedule?lat=&lng=` | DSNY trash / recycling / compost / bulk days |
@@ -146,7 +147,7 @@ Click, paste your `GEMINI_API_KEY`, and **Deploy Blueprint**. You get HTTPS (nee
 - Building-manager view of the most often mis-sorted items
 
 ## Data sources
-[DSNY recycling rules](https://www.nyc.gov/recycle) · NYC Open Data: food scrap drop-off (`if26-z6xq`), electronics drop-off (`wshr-5vic`), DSNY special waste sites (`242c-ru4i`) · DSNY ArcGIS: textile drop-off locations, collection frequencies · [NYC GeoSearch](https://geosearch.planninglabs.nyc/) · map © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+[DSNY recycling rules](https://www.nyc.gov/recycle) · [Open Food Facts](https://world.openfoodfacts.org) (product data, ODbL) · NYC Open Data: food scrap drop-off (`if26-z6xq`), electronics drop-off (`wshr-5vic`), DSNY special waste sites (`242c-ru4i`) · DSNY ArcGIS: textile drop-off locations, collection frequencies · [NYC GeoSearch](https://geosearch.planninglabs.nyc/) · map © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 
 ## Team
 **Aditya Mahajan**, Computer Science @ NYU Tandon School of Engineering
