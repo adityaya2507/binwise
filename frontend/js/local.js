@@ -19,6 +19,8 @@ const REMINDER_HOUR = 20; // 8 pm the evening before pickup
 const LOCATION_KEY = "binwise_location_v1";
 const PLACES_KEY = "binwise_places_v1"; // saved addresses (this device; synced to the account when signed in)
 const MAX_PLACES = 5;
+const FAVS_KEY = "binwise_favorites_v1";
+const MAX_FAVS = 20;
 const CALENDAR_WEEKS = 4;
 const TRANSIT_HUB = "https://nyc-transit-hub-bwtw.onrender.com/plan/";
 
@@ -42,6 +44,62 @@ let here = loadLocation();
 let lastSchedule = null;
 let lastCalendar = null;
 let places = loadPlaces();
+let favorites = loadFavorites();
+let shownSites = [];
+
+function loadFavorites() {
+  try {
+    const list = JSON.parse(localStorage.getItem(FAVS_KEY) || "[]");
+    return Array.isArray(list) ? list.filter((f) => Number.isFinite(f?.lat) && Number.isFinite(f?.lng) && f.name).slice(0, MAX_FAVS) : [];
+  } catch { return []; }
+}
+
+const favKey = (f) => `${f.type}|${f.lat.toFixed(5)},${f.lng.toFixed(5)}`;
+const isFavorite = (site) => favorites.some((f) => favKey(f) === favKey(site));
+
+function storeFavorites() {
+  try { localStorage.setItem(FAVS_KEY, JSON.stringify(favorites)); } catch { /* ignore */ }
+  document.dispatchEvent(new CustomEvent("binwise:places"));
+}
+
+function toggleFavorite(site) {
+  if (isFavorite(site)) favorites = favorites.filter((f) => favKey(f) !== favKey(site));
+  else if (favorites.length < MAX_FAVS) {
+    favorites.push({ type: site.type, name: site.name.slice(0, 160), address: (site.address || "").slice(0, 200),
+      lat: site.lat, lng: site.lng, label: "" });
+  } else { toast(t("favs_full")); return; }
+  storeFavorites();
+  renderFavorites();
+}
+
+/** Favourite sites, for account sync. */
+export function getFavorites() { return favorites.slice(); }
+
+export function mergeFavorites(list) {
+  const seen = new Set();
+  favorites = [...(list || []), ...favorites].filter((f) => Number.isFinite(f?.lat) && Number.isFinite(f?.lng) && f.name)
+    .filter((f) => (seen.has(favKey(f)) ? false : seen.add(favKey(f)))).slice(0, MAX_FAVS);
+  try { localStorage.setItem(FAVS_KEY, JSON.stringify(favorites)); } catch { /* ignore */ }
+  renderFavorites();
+}
+
+function renderFavorites() {
+  const box = document.getElementById("favSites");
+  if (!box) return;
+  show(box, favorites.length > 0);
+  box.innerHTML = favorites.length ? `<h4>${t("favs_title")}</h4><ul class="fav-list">${favorites.map((f, i) => `<li>
+      <span><strong>${escapeHtml(f.name)}</strong> <span class="muted small">${t(`site_${f.type}`)} · ${escapeHtml(f.address)}</span></span>
+      <span class="fav-actions">
+        <a class="btn small" href="${directionsUrl(f)}" target="_blank" rel="noopener">${t("directions")}</a>
+        <button type="button" class="btn small ghost" data-unfav="${i}" aria-label="${escapeHtml(t("unfav", { name: f.name }))}">${t("remove")}</button>
+      </span></li>`).join("")}</ul>` : "";
+  box.querySelectorAll("[data-unfav]").forEach((b) => b.addEventListener("click", () => toggleFavorite(favorites[Number(b.dataset.unfav)])));
+  document.querySelectorAll("#siteList [data-fav]").forEach((b) => {
+    const on = isFavorite(shownSites[Number(b.dataset.fav)]);
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "★" : "☆";
+  });
+}
 
 function loadPlaces() {
   try {
@@ -184,6 +242,7 @@ async function loadSites() {
     const L = await loadLeaflet().catch(() => null);
     const data = await api(`/api/local/sites?type=${activeType}&lat=${here.lat}&lng=${here.lng}&limit=${LIST_SIZE}`);
     const sites = data.sites;
+    shownSites = sites;
     $("siteSource").innerHTML = sourceHtml(data.source, data.accepts);
     $("siteList").innerHTML = sites.map((s, i) => `<li class="site-item">
         <button type="button" class="site-main" data-i="${i}">
@@ -195,9 +254,13 @@ async function loadSites() {
           <span class="site-dist">${s.miles} ${t("miles")}</span>
           <a class="btn small" href="${directionsUrl(s)}" target="_blank" rel="noopener">${t("directions")}</a>
           <a class="btn small ghost" href="${transitUrl(s)}" target="_blank" rel="noopener">${t("transit_short")}</a>
+          <button type="button" class="btn small ghost fav-btn" data-fav="${i}" aria-pressed="false"
+            aria-label="${escapeHtml(t("fav_label", { name: s.name }))}">☆</button>
         </div>
       </li>`).join("") || `<li class="muted">${t("no_sites")}</li>`;
     announce(t("sites_found", { n: sites.length }));
+    $("siteList").querySelectorAll("[data-fav]").forEach((b) => b.addEventListener("click", () => toggleFavorite(sites[Number(b.dataset.fav)])));
+    renderFavorites();
 
     if (L && map) {
       markersLayer.clearLayers();
@@ -406,4 +469,5 @@ export function initLocal() {
   if (here) $("locLabel").textContent = here.label || t("your_location");
   renderTypeChips();
   renderPlaces();
+  renderFavorites();
 }

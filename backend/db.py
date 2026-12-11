@@ -82,6 +82,17 @@ class Membership(Base):
     joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class Preferences(Base):
+    """Settings a signed-in user chose to sync: saved addresses, favourite sites, language, profile.
+    Separate table so it is created on existing databases without a migration."""
+
+    __tablename__ = "preferences"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    data: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
 def init_db() -> None:
     Base.metadata.create_all(engine)
 

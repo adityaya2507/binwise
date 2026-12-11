@@ -68,7 +68,17 @@ function changeLanguage(code) {
   if (!$("tab-impact").hidden) renderCommunity();
   retranslateResults();
   announce(`${t("language")}: ${LANGUAGE_NAMES[code]}`);
+  document.dispatchEvent(new CustomEvent("binwise:language", { detail: code }));
 }
+
+// A signed-in account can bring its saved language to this device.
+document.addEventListener("binwise:set-language", (e) => {
+  const code = e.detail;
+  if (code && code !== getLanguage() && LANGUAGE_NAMES[code] && [...$("language").options].some((o) => o.value === code)) {
+    $("language").value = code;
+    changeLanguage(code);
+  }
+});
 
 // ---------- settings dialog ----------
 function syncSettingsUI() {

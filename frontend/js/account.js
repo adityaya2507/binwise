@@ -1,7 +1,8 @@
 // Accounts: sign up / sign in / sign out / delete, and the saved-history list.
 
 import { api } from "./api.js";
-import { t } from "./i18n.js";
+import { t, getLanguage } from "./i18n.js";
+import { getPlaces, mergePlaces, getFavorites, mergeFavorites } from "./local.js";
 import { announce, toast } from "./a11y.js";
 import { $, escapeHtml, show, bin, binLabel } from "./ui.js";
 
@@ -12,8 +13,56 @@ const listeners = [];
 export function getUser() { return currentUser; }
 export function onUserChange(fn) { listeners.push(fn); }
 
+const SYNC_DELAY_MS = 800;
+let syncTimer = null;
+let syncReady = false; // don't push until this device has merged the account's copy
+
+// Pull the account's saved addresses / favourites / language, merge with this device, push the union back.
+async function pullPrefs() {
+  syncReady = false;
+  try {
+    const prefs = await call("/api/account/prefs", null, "GET");
+    mergePlaces(prefs.places);
+    mergeFavorites(prefs.favorites);
+    if (prefs.language) document.dispatchEvent(new CustomEvent("binwise:set-language", { detail: prefs.language }));
+    syncReady = true;
+    pushPrefs();
+  } catch { /* offline or signed out: local copies keep working */ }
+}
+
+function pushPrefs() {
+  if (!currentUser || !syncReady) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    const clean = (p) => ({ label: (p.label || "").slice(0, 120), lat: p.lat, lng: p.lng });
+    call("/api/account/prefs", {
+      places: getPlaces().map(clean),
+      favorites: getFavorites().map((f) => ({ ...clean(f), type: f.type, name: f.name, address: f.address || "" })),
+      language: getLanguage(),
+    }, "PUT").catch(() => { /* retried on the next change */ });
+  }, SYNC_DELAY_MS);
+}
+
+async function exportData() {
+  try {
+    const data = await call("/api/account/export", null, "GET");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "binwise-my-data.json" });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(t("export_done"));
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
 function setUser(user) {
+  const wasSignedIn = Boolean(currentUser);
   currentUser = user;
+  if (user && !wasSignedIn) pullPrefs();
+  if (!user) syncReady = false;
   $("accountBtnText").textContent = user ? user.email.split("@")[0] : t("sign_in");
   $("accountBtn").setAttribute("aria-label", user ? `${t("account")}: ${user.email}` : t("sign_in"));
   listeners.forEach((fn) => fn(user));
@@ -146,6 +195,9 @@ export async function initAccount() {
   $("authSwitch").addEventListener("click", () => { mode = mode === "login" ? "signup" : "login"; renderDialog(); });
   $("showPassword").addEventListener("change", (e) => { $("authPassword").type = e.target.checked ? "text" : "password"; });
   $("signOutBtn").addEventListener("click", signOut);
+  $("exportBtn").addEventListener("click", exportData);
+  document.addEventListener("binwise:places", pushPrefs);
+  document.addEventListener("binwise:language", pushPrefs);
   $("deleteForm").addEventListener("submit", deleteAccount);
   $("savedSignInBtn").addEventListener("click", openAccount);
   $("clearHistoryBtn").addEventListener("click", async () => {

@@ -157,6 +157,7 @@
         <div id="siteTypes" class="chips" role="group" data-i18n-label="sites_title"></div>
         <div id="map" class="map" role="region" data-i18n-label="map_label"></div>
         <ul id="siteList" class="site-list" aria-live="polite"></ul>
+        <div id="favSites" class="fav-sites hidden"></div>
         <div id="siteSource"><p class="muted small" data-i18n="sites_source">Sites from NYC Open Data (DSNY). Hours change — check before you go.</p></div>
       </section>
     </section>
@@ -393,6 +394,8 @@
 
     <div id="accountInfo" class="hidden">
       <p><span data-i18n="signed_in_as">Signed in as</span> <strong id="accountEmail"></strong></p>
+      <p class="muted small" data-i18n="sync_note">Your saved addresses, favourite drop-off sites and language sync to this account.</p>
+      <button id="exportBtn" type="button" class="btn big" data-i18n="export_data">Download my data</button>
       <button id="signOutBtn" type="button" class="btn big" data-i18n="sign_out">Sign out</button>
       <details class="danger-zone">
         <summary data-i18n="delete_account">Delete my account and history</summary>

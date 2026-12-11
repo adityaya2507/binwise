@@ -458,3 +458,9 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .up-holiday { grid-column: 1 / -1; font-size: .85rem; color: var(--ink); }
 .warn { color: #8a4b00; }
 @media (prefers-color-scheme: dark) { .warn { color: #f0b46a; } }
+.fav-sites h4 { margin: 1rem 0 .4rem; }
+.fav-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.fav-list li { display: flex; justify-content: space-between; gap: .6rem; align-items: center; flex-wrap: wrap; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.fav-actions { display: flex; gap: .4rem; }
+.fav-btn { min-width: 44px; font-size: 1.1rem; }
+.fav-btn[aria-pressed=true] { color: #b57d00; }
