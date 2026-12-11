@@ -138,7 +138,7 @@ const STRINGS = {
     find_compost: "Find a compost drop-off", find_dropoff: "Find a drop-off near me",
     insights_title: "Your sorting dashboard", insights_pitch: "Sign in to see your sorting over time, your top items and the ones you find tricky.",
     last_30_days: "Last 30 days", where_it_went: "Where your items went", top_items: "Most sorted", tricky_items: "Tricky for you",
-    kept_out_pct: "kept out of landfill", chart_label: "{n} items sorted in the last 30 days", days_ago_30: "30 days ago", today: "Today",
+    kept_out_pct: "of items identified belong in recycling, compost or a drop-off (scans, not confirmed disposals)", chart_label: "{n} items sorted in the last 30 days", days_ago_30: "30 days ago", today: "Today",
     no_tricky: "Nothing tricky yet!",
     lb_title: "Dorm & team leaderboard", team_pitch: "Sign in and join your dorm or club to compete.", leave_team: "Leave",
     custom_team: "Other (type a name)…", custom_placeholder: "Club or team name", join: "Join", choose_team: "Choose your dorm or team…",

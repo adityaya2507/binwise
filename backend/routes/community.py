@@ -25,7 +25,6 @@ from backend.services.auth import optional_user, require_user
 router = APIRouter(prefix="/api")
 
 TEAM_ALLOWED = re.compile(r"^[\w .,'&()\-/]+$", re.UNICODE)
-LOW_CONFIDENCE = 0.6
 DIVERTED_BINS = {"BLUE_RECYCLING", "GREEN_PAPER", "BROWN_COMPOST", "SPECIAL_DROPOFF", "DONATE_REUSE"}
 
 
@@ -124,7 +123,8 @@ def insights(request: Request, user: User = Depends(require_user), db: Session =
             name = str(it.get("name", "")).strip().lower()[:60]
             if name:
                 names[name] += 1
-                if float(it.get("confidence") or 1) < LOW_CONFIDENCE:
+                # items the identifier wasn't sure about, or that needed the person to confirm the material
+                if it.get("certainty") in ("unsure", "likely") or it.get("needs_confirmation"):
                     tricky[name] += 1
     today = utcnow().date()
     days = [(today - timedelta(days=i)).isoformat() for i in range(INSIGHTS_DAYS - 1, -1, -1)]
