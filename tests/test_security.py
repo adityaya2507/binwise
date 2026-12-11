@@ -19,7 +19,8 @@ def test_security_headers_on_pages_and_api():
     for path in ("/", "/api/health", "/static/js/main.js"):
         h = c.get(path).headers
         assert "frame-ancestors 'none'" in h["content-security-policy"], path
-        assert "script-src 'self' https://cdnjs.cloudflare.com" in h["content-security-policy"]
+        assert "script-src 'self';" in h["content-security-policy"]  # no outside scripts at all
+        assert "cdnjs" not in h["content-security-policy"]
         assert h["x-content-type-options"] == "nosniff" and "camera=(self)" in h["permissions-policy"]
 
 
@@ -101,3 +102,21 @@ def test_rate_limit_ip_cannot_be_forged():
     assert client_ip(req({"x-forwarded-for": "6.6.6.6, 99.61.165.29, 104.22.17.40"})) == "99.61.165.29"  # forged first entry ignored
     assert client_ip(req({"x-forwarded-for": "99.61.165.29"})) == "99.61.165.29"
     assert client_ip(req({})) == "10.0.0.1"
+
+
+LEAFLET_SHA256 = "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"  # npm leaflet@1.9.4 dist/leaflet.js
+
+
+def test_leaflet_is_self_hosted_and_unchanged():
+    """The map library is served by BinWise (no CDN), and the file is byte-for-byte the published 1.9.4 release."""
+    import hashlib
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent / "frontend"
+    js = root / "vendor" / "leaflet-1.9.4" / "leaflet.js"
+    assert hashlib.sha256(js.read_bytes()).hexdigest() == LEAFLET_SHA256
+    assert (root / "vendor" / "leaflet-1.9.4" / "LICENSE").exists()
+    local = (root / "js" / "local.js").read_text()
+    assert "cdnjs" not in local and "/static/vendor/leaflet-1.9.4/leaflet.js" in local
+    c = TestClient(app)
+    assert c.get("/static/vendor/leaflet-1.9.4/leaflet.js").status_code == 200
+    assert c.get("/static/vendor/leaflet-1.9.4/leaflet.css").status_code == 200

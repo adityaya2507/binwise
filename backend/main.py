@@ -39,13 +39,13 @@ logging.getLogger("uvicorn.access").addFilter(_NoQueryStrings())
 
 app = FastAPI(title="BinWise", version="2.0.0")
 
-# Browser security headers on every response. The only outside code is Leaflet from cdnjs; map tiles come
-# from OpenStreetMap; everything else (API, fonts, icons) is served by BinWise itself.
+# Browser security headers on every response. No outside code runs on the page: Leaflet is served from
+# frontend/vendor. Map tiles come from OpenStreetMap; everything else is served by BinWise itself.
 CSP = "; ".join([
     "default-src 'self'",
-    "script-src 'self' https://cdnjs.cloudflare.com",
-    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",   # inline style attributes carry bin colours
-    "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",   # inline style attributes carry bin colours
+    "img-src 'self' data: blob: https://*.tile.openstreetmap.org",
     "connect-src 'self'",
     "media-src 'self' blob:",
     "worker-src 'self'",

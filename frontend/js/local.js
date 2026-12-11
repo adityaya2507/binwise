@@ -6,8 +6,10 @@ import { announce, toast } from "./a11y.js";
 import { $, escapeHtml, show } from "./ui.js";
 import { ico } from "./constants.js";
 
-const LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
-const LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+// Leaflet is served by BinWise itself (frontend/vendor, copied from the npm package leaflet@1.9.4, BSD-2-Clause),
+// so no outside script runs on the page and the file can't change under us (its hash is checked in the tests).
+const LEAFLET_JS = "/static/vendor/leaflet-1.9.4/leaflet.js";
+const LEAFLET_CSS = "/static/vendor/leaflet-1.9.4/leaflet.css";
 const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Data: NYC Open Data / DSNY';
 const NYC_CENTER = [40.7128, -74.006];
