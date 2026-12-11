@@ -26,7 +26,7 @@ ITEMS = [
     ("Metal lid from a can", "metal", "can lid", "none", "Careful: the edge is sharp."),
     ("Metal shelving or bed frame", "metal", "metal shelf bed frame", "none", ""),
     ("Metal desk or filing cabinet", "metal", "steel cabinet", "none", ""),
-    ("Bike (no battery)", "metal", "bicycle", "none", "Donate it if it still rides."),
+    ("Bike (non-electric)", "metal", "bicycle", "none", "Donate it if it still rides."),
     # glass
     ("Glass bottle", "glass_bottle_jar", "beer bottle wine bottle soda bottle", "none", ""),
     ("Glass jar", "glass_bottle_jar", "pasta sauce jar jam jar pickle jar mason jar baby food jar", "none", ""),
@@ -271,7 +271,7 @@ ITEMS = [
     ("Medications", "medication", "pills prescription drugs expired medicine", "none", ""),
     ("Needles and syringes", "sharps_medical", "sharps insulin needle lancet epipen", "none", ""),
     # textiles
-    ("Clothes", "textiles", "clothing shirt pants jeans dress jacket", "none", ""),
+    ("Clothes", "textiles", "clothing shirt pants jeans dress jacket textile textiles fabric", "none", ""),
     ("Shoes", "textiles", "sneakers boots", "none", ""),
     ("Bags and purses", "textiles", "backpack handbag", "none", ""),
     ("Bed linens and towels", "textiles", "sheets blanket pillowcase", "none", ""),

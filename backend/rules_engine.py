@@ -42,17 +42,6 @@ def category_guide() -> str:
     return "\n".join(f"- {key}: {rule['examples']}" for key, rule in load()["rules"].items())
 
 
-def rules_text() -> str:
-    """Every rule as short lines, with its source (for the assistant's prompt)."""
-    data = load()
-    lines = []
-    for key, rule in data["rules"].items():
-        source = data["sources"][rule["source"]]
-        extra = f" Exceptions: {' '.join(rule['exceptions'])}" if rule["exceptions"] else ""
-        lines.append(f"- {rule['title']} ({rule['examples']}) → {rule['bin']}. {rule['method']}{extra} [Source: {source['title']}, {source['url']}]")
-    return "\n".join(lines)
-
-
 def rule_card(key: str) -> dict:
     """A rule as the app shows it: what to do, how, exceptions, the official source and when it was checked."""
     data = load()

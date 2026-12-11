@@ -263,6 +263,12 @@ async function searchAddress(e) {
   }
 }
 
+/** The saved Near me location, rounded to ~100 m (enough for "nearest"), or null. */
+export function savedLocation() {
+  if (!here) return null;
+  return { lat: Math.round(here.lat * 1000) / 1000, lng: Math.round(here.lng * 1000) / 1000 };
+}
+
 // Called from scan results: "find a drop-off near me" for this kind of item
 export function showSitesFor(type) {
   if (type in SITE_TYPES) activeType = type;

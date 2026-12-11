@@ -22,6 +22,8 @@ class AskRequest(BaseModel):
     question: str = Field(max_length=MAX_QUESTION_CHARS)
     context: str = Field(default="", max_length=MAX_CONTEXT_CHARS)
     language: str = DEFAULT_LANGUAGE
+    lat: float | None = Field(default=None, ge=-90, le=90)   # the user's saved Near me location, if any
+    lng: float | None = Field(default=None, ge=-180, le=180)
 
 
 class ReportRequest(BaseModel):

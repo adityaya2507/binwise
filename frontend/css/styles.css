@@ -184,6 +184,14 @@ main:focus { outline: none; }
 .msg.user { align-self: flex-end; background: var(--brand-2); color: #fff; border-end-end-radius: 6px; }
 .msg.bot { align-self: flex-start; background: var(--card); box-shadow: var(--shadow); border-end-start-radius: 6px; }
 .high-contrast .msg.user { color: #000; }
+.msg.bot p { margin: 0 0 6px; }
+.ask-badge { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.ask-badge.verified::before { content: "✓ "; }
+.ask-badge.uncertain::before, .ask-badge.safety::before { content: "⚠ "; }
+.ask-badge.safety { color: var(--ink); }
+.ask-sites { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 6px; white-space: normal; }
+.ask-sites li { display: flex; flex-direction: column; border-inline-start: 3px solid var(--line); padding-inline-start: 8px; }
+.ask-examples { margin: 6px 0 10px; }
 
 /* ===== Quiz ===== */
 .quiz-card { padding: 22px; text-align: center; }

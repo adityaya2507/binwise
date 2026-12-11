@@ -73,7 +73,7 @@ def ask(req: AskRequest, request: Request):
     limits.check_rate_limit(request, "ask", ASK_PER_MINUTE)
     if not req.question.strip():
         raise HTTPException(400, "Ask a question.")
-    return ai.ask(req.question.strip(), req.context, req.language)
+    return ai.ask(req.question.strip(), req.context, req.language, req.lat, req.lng)
 
 
 @router.get("/stats")

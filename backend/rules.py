@@ -15,8 +15,6 @@ ALL_BINS = [BIN_BLUE, BIN_GREEN, BIN_BROWN, BIN_TRASH, BIN_SPECIAL, BIN_DONATE]
 
 from backend import rules_engine  # noqa: E402
 
-# The verified rules, as text for the question-answering prompt (built from data/nyc_rules.json).
-NYC_RULES = rules_engine.rules_text()
 
 SYSTEM_PROMPT = f"""You are BinWise's identifier. You look at a photo and/or a text description and say
 WHAT each item to be thrown away is: its name, material and category. You do NOT decide bins: a
@@ -43,13 +41,7 @@ HOW TO IDENTIFY:
 - Write names, questions and descriptions in the language requested by the user.
 """
 
-ASK_SYSTEM_PROMPT = f"""You are BinWise, a friendly, concise guide to New York City waste sorting.
-Answer in 2-5 sentences using ONLY the verified rules below. If the rules don't cover the question,
-say so and point to nyc.gov/howtogetridof or 311; never invent rules or statistics. For hazardous,
-medical or flammable items give only the official disposal route. Answer in the user's language.
-
-{NYC_RULES}
-"""
+# The assistant's prompt lives in backend/assistant.py (ai_prompt), with rule ids it must cite.
 
 ITEM_SCHEMA = {
     "type": "object",

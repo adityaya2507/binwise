@@ -32,8 +32,8 @@ from backend.config import (
     language_name,
 )
 from backend.demo import demo_answer, demo_classify
-from backend import rules_engine
-from backend.rules import ASK_SYSTEM_PROMPT, CLASSIFY_SCHEMA, SYSTEM_PROMPT
+from backend import assistant, rules_engine
+from backend.rules import CLASSIFY_SCHEMA, SYSTEM_PROMPT
 from backend.services.limits import cache_get, cache_key, cache_put, take_daily_ai_call
 
 log = logging.getLogger("binwise.ai")
@@ -307,26 +307,68 @@ def classify(image: str | None, text: str | None, language: str) -> dict:
         return result
 
 
-def ask(question: str, context: str, language: str) -> dict:
+def _chat(messages: list) -> str:
+    def task(route: Route) -> str:
+        return _ask_claude(route, messages) if route.provider == PROVIDER_CLAUDE else _ask_openai_compat(route, messages)
+    return _run(task)
+
+
+def _translate(result: dict, language: str) -> dict:
+    """A verified answer is written in English; other languages get a faithful AI translation
+    (cached). If the AI isn't available, the English answer is better than none."""
+    if language == "en" or not _routes:
+        return result
+    key = cache_key("translate", language, result["answer"], "")
+    cached = cache_get(key)
+    if cached:
+        return {**result, "answer": cached["answer"], "translated": True}
+    if not take_daily_ai_call():
+        return result
+    try:
+        answer = _chat([{"role": "system", "content": assistant.translate_prompt(language_name(language))},
+                        {"role": "user", "content": result["answer"]}])
+    except RouteError:
+        return result
+    cache_put(key, {"answer": answer})
+    return {**result, "answer": answer, "translated": True}
+
+
+def ask(question: str, context: str, language: str, lat: float | None = None, lng: float | None = None) -> dict:
+    """Answer from the verified rules and NYC data first; the AI only for what they don't settle."""
+    from backend.services import local_data
+
+    if not context:
+        if assistant.SCHEDULE_PATTERN.search(question) and (assistant.WHEN_PATTERN.search(question) or "my" in question.lower()):
+            return _translate(assistant.schedule_answer(question, lat, lng, local_data), language)
+        matches = assistant.match_items(question)
+        if matches:
+            return _translate(assistant.rule_answer(question, matches, lat, lng, local_data), language)
+    if assistant.DANGER_PATTERN.search(question):
+        return _translate(assistant.danger_answer(), language)
     if not _routes:
-        return {"answer": demo_answer(question), "demo": True}
-    messages = [{"role": "system", "content": ASK_SYSTEM_PROMPT}]
+        return {**assistant.not_covered(demo_answer(question)), "demo": True}
+
+    messages = [{"role": "system", "content": assistant.ai_prompt()}]
     if context:
         messages.append({"role": "system", "content": f"Items the user just scanned: {context}"})
     messages.append({"role": "user", "content": f"(Answer in {language_name(language)}) {question}"})
-    key = cache_key("ask", language, question, context)
+    key = cache_key("ask2", language, question, context)
     cached = cache_get(key)
     if cached:
         return {**cached, "cached": True}
     if not take_daily_ai_call():
-        return {"answer": DAILY_LIMIT_NOTICE, "demo": True}
-
-    def task(route: Route) -> str:
-        return _ask_claude(route, messages) if route.provider == PROVIDER_CLAUDE else _ask_openai_compat(route, messages)
-
+        return {**assistant.not_covered(DAILY_LIMIT_NOTICE), "demo": True}
     try:
-        result = {"answer": _run(task), "demo": False}
-        cache_put(key, result)
-        return result
+        raw = _chat(messages)
     except RouteError as err:
-        return {"answer": f"{_notice_for(err)} {demo_answer(question)}", "demo": True}
+        return {**assistant.not_covered(_notice_for(err)), "demo": True}
+    answer, rule_ids = assistant.parse_ai_answer(raw)
+    if rule_ids:
+        result = assistant._empty(answer, "ai")
+        result.update(rules=rule_ids, sources=assistant._dedupe([assistant._source(r) for r in rule_ids]),
+                      safety=any(r in assistant.SAFETY_RULES for r in rule_ids), ai=True,
+                      uncertain=any(rules_engine.rule_card(r)["verified"] is None for r in rule_ids))
+    else:  # the AI used no verified rule: show its words, clearly marked, with the official fallback
+        result = {**assistant.not_covered(), "answer": answer, "ai": True}
+    cache_put(key, result)
+    return result

@@ -541,7 +541,7 @@
 "note": ""
 },
 {
-"name": "Bike (no battery)",
+"name": "Bike (non-electric)",
 "aliases": "bicycle",
 "rule": "metal",
 "note": "Donate it if it still rides."
@@ -674,7 +674,7 @@
 },
 {
 "name": "Clothes",
-"aliases": "clothing shirt pants jeans dress jacket",
+"aliases": "clothing shirt pants jeans dress jacket textile textiles fabric",
 "rule": "textiles",
 "note": ""
 },
