@@ -18,8 +18,14 @@ CERTAINTY = ("clear", "likely", "unsure")
 SOILED = ("none", "light", "heavy", "unknown")
 
 
+# Rule edits made by a rules admin (backend/routes/rules_admin.py), stored in the database and applied
+# on top of the rules file: rule id -> {"fields": {...}, "source_title", "source_url", "verified", "change_id"}.
+EDITABLE = ("title", "bin", "method", "prep", "exceptions", "mistake")
+_overrides: dict[str, dict] = {}
+
+
 @lru_cache(maxsize=1)
-def load() -> dict:
+def _file() -> dict:
     data = json.loads(RULES_PATH.read_text())
     for key, rule in data["rules"].items():
         if rule["source"] not in data["sources"]:
@@ -27,8 +33,35 @@ def load() -> dict:
     return data
 
 
+@lru_cache(maxsize=1)
+def load() -> dict:
+    """The rules in force: the reviewed rules file, plus any admin edits (each with its own official source and date)."""
+    base = _file()
+    if not _overrides:
+        return base
+    data = {**base, "sources": dict(base["sources"]), "rules": {k: dict(v) for k, v in base["rules"].items()}}
+    for key, ov in _overrides.items():
+        if key not in data["rules"]:
+            continue  # a rule removed from the file since the edit: the file wins
+        src = f"admin_{ov['change_id']}"
+        data["sources"][src] = {"title": ov["source_title"], "url": ov["source_url"]}
+        data["rules"][key].update({k: v for k, v in ov["fields"].items() if k in EDITABLE})
+        data["rules"][key].update({"source": src, "verified": ov["verified"], "admin_change": ov["change_id"]})
+    data["version"] = f"{base['version']}+{max(ov['change_id'] for ov in _overrides.values())}"
+    return data
+
+
+def set_overrides(overrides: dict[str, dict]) -> dict:
+    """Replace the admin edits in force (called at startup and after every admin change)."""
+    _overrides.clear()
+    _overrides.update(overrides)
+    load.cache_clear()
+    return load()
+
+
 def reload() -> dict:
     """After the rules file changes (tests, an admin update)."""
+    _file.cache_clear()
     load.cache_clear()
     return load()
 
@@ -47,7 +80,7 @@ def rule_card(key: str) -> dict:
     data = load()
     rule = data["rules"][key]
     source = data["sources"][rule["source"]]
-    return {
+    card = {
         "id": key,
         "title": rule["title"],
         "bin": rule["bin"],
@@ -58,6 +91,9 @@ def rule_card(key: str) -> dict:
         "source_url": source["url"],
         "verified": rule["verified"],
     }
+    if rule.get("admin_change"):
+        card["admin_change"] = rule["admin_change"]  # edited by a rules admin since the file was reviewed
+    return card
 
 
 def decide(category: str, soiled: str = "none") -> dict | None:

@@ -20,6 +20,7 @@ from backend.routes.api import router as api_router
 from backend.routes.community import router as community_router
 from backend.routes.institutions import router as institutions_router
 from backend.routes.local import router as local_router
+from backend.routes.rules_admin import load_at_startup as load_rule_changes, router as rules_admin_router
 
 logging.basicConfig(level=logging.INFO)
 
@@ -76,16 +77,24 @@ async def security_headers(request: Request, call_next):
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
     return response
 init_db()
+load_rule_changes()  # admin edits to the verified rules, kept in the database
 app.include_router(api_router)
 app.include_router(accounts_router)
 app.include_router(community_router)
 app.include_router(institutions_router)
 app.include_router(local_router)
+app.include_router(rules_admin_router)
 
 
 @app.get("/", include_in_schema=False)
 def index():
     return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/admin/rules", include_in_schema=False)
+def rules_admin_page():
+    # The page is public; its data (/api/admin/rules) is only served to rules admins.
+    return FileResponse(FRONTEND_DIR / "admin-rules.html")
 
 
 # ---------- installable app (PWA) ----------

@@ -32,11 +32,30 @@ function writeJSON(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
 }
 
+/** A rules admin can update a rule on the server after guide.json was built; the live rules win (when online). */
+export function applyLiveRules(data, live) {
+  for (const rule of live?.rules || []) {
+    if (!data.rules[rule.id]) continue; // the guide only shows rules it has items for
+    const { examples, ...card } = rule;
+    data.rules[rule.id] = card;
+  }
+  if (live?.version) data.rules_version = live.version;
+  return data;
+}
+
+async function overlayLiveRules(data) {
+  try {
+    const res = await fetch("/api/rules", { cache: "no-cache" });
+    if (res.ok) applyLiveRules(data, await res.json());
+  } catch { /* offline: the built-in rules */ }
+}
+
 async function fetchGuide() {
   try {
     const res = await fetch("/static/data/guide.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(res.statusText);
     const data = await res.json();
+    await overlayLiveRules(data);
     writeJSON(CACHE_KEY, data);
     return data;
   } catch {

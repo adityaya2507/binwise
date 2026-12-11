@@ -106,6 +106,26 @@ class Campaign(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class RuleChange(Base):
+    """An edit to a verified rule made by a rules admin, with the official page it came from and the date
+    it was checked. Kept forever (an audit trail); reverting marks it reverted instead of deleting it."""
+
+    __tablename__ = "rule_changes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    rule_id: Mapped[str] = mapped_column(String(60), index=True)
+    fields: Mapped[dict] = mapped_column(JSON)
+    previous: Mapped[dict] = mapped_column(JSON)          # the rule as it was just before this change
+    source_title: Mapped[str] = mapped_column(String(160))
+    source_url: Mapped[str] = mapped_column(String(400))
+    verified: Mapped[str] = mapped_column(String(10))     # YYYY-MM-DD: when the admin checked the official page
+    note: Mapped[str] = mapped_column(String(400))        # why it changed
+    editor_email: Mapped[str] = mapped_column(String(254))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    reverted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    reverted_by: Mapped[str | None] = mapped_column(String(254), nullable=True)
+
+
 def init_db() -> None:
     Base.metadata.create_all(engine)
 

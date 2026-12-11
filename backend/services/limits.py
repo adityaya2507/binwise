@@ -104,6 +104,12 @@ def cache_put(key: str, value: dict) -> None:
             _cache.popitem(last=False)
 
 
+def clear_cache() -> None:
+    """Drop every cached answer (after a rules admin changes a rule, cached answers may carry the old one)."""
+    with _lock:
+        _cache.clear()
+
+
 def reset_for_tests() -> None:
     with _lock:
         _hits.clear()

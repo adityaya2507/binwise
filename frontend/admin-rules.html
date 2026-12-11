@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>BinWise rules admin</title>
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <style>
+    body { background: var(--bg); color: var(--ink); }
+    .admin { max-width: 900px; margin: 0 auto; padding: 18px 16px 60px; }
+    .admin header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rule-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+    .rule-row:first-child { border-top: none; }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--line); }
+    .tag.edited { background: #fff4cc; color: #5c4600; }
+    form.rule-form { display: grid; gap: 10px; }
+    form.rule-form label { display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
+    form.rule-form input, form.rule-form select, form.rule-form textarea { font: inherit; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+    form.rule-form textarea { min-height: 70px; }
+    fieldset { border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 10px; }
+    .change { padding: 10px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+    .change.reverted { opacity: .6; }
+    .change pre { white-space: pre-wrap; font-size: .82rem; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <main class="admin" id="main">
+    <header>
+      <h1>Verified rules admin</h1>
+      <a class="btn ghost small" href="/">Back to BinWise</a>
+    </header>
+    <p class="muted">Change a rule when NYC's official guidance changes. Every change must cite the official nyc.gov page
+      and the date you checked it. Changes apply immediately to scans, the guide, the quiz and the assistant, are kept
+      in a history, and can be reverted. New categories need a code change.</p>
+    <div id="status" class="notice hidden" role="status"></div>
+    <section id="editor" class="card pad hidden" aria-labelledby="editorTitle">
+      <h2 id="editorTitle">Edit rule</h2>
+      <form id="ruleForm" class="rule-form">
+        <input type="hidden" name="rule_id" />
+        <label>Title <input name="title" maxlength="120" required /></label>
+        <label>Bin <select name="bin"></select></label>
+        <label>What to do (method) <textarea name="method" maxlength="600" required></textarea></label>
+        <label>Preparation steps (one per line) <textarea name="prep"></textarea></label>
+        <label>Exceptions (one per line) <textarea name="exceptions"></textarea></label>
+        <label>Common mistake <input name="mistake" maxlength="300" /></label>
+        <fieldset>
+          <legend>Evidence (required)</legend>
+          <label>Official page title <input name="source_title" maxlength="160" required placeholder="DSNY: …" /></label>
+          <label>Official page URL (https://…nyc.gov) <input name="source_url" type="url" maxlength="400" required /></label>
+          <label>Date you checked it <input name="verified" type="date" required /></label>
+          <label>Why it changed <input name="note" maxlength="400" required minlength="5" /></label>
+        </fieldset>
+        <div class="action-row">
+          <button class="btn primary" type="submit">Save change</button>
+          <button class="btn ghost" type="button" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </section>
+    <section class="card pad" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">Rules <span id="version" class="muted small"></span></h2>
+      <div id="rules"></div>
+    </section>
+    <section class="card pad" aria-labelledby="historyTitle">
+      <h2 id="historyTitle">Change history</h2>
+      <div id="history"><p class="muted">No changes yet.</p></div>
+    </section>
+  </main>
+  <script type="module" src="/static/js/admin-rules.js"></script>
+</body>
+</html>
