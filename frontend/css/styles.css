@@ -495,3 +495,11 @@ h4 { margin: 16px 0 6px; font-size: .95rem; }
 .method-note { margin-top: .8rem; }
 .method-note summary { cursor: pointer; font-weight: 600; }
 .done-btn[aria-pressed=true] { border-color: var(--brand-2); color: var(--brand-2); }
+#campusSelect { display: block; margin: .3rem 0 .8rem; min-height: 44px; padding: 0 .6rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+.campus-disclaimer { padding: .6rem .8rem; border-radius: var(--radius-sm); background: color-mix(in srgb, #c96500 10%, var(--card)); font-size: .9rem; }
+.campus-admin { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.campus-admin h5 { margin: .6rem 0 .3rem; }
+.campus-qr { display: block; margin: .6rem 0; background: #fff; border-radius: 8px; }
+.campaign-form { display: grid; gap: .3rem; max-width: 420px; }
+.campaign-form input, .campaign-form textarea { font: inherit; padding: .5rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.site-side { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; align-items: center; }

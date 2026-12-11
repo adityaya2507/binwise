@@ -1,0 +1,42 @@
+{
+ "id": "nyu",
+ "name": "NYU campus profile (independent)",
+ "short": "NYU",
+ "disclaimer": "BinWise is an independent student project. This profile is not affiliated with, endorsed by or run by New York University.",
+ "jurisdiction": "NYC (DSNY rules apply)",
+ "residences": [
+  "Brittany Hall",
+  "Founders Hall",
+  "Lipton Hall",
+  "Rubin Hall",
+  "Third North",
+  "University Hall",
+  "Weinstein Hall",
+  "Othmer Hall",
+  "Clark Street",
+  "Gramercy Green",
+  "Lafayette Hall",
+  "Palladium Hall",
+  "Carlyle Court",
+  "Coral Towers",
+  "Alumni Hall",
+  "Broome Street",
+  "Off-campus"
+ ],
+ "rules": [],
+ "rules_note": "No campus-specific sorting rules have been verified yet, so NYC (DSNY) rules apply everywhere. An institution adds its own rules here, each with a source and a check date.",
+ "locations": [],
+ "locations_note": "No campus drop-off locations have been verified yet. An institution adds its own bins and drop-off points here, each with a source and a check date.",
+ "challenges": [
+  {
+   "id": "daily-quiz",
+   "title": "Daily sorting challenge",
+   "detail": "Everyone gets the same 5 items each day in the Quiz tab."
+  },
+  {
+   "id": "no-myths",
+   "title": "Myth-buster week",
+   "detail": "Score 100% on the advanced (myths) quiz level."
+  }
+ ]
+}

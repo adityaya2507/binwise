@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.config import AUTH_PER_MINUTE, HISTORY_PAGE_SIZE, HISTORY_PER_MINUTE
-from backend.db import Membership, Preferences, Scan, User, get_db, utcnow
+from backend.db import Campaign, Membership, Preferences, Scan, User, get_db, utcnow
 from backend.services import limits
 from backend.services.auth import (
     authenticate,
@@ -128,6 +128,7 @@ def delete_account(body: DeleteAccountRequest, request: Request, response: Respo
     # SQLite doesn't enforce ON DELETE CASCADE, so remove the side tables explicitly
     db.execute(delete(Membership).where(Membership.user_id == user.id))
     db.execute(delete(Preferences).where(Preferences.user_id == user.id))
+    db.execute(delete(Campaign).where(Campaign.created_by == user.id))
     db.delete(user)
     db.commit()
     return {"ok": True}

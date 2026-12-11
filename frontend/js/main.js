@@ -10,6 +10,7 @@ import { initGuide, renderGuide } from "./guide.js";
 import { initLocal, onLocalTabShown, refreshLocalLabels } from "./local.js";
 import { initCommunity, renderCommunity } from "./community.js";
 import { initAsk } from "./ask.js";
+import { initCampus } from "./campus.js";
 import { initQuiz, renderQuiz } from "./quiz.js";
 import { initImpact, renderImpact } from "./impact.js";
 import { initAccount, refreshAccountLabels } from "./account.js";
@@ -163,6 +164,7 @@ async function init() {
   initGuide();
   initLocal();
   initCommunity();
+  initCampus();
   initAbout();
   initShortcuts();
   if ("speechSynthesis" in window) speechSynthesis.getVoices(); // warm up voice list

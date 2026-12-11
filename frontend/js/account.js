@@ -3,6 +3,7 @@
 import { api } from "./api.js";
 import { t, getLanguage } from "./i18n.js";
 import { getPlaces, mergePlaces, getFavorites, mergeFavorites } from "./local.js";
+import { getCampus, setCampus } from "./campus.js";
 import { announce, toast } from "./a11y.js";
 import { ico } from "./constants.js";
 import { $, escapeHtml, show, bin, binLabel } from "./ui.js";
@@ -25,6 +26,7 @@ async function pullPrefs() {
     const prefs = await call("/api/account/prefs", null, "GET");
     mergePlaces(prefs.places);
     mergeFavorites(prefs.favorites);
+    if (prefs.profile && !getCampus()) setCampus(prefs.profile, { sync: false });
     if (prefs.language) document.dispatchEvent(new CustomEvent("binwise:set-language", { detail: prefs.language }));
     syncReady = true;
     pushPrefs();
@@ -40,6 +42,7 @@ function pushPrefs() {
       places: getPlaces().map(clean),
       favorites: getFavorites().map((f) => ({ ...clean(f), type: f.type, name: f.name, address: f.address || "" })),
       language: getLanguage(),
+      profile: getCampus(),
     }, "PUT").catch(() => { /* retried on the next change */ });
   }, SYNC_DELAY_MS);
 }
