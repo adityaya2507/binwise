@@ -57,7 +57,7 @@ The app still works with no account and, for the guide, with no network.
 
 | Suite | Result | Where |
 |---|---|---|
-| Backend (pytest) | ****128 passed** (last CI run, 360ba8d) | `tests/*.py`, GitHub Actions on every push |
+| Backend (pytest) | **128 passed** (last CI run, 360ba8d) | `tests/*.py`, GitHub Actions on every push |
 | Frontend unit (node:test) | **94 passed** (82 search, 7 quiz engine, 5 crop) | `tests/*.test.mjs` |
 | Security regression | 12 tests (headers, uploads, auth boundaries, cookies, logs, IP forging, no photo storage) | `tests/test_security.py` |
 | Dependency audit | `pip-audit`: no known vulnerabilities | CI |
