@@ -56,3 +56,4 @@ Each session takes the next unfinished items if the previous one ran out of time
 
 - 11 Dec 09:35 (Session A): assignment saved, checklist created, CI workflow added.
 - 11 Dec 10:10 (Session A): verified rules engine merged and deployed (99da22c); guide/quiz contradictions with DSNY fixed. Next session: build the expanded guide (P6) FROM the rules file so the guide, quiz, scan and assistant all share one source of truth.
+- 11 Dec 10:20 (Session A): verified on production: /api/rules serves the 33 rules; a real Gemini scan ("greasy pizza box and an empty iced coffee cup with straw") went through the rules engine (pizza box → compost, cup → recycling). That scan took 9.5 s right after Gemini returned 503s on the first route; Session B should re-measure scan latency (the prompt is longer now) and decide straws explicitly (DSNY's pages don't list them).
