@@ -72,7 +72,7 @@ flowchart LR
 - **Accessibility across senses.** Every cue needed a twin: audio ↔ captions, color ↔ pattern + text, sound ↔ vibration + flash.
 
 ## Tech
-FastAPI · SQLAlchemy (SQLite locally, Postgres in production) · **Gemini (free tier), Claude or OpenAI** vision models with structured JSON output · vanilla JS ES modules (no build step) · Leaflet + OpenStreetMap · Web Speech, Vibration and Geolocation APIs · pytest · Render
+FastAPI · SQLAlchemy (SQLite locally, Postgres in production) · **Gemini (free tier), Claude or OpenAI** vision models with structured JSON output · vanilla JS ES modules (no build step) · Leaflet (self-hosted) + OpenStreetMap · Web Speech, Vibration and Geolocation APIs · pytest · Render
 
 ## Project structure
 ```
@@ -98,7 +98,7 @@ binwise/
 │   ├── index.html  css/styles.css
 │   └── js/  main · scan · guide · local · ask · quiz · impact · community · account
 │            a11y (speech, captions, vibration) · i18n (11 languages) · guide-data
-├── tests/                   # 90 pytest + 101 Node tests, run without an API key or internet
+├── tests/                   # 150 pytest + 94 Node tests, run without an API key or internet
 └── render.yaml              # one-click free deploy (web service + Postgres)
 ```
 
@@ -139,6 +139,10 @@ Click, paste your `GEMINI_API_KEY`, and **Deploy Blueprint**. You get HTTPS (nee
 | GET · PUT · DELETE | `/api/me/team` | your dorm / team |
 | GET | `/api/leaderboard` · `/api/me/insights` | team rankings · your dashboard |
 | DELETE | `/api/account` `{password}` | deletes account + history |
+| POST | `/api/quiz/daily` `{day, answers}` | your daily challenge, scored by the server (once per day) |
+| GET | `/api/quiz/leaderboard` | team quiz board (team totals only, teams with 3+ players) |
+| GET | `/api/rules` | every verified rule with its source and check date |
+| GET · POST | `/api/admin/rules` · `/api/admin/rules/{id}` · `/api/admin/rules/changes/{id}/revert` | rules admins only (`RULES_ADMINS`): update a rule with an official nyc.gov source, or revert; page at `/admin/rules` |
 
 ## Roadmap
 - QR stickers on dorm bins that open BinWise with that building's rules
