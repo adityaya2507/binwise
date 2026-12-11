@@ -3,7 +3,7 @@
 import { STATE_KEY, MAX_HISTORY, DAY_MS } from "./constants.js";
 
 function defaults() {
-  return { items: 0, byBin: {}, history: [], days: [], quizRight: 0, quizTotal: 0 };
+  return { items: 0, byBin: {}, history: [], days: [], quizRight: 0, quizTotal: 0, disposed: {}, lookups: {} };
 }
 
 function load() {
@@ -31,6 +31,24 @@ export function recordItems(items) {
   state.history = state.history.slice(0, MAX_HISTORY);
   const today = dayKey(new Date());
   if (!state.days.includes(today)) state.days.push(today);
+  save();
+}
+
+const MAX_LOOKUPS = 200;
+
+/** The user said they actually put this item out (scanned ≠ recycled: only this counts as a disposal). */
+export function recordDisposal(binKey) {
+  state.disposed[binKey] = (state.disposed[binKey] || 0) + 1;
+  const today = dayKey(new Date());
+  if (!state.days.includes(today)) state.days.push(today);
+  save();
+}
+
+/** An item looked up in the guide (for "most looked up"). */
+export function recordLookup(name) {
+  state.lookups[name] = (state.lookups[name] || 0) + 1;
+  const keys = Object.keys(state.lookups);
+  if (keys.length > MAX_LOOKUPS) delete state.lookups[keys.sort((a, b) => state.lookups[a] - state.lookups[b])[0]];
   save();
 }
 

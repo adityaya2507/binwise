@@ -226,11 +226,24 @@
     <section id="tab-impact" role="tabpanel" aria-labelledby="t-impact" hidden>
       <h2 data-i18n="impact_title">Your impact</h2>
       <div class="stats-grid">
-        <div class="stat card"><div class="stat-num" id="statItems">0</div><div class="stat-label" data-i18n="stat_items">items sorted</div></div>
-        <div class="stat card"><div class="stat-num" id="statDiverted">0</div><div class="stat-label" data-i18n="stat_diverted">kept out of landfill</div></div>
+        <div class="stat card"><div class="stat-num" id="statItems">0</div><div class="stat-label" data-i18n="stat_items">items identified</div></div>
+        <div class="stat card"><div class="stat-num" id="statDiverted">0</div><div class="stat-label" data-i18n="stat_reported">disposals you reported</div></div>
         <div class="stat card"><div class="stat-num" id="statStreak">0</div><div class="stat-label" data-i18n="stat_streak">day streak</div></div>
         <div class="stat card"><div class="stat-num" id="statQuiz">–</div><div class="stat-label" data-i18n="stat_quiz">quiz accuracy</div></div>
       </div>
+      <section class="card pad" aria-labelledby="learnHeading">
+        <h3 id="learnHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg> <span data-i18n="learn_title">What you've learned</span></h3>
+        <div class="learn-grid">
+          <div><h4 data-i18n="most_looked_up">Most looked up in the guide</h4><ol id="lookupList" class="mini-list"></ol></div>
+          <div><h4 data-i18n="reported_by_bin">Disposals you reported</h4><ul id="disposedList" class="mini-list"></ul></div>
+        </div>
+        <p id="learnQuiz" class="muted small"></p>
+        <details class="method-note">
+          <summary data-i18n="method_title">Why BinWise shows no tonnes or carbon savings</summary>
+          <p data-i18n="method_body">A scan tells us what an item is, not that it was recycled, so BinWise counts the two separately and only counts disposals you report yourself. Turning items into weight or carbon needs each item's weight and a published factor set (for example the U.S. EPA's WARM model, which works per ton of material). BinWise doesn't know item weights, so any tonnage or carbon number would be made up. We'd rather show none.</p>
+        </details>
+      </section>
+
       <section class="card pad" aria-labelledby="insightsHeading">
         <h3 id="insightsHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg> <span data-i18n="insights_title">Your sorting dashboard</span></h3>
         <div id="insightsSignedOut">

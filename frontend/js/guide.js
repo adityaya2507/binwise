@@ -2,6 +2,7 @@
 // /static/data/guide.json, built from the same rules file the scanner uses; the last copy is kept
 // on the device so the guide works offline.
 
+import { recordLookup } from "./state.js";
 import { BINS } from "./constants.js";
 import { t } from "./i18n.js";
 import { announce } from "./a11y.js";
@@ -138,6 +139,10 @@ export function renderGuide() {
 
 export async function initGuide() {
   $("guideSearch").addEventListener("input", renderGuide);
+  // "toggle" doesn't bubble, so listen in the capture phase for any item being opened
+  $("guideList").addEventListener("toggle", (e) => {
+    if (e.target.open) recordLookup(e.target.querySelector(".guide-name")?.textContent || "");
+  }, true);
   await loadGuide();
   renderGuide();
 }

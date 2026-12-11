@@ -4,7 +4,7 @@ import { MATERIAL_CHOICES, QUICK_ITEMS } from "./constants.js";
 import { api } from "./api.js";
 import { t, getLanguage } from "./i18n.js";
 import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y.js";
-import { recordItems } from "./state.js";
+import { recordItems, recordDisposal } from "./state.js";
 import { ico } from "./constants.js";
 import { $, escapeHtml, show, bin, binLabel, binSub, binIcon } from "./ui.js";
 import { showSitesFor } from "./local.js";
@@ -271,6 +271,7 @@ function renderResults(result, { quiet = false } = {}) {
             ${prep}
             ${mistake}
             ${findBtn}
+            ${item.bin !== "UNKNOWN" ? `<button type="button" class="btn small ghost done-btn" data-done="${i}" aria-pressed="false">${ico("target")} ${t("did_dispose")}</button>` : ""}
             ${item.inferred ? `<p class="inferred">${escapeHtml(t("barcode_inferred", { listed: item.listed_as || item.name }))}</p>` : ""}
             ${certaintyLine(item)}
             ${ruleSource(item)}
@@ -295,6 +296,16 @@ function renderResults(result, { quiet = false } = {}) {
   show($("followUpAnswer"), false);
   show($("extras"));
 
+  $("results").querySelectorAll("[data-done]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.getAttribute("aria-pressed") === "true") return;
+      recordDisposal(lastResult.items[Number(btn.dataset.done)].bin);
+      btn.setAttribute("aria-pressed", "true");
+      btn.disabled = true;
+      btn.lastChild.textContent = ` ${t("did_dispose_done")}`;
+      announce(t("did_dispose_done"));
+    });
+  });
   $("results").querySelectorAll("[data-site]").forEach((btn) => {
     btn.addEventListener("click", () => showSitesFor(btn.dataset.site));
   });
