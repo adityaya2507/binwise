@@ -4,6 +4,7 @@ import { api } from "./api.js";
 import { t } from "./i18n.js";
 import { announce, toast } from "./a11y.js";
 import { $, escapeHtml, show } from "./ui.js";
+import { ico } from "./constants.js";
 
 const LEAFLET_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
 const LEAFLET_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
@@ -25,10 +26,10 @@ const CALENDAR_WEEKS = 4;
 const TRANSIT_HUB = "https://nyc-transit-hub-bwtw.onrender.com/plan/";
 
 export const SITE_TYPES = {
-  food_scraps: { icon: "🍂", color: "#8a5426" },
-  electronics: { icon: "🔌", color: "#c96500" },
-  textiles: { icon: "👕", color: "#7b3fa0" },
-  special_waste: { icon: "⚠️", color: "#b3261e" },
+  food_scraps: { icon: ico("leaf"), color: "#8a5426" },
+  electronics: { icon: ico("plug"), color: "#c96500" },
+  textiles: { icon: ico("shirt"), color: "#7b3fa0" },
+  special_waste: { icon: ico("alert"), color: "#b3261e" },
 };
 
 const DAY_CODES = { Sun: "SU", Mon: "MO", Tue: "TU", Wed: "WE", Thu: "TH", Fri: "FR", Sat: "SA" };
@@ -339,10 +340,10 @@ async function loadSchedule() {
     lastCalendar = cal;
     $("schedule").innerHTML = `<p class="muted small">${escapeHtml(here.label || "")} · DSNY ${escapeHtml(s.section)}</p>
       <ul class="sched-list">
-        ${scheduleRow("trash", "🗑️", s.trash)}
-        ${scheduleRow("recycling", "♻️", s.recycling)}
-        ${scheduleRow("compost", "🟤", s.compost)}
-        ${scheduleRow("bulk", "🛋️", s.bulk)}
+        ${scheduleRow("trash", ico("trash"), s.trash)}
+        ${scheduleRow("recycling", ico("can"), s.recycling)}
+        ${scheduleRow("compost", ico("leaf"), s.compost)}
+        ${scheduleRow("bulk", ico("home"), s.bulk)}
       </ul>
       <p class="muted small">${t("sched_note")}</p>
       ${upcomingHtml(cal)}`;

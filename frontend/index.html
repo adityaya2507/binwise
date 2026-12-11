@@ -2,14 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b3d2c" />
   <meta name="description" content="BinWise: snap a photo and learn which New York City bin it goes in." />
   <title>BinWise — Sort it right, NYC</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>" />
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BinWise" />
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h10v2M9 5v14M7 19h4M14 12h6M17 12v7"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol><symbol id="i-vibrate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l-4-5"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6 7-6 0 4-3 6-7 6z"/></symbol><symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8l7 1.5L19 8M12 9.5V14l-3 7M12 14l3 7"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></symbol><symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-can" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10v15H7zM7 9h10M7 16h10M9 3h6"/></symbol><symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/></symbol><symbol id="i-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></symbol><symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol><symbol id="i-barcode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/><path d="M9.5 13l2 2 3.5-4"/></symbol></svg>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
   <!-- screen reader live regions -->
@@ -19,39 +24,40 @@
   <div id="flash" class="flash" aria-hidden="true"></div>
   <div id="caption" class="caption" aria-hidden="true"></div>
   <div id="toast" class="toast" aria-hidden="true"></div>
+  <div id="offlineBanner" class="offline-banner hidden" role="status" data-i18n="offline_banner">You're offline. The guide, quiz and saved info still work; scanning and Near me need a connection.</div>
 
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
-        <span class="logo" aria-hidden="true">♻</span>
+        <span class="logo" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></span>
         <span class="brand-name">BinWise</span>
         <span id="modeBadge" class="badge hidden" data-i18n="demo">Demo mode</span>
       </div>
       <div class="hero-actions">
       <button id="accountBtn" class="pill-btn" type="button" aria-haspopup="dialog">
-        <span aria-hidden="true">👤</span> <span id="accountBtnText" class="pill-text">Sign in</span>
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg> <span id="accountBtnText" class="pill-text">Sign in</span>
       </button>
       <button id="a11yBtn" class="pill-btn" type="button" aria-haspopup="dialog" data-i18n-label="a11y_btn">
-        <span aria-hidden="true">♿ 🌐</span> <span class="pill-text" data-i18n="a11y_btn">Accessibility & language</span>
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-access"/></svg> <span class="pill-text" data-i18n="a11y_btn">Accessibility & language</span>
       </button>
       </div>
     </div>
     <h1 class="hero-title" data-i18n="hero_title">Not sure which bin?</h1>
     <p class="hero-sub" data-i18n="hero_sub">Point your camera, say it out loud, or type it.</p>
     <ul class="bin-legend" aria-hidden="true">
-      <li style="--bin:#1764d6">🥫</li><li style="--bin:#23843a">📦</li><li style="--bin:#8a5426">🍂</li>
-      <li style="--bin:#383d44">🗑️</li><li style="--bin:#c96500">⚡</li><li style="--bin:#7b3fa0">💜</li>
+      <li style="--bin:#1764d6"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-can"/></svg></li><li style="--bin:#23843a"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-box"/></svg></li><li style="--bin:#8a5426"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></li>
+      <li style="--bin:#383d44"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></li><li style="--bin:#c96500"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></li><li style="--bin:#7b3fa0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></li>
     </ul>
   </header>
 
   <nav class="tabs" aria-label="BinWise">
     <div role="tablist">
-      <button role="tab" id="t-scan" aria-controls="tab-scan" aria-selected="true" data-tab="scan"><span aria-hidden="true">📷</span> <span data-i18n="tab_scan">Scan</span></button>
-      <button role="tab" id="t-guide" aria-controls="tab-guide" aria-selected="false" tabindex="-1" data-tab="guide"><span aria-hidden="true">📘</span> <span data-i18n="tab_guide">Guide</span></button>
-      <button role="tab" id="t-local" aria-controls="tab-local" aria-selected="false" tabindex="-1" data-tab="local"><span aria-hidden="true">📍</span> <span data-i18n="tab_local">Near me</span></button>
-      <button role="tab" id="t-ask" aria-controls="tab-ask" aria-selected="false" tabindex="-1" data-tab="ask"><span aria-hidden="true">💬</span> <span data-i18n="tab_ask">Ask</span></button>
-      <button role="tab" id="t-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz"><span aria-hidden="true">🎯</span> <span data-i18n="tab_quiz">Quiz</span></button>
-      <button role="tab" id="t-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1" data-tab="impact"><span aria-hidden="true">🌱</span> <span data-i18n="tab_impact">Impact</span></button>
+      <button role="tab" id="t-scan" aria-controls="tab-scan" aria-selected="true" data-tab="scan"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> <span data-i18n="tab_scan">Scan</span></button>
+      <button role="tab" id="t-guide" aria-controls="tab-guide" aria-selected="false" tabindex="-1" data-tab="guide"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg> <span data-i18n="tab_guide">Guide</span></button>
+      <button role="tab" id="t-local" aria-controls="tab-local" aria-selected="false" tabindex="-1" data-tab="local"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> <span data-i18n="tab_local">Near me</span></button>
+      <button role="tab" id="t-ask" aria-controls="tab-ask" aria-selected="false" tabindex="-1" data-tab="ask"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> <span data-i18n="tab_ask">Ask</span></button>
+      <button role="tab" id="t-quiz" aria-controls="tab-quiz" aria-selected="false" tabindex="-1" data-tab="quiz"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg> <span data-i18n="tab_quiz">Quiz</span></button>
+      <button role="tab" id="t-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1" data-tab="impact"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg> <span data-i18n="tab_impact">Impact</span></button>
     </div>
   </nav>
 
@@ -69,10 +75,10 @@
       <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
 
       <div class="action-row">
-        <button id="cameraBtn" type="button" class="btn primary big"><span aria-hidden="true">📷</span> <span data-i18n="btn_camera">Camera / Upload</span></button>
-        <button id="voiceBtn" type="button" class="btn secondary big" aria-pressed="false"><span aria-hidden="true">🎤</span> <span data-i18n="btn_voice">Speak</span></button>
-        <button id="barcodeBtn" type="button" class="btn secondary big"><span aria-hidden="true">▥</span> <span data-i18n="btn_barcode">Barcode</span></button>
-        <button id="clearBtn" type="button" class="btn ghost hidden"><span aria-hidden="true">✕</span> <span data-i18n="btn_clear">Clear</span></button>
+        <button id="cameraBtn" type="button" class="btn primary big"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> <span data-i18n="btn_camera">Camera / Upload</span></button>
+        <button id="voiceBtn" type="button" class="btn secondary big" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg> <span data-i18n="btn_voice">Speak</span></button>
+        <button id="barcodeBtn" type="button" class="btn secondary big"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-columns"/></svg> <span data-i18n="btn_barcode">Barcode</span></button>
+        <button id="clearBtn" type="button" class="btn ghost hidden"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg> <span data-i18n="btn_clear">Clear</span></button>
       </div>
 
       <form id="scanForm" class="search-bar" role="search">
@@ -98,14 +104,14 @@
 
       <div id="extras" class="extras hidden">
         <div class="action-row">
-          <button id="scanAnotherBtn" type="button" class="btn primary"><span aria-hidden="true">📷</span> <span data-i18n="scan_another">Scan another item</span></button>
-          <button id="readAllBtn" type="button" class="btn ghost small"><span aria-hidden="true">🔊</span> <span data-i18n="read_aloud">Read aloud</span></button>
+          <button id="scanAnotherBtn" type="button" class="btn primary"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> <span data-i18n="scan_another">Scan another item</span></button>
+          <button id="readAllBtn" type="button" class="btn ghost small"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-volume"/></svg> <span data-i18n="read_aloud">Read aloud</span></button>
         </div>
         <div id="scene" class="info-box">
-          <strong><span aria-hidden="true">👁️</span> <span data-i18n="we_see">What I see</span>:</strong> <span id="sceneText"></span>
+          <strong><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg> <span data-i18n="we_see">What I see</span>:</strong> <span id="sceneText"></span>
         </div>
         <div id="funFact" class="info-box fact">
-          <strong><span aria-hidden="true">💡</span> <span data-i18n="did_you_know">Did you know?</span></strong> <span id="funFactText"></span>
+          <strong><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg> <span data-i18n="did_you_know">Did you know?</span></strong> <span id="funFactText"></span>
         </div>
         <form id="followUpForm" class="search-bar">
           <label for="followUpInput" class="sr-only" data-i18n="follow_placeholder">Follow-up question</label>
@@ -134,26 +140,26 @@
     <section id="tab-local" role="tabpanel" aria-labelledby="t-local" hidden>
       <h2 data-i18n="local_title">Drop-offs & pickup days near you</h2>
       <div class="loc-bar card">
-        <button id="useLocationBtn" type="button" class="btn primary"><span aria-hidden="true">📍</span> <span data-i18n="use_location">Use my location</span></button>
+        <button id="useLocationBtn" type="button" class="btn primary"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> <span data-i18n="use_location">Use my location</span></button>
         <form id="addressForm" class="search-bar">
           <label for="addressInput" class="sr-only" data-i18n="address_placeholder">Address</label>
           <input id="addressInput" type="text" autocomplete="street-address" data-i18n-placeholder="address_placeholder" />
           <button class="btn" type="submit" data-i18n="go">Go</button>
         </form>
-        <p class="muted small"><span aria-hidden="true">🏠</span> <span id="locLabel" data-i18n="no_location">No location set yet</span></p>
+        <p class="muted small"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg> <span id="locLabel" data-i18n="no_location">No location set yet</span></p>
         <div id="savedPlaces" class="chips saved-places" aria-label="Saved addresses"></div>
       </div>
 
       <section class="card pad" aria-labelledby="schedHeading">
         <div class="row-between">
-          <h3 id="schedHeading"><span aria-hidden="true">📅</span> <span data-i18n="sched_title">Your DSNY pickup days</span></h3>
-          <button id="icsBtn" type="button" class="btn small hidden"><span aria-hidden="true">🔔</span> <span data-i18n="ics_btn">Add reminders to calendar</span></button>
+          <h3 id="schedHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg> <span data-i18n="sched_title">Your DSNY pickup days</span></h3>
+          <button id="icsBtn" type="button" class="btn small hidden"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> <span data-i18n="ics_btn">Add reminders to calendar</span></button>
         </div>
         <div id="schedule"><p class="muted" data-i18n="local_need_location">Set your location to see this.</p></div>
       </section>
 
       <section class="card pad" aria-labelledby="sitesHeading">
-        <h3 id="sitesHeading"><span aria-hidden="true">🗺️</span> <span data-i18n="sites_title">Nearest drop-off sites</span></h3>
+        <h3 id="sitesHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg> <span data-i18n="sites_title">Nearest drop-off sites</span></h3>
         <div id="siteTypes" class="chips" role="group" data-i18n-label="sites_title"></div>
         <div id="map" class="map" role="region" data-i18n-label="map_label"></div>
         <ul id="siteList" class="site-list" aria-live="polite"></ul>
@@ -176,7 +182,7 @@
       <form id="askForm" class="search-bar">
         <label for="askInput" class="sr-only" data-i18n="ask_placeholder">Your question</label>
         <input id="askInput" type="text" maxlength="1000" autocomplete="off" data-i18n-placeholder="ask_placeholder" />
-        <button id="askVoiceBtn" type="button" class="btn secondary" aria-pressed="false" data-i18n-label="btn_voice"><span aria-hidden="true">🎤</span></button>
+        <button id="askVoiceBtn" type="button" class="btn secondary" aria-pressed="false" data-i18n-label="btn_voice"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg></button>
         <button class="btn primary" type="submit" data-i18n="btn_send">Send</button>
       </form>
     </section>
@@ -204,7 +210,7 @@
           <div class="quiz-options" id="quizOptions" role="group" data-i18n-label="quiz_title"></div>
           <div class="quiz-feedback hidden" id="quizFeedback"></div>
           <div class="action-row center">
-            <button class="btn primary hidden" id="quizNext" type="button"><span id="quizNextText" data-i18n="quiz_next">Next</span> <span aria-hidden="true">→</span></button>
+            <button class="btn primary hidden" id="quizNext" type="button"><span id="quizNextText" data-i18n="quiz_next">Next</span> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
             <button class="btn ghost small" id="quizQuit" type="button" data-i18n="quiz_quit">End round</button>
           </div>
         </div>
@@ -226,7 +232,7 @@
         <div class="stat card"><div class="stat-num" id="statQuiz">–</div><div class="stat-label" data-i18n="stat_quiz">quiz accuracy</div></div>
       </div>
       <section class="card pad" aria-labelledby="insightsHeading">
-        <h3 id="insightsHeading"><span aria-hidden="true">📊</span> <span data-i18n="insights_title">Your sorting dashboard</span></h3>
+        <h3 id="insightsHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg> <span data-i18n="insights_title">Your sorting dashboard</span></h3>
         <div id="insightsSignedOut">
           <p class="muted" data-i18n="insights_pitch">Sign in to see your sorting over time, your top items and the ones you find tricky.</p>
           <button id="insightsSignInBtn" type="button" class="btn primary" data-i18n="sign_in">Sign in</button>
@@ -245,7 +251,7 @@
       </section>
 
       <section class="card pad" aria-labelledby="lbHeading">
-        <h3 id="lbHeading"><span aria-hidden="true">🏆</span> <span data-i18n="lb_title">Dorm & team leaderboard</span> <span class="muted small" id="lbMonth"></span></h3>
+        <h3 id="lbHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg> <span data-i18n="lb_title">Dorm & team leaderboard</span> <span class="muted small" id="lbMonth"></span></h3>
         <div id="teamSignedOut">
           <p class="muted" data-i18n="team_pitch">Sign in and join your dorm or club to compete.</p>
           <button id="teamSignInBtn" type="button" class="btn primary" data-i18n="sign_in">Sign in</button>
@@ -273,7 +279,7 @@
         <div class="stat card"><div class="stat-num" id="commScans">0</div><div class="stat-label" data-i18n="stat_scans">scans</div></div>
       </div>
       <section class="saved card" aria-labelledby="savedHeading">
-        <h3 id="savedHeading"><span aria-hidden="true">☁️</span> <span data-i18n="saved_title">Saved searches</span></h3>
+        <h3 id="savedHeading"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg> <span data-i18n="saved_title">Saved searches</span></h3>
         <div id="savedSignedOut">
           <p class="muted" data-i18n="saved_pitch">Sign in to save every search and see it on any device.</p>
           <button id="savedSignInBtn" type="button" class="btn primary" data-i18n="sign_in">Sign in</button>
@@ -298,7 +304,7 @@
   <dialog id="cameraDialog" class="camera-sheet" aria-labelledby="camTitle">
     <div class="cam-head">
       <h2 id="camTitle">Scan a barcode</h2>
-      <button id="camClose" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+      <button id="camClose" type="button" class="icon-btn" data-i18n-label="close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
     <div id="camStage" class="cam-stage">
       <video id="camVideo" playsinline muted></video>
@@ -312,14 +318,14 @@
     </div>
     <p id="camStatus" class="cam-status" role="status"></p>
     <div id="camShutterRow" class="cam-row hidden">
-      <button id="camUpload" type="button" class="btn ghost cam-side"><span aria-hidden="true">🖼️</span> <span data-i18n="cam_upload">Upload</span></button>
+      <button id="camUpload" type="button" class="btn ghost cam-side"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-image"/></svg> <span data-i18n="cam_upload">Upload</span></button>
       <button id="camShutter" type="button" class="cam-shutter" data-i18n-label="cam_shutter"></button>
       <span class="cam-side" aria-hidden="true"></span>
     </div>
     <div id="camReviewRow" class="cam-row hidden">
-      <button id="camRetake" type="button" class="btn ghost"><span aria-hidden="true">↺</span> <span data-i18n="cam_retake">Retake</span></button>
-      <button id="camCropBtn" type="button" class="btn ghost" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="camCropText" data-i18n="cam_crop">Crop</span></button>
-      <button id="camUse" type="button" class="btn primary"><span data-i18n="btn_sort">Sort it</span> <span aria-hidden="true">→</span></button>
+      <button id="camRetake" type="button" class="btn ghost"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg> <span data-i18n="cam_retake">Retake</span></button>
+      <button id="camCropBtn" type="button" class="btn ghost" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-expand"/></svg> <span id="camCropText" data-i18n="cam_crop">Crop</span></button>
+      <button id="camUse" type="button" class="btn primary"><span data-i18n="btn_sort">Sort it</span> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
     </div>
     <form id="barcodeForm" class="search-bar cam-form">
       <label for="barcodeInput" class="sr-only" data-i18n="barcode_type">Type the barcode number</label>
@@ -332,16 +338,16 @@
   <dialog id="a11yDialog" class="a11y-dialog" aria-labelledby="a11yTitle">
     <div class="dialog-head">
       <h2 id="a11yTitle" data-i18n="a11y_title">Accessibility & language</h2>
-      <button id="closeA11y" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+      <button id="closeA11y" type="button" class="icon-btn" data-i18n-label="close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
 
     <div class="setting">
-      <label for="language"><span aria-hidden="true">🌐</span> <span data-i18n="language">Language</span></label>
+      <label for="language"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg> <span data-i18n="language">Language</span></label>
       <select id="language"></select>
     </div>
 
     <div class="setting" role="group" aria-labelledby="textSizeLabel">
-      <span id="textSizeLabel"><span aria-hidden="true">🔠</span> <span data-i18n="text_size">Text size</span></span>
+      <span id="textSizeLabel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-text"/></svg> <span data-i18n="text_size">Text size</span></span>
       <div class="stepper">
         <button id="textSmaller" type="button" class="btn" aria-label="A−">A−</button>
         <output id="textScaleValue" aria-live="polite">100%</output>
@@ -351,13 +357,13 @@
 
     <fieldset class="toggles">
       <legend class="sr-only">Options</legend>
-      <label class="toggle"><input type="checkbox" id="set-highContrast" /> <span aria-hidden="true">🌗</span> <span data-i18n="high_contrast">High contrast</span></label>
-      <label class="toggle"><input type="checkbox" id="set-readableFont" /> <span aria-hidden="true">📖</span> <span data-i18n="readable_font">Extra-readable text spacing</span></label>
-      <label class="toggle"><input type="checkbox" id="set-autoRead" /> <span aria-hidden="true">🔊</span> <span data-i18n="auto_read">Read results aloud automatically</span></label>
-      <label class="toggle"><input type="checkbox" id="set-captions" /> <span aria-hidden="true">💬</span> <span data-i18n="captions">Show captions for spoken audio</span></label>
-      <label class="toggle"><input type="checkbox" id="set-vibration" /> <span aria-hidden="true">📳</span> <span data-i18n="vibration">Vibrate with result</span></label>
-      <label class="toggle"><input type="checkbox" id="set-flash" /> <span aria-hidden="true">💡</span> <span data-i18n="flash">Flash the screen when a result arrives</span></label>
-      <label class="toggle"><input type="checkbox" id="set-reduceMotion" /> <span aria-hidden="true">🐢</span> <span data-i18n="reduce_motion">Reduce motion</span></label>
+      <label class="toggle"><input type="checkbox" id="set-highContrast" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-contrast"/></svg> <span data-i18n="high_contrast">High contrast</span></label>
+      <label class="toggle"><input type="checkbox" id="set-readableFont" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg> <span data-i18n="readable_font">Extra-readable text spacing</span></label>
+      <label class="toggle"><input type="checkbox" id="set-autoRead" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-volume"/></svg> <span data-i18n="auto_read">Read results aloud automatically</span></label>
+      <label class="toggle"><input type="checkbox" id="set-captions" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> <span data-i18n="captions">Show captions for spoken audio</span></label>
+      <label class="toggle"><input type="checkbox" id="set-vibration" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-vibrate"/></svg> <span data-i18n="vibration">Vibrate with result</span></label>
+      <label class="toggle"><input type="checkbox" id="set-flash" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg> <span data-i18n="flash">Flash the screen when a result arrives</span></label>
+      <label class="toggle"><input type="checkbox" id="set-reduceMotion" /> <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg> <span data-i18n="reduce_motion">Reduce motion</span></label>
     </fieldset>
 
     <h3 data-i18n="shortcuts">Keyboard shortcuts</h3>
@@ -374,7 +380,7 @@
   <dialog id="accountDialog" class="a11y-dialog" aria-labelledby="authTitle">
     <div class="dialog-head">
       <h2 id="authTitle" data-i18n="sign_in">Sign in</h2>
-      <button id="closeAccount" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+      <button id="closeAccount" type="button" class="icon-btn" data-i18n-label="close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
     <p id="authError" class="error hidden" role="alert"></p>
 
@@ -412,7 +418,7 @@
   <dialog id="aboutDialog" class="a11y-dialog about" aria-labelledby="aboutTitle">
     <div class="dialog-head">
       <h2 id="aboutTitle" data-i18n="about_title">How BinWise works</h2>
-      <button id="closeAbout" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+      <button id="closeAbout" type="button" class="icon-btn" data-i18n-label="close"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
     </div>
     <ol class="how-steps">
       <li><strong data-i18n="how1_t">You show it</strong><span data-i18n="how1">Snap a photo, say it, or type it.</span></li>

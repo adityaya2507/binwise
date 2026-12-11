@@ -5,6 +5,7 @@
 import { api } from "./api.js";
 import { getLanguage, t } from "./i18n.js";
 import { announce, speak, listen, settings } from "./a11y.js";
+import { ico } from "./constants.js";
 import { $, escapeHtml } from "./ui.js";
 import { savedLocation, showSitesFor } from "./local.js";
 
@@ -43,7 +44,7 @@ function sourcesHtml(sources) {
 
 function render(li, res) {
   const nearBtn = res.action === "open_local"
-    ? `<button type="button" class="btn small" data-near="${escapeHtml(res.site_type || "")}"><span aria-hidden="true">📍</span> ${escapeHtml(t(res.site_type ? "find_dropoff" : "ask_open_near"))}</button>` : "";
+    ? `<button type="button" class="btn small" data-near="${escapeHtml(res.site_type || "")}">${ico("pin")} ${escapeHtml(t(res.site_type ? "find_dropoff" : "ask_open_near"))}</button>` : "";
   li.innerHTML = `<p>${escapeHtml(res.answer)}</p>${badge(res)}${sitesHtml(res.sites)}${sourcesHtml(res.sources)}${nearBtn}`;
   const btn = li.querySelector("[data-near]");
   if (btn) btn.addEventListener("click", () => (btn.dataset.near ? showSitesFor(btn.dataset.near) : document.getElementById("t-local").click()));

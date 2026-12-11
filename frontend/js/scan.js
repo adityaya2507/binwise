@@ -5,6 +5,7 @@ import { api } from "./api.js";
 import { t, getLanguage } from "./i18n.js";
 import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y.js";
 import { recordItems } from "./state.js";
+import { ico } from "./constants.js";
 import { $, escapeHtml, show, bin, binLabel, binSub, binIcon } from "./ui.js";
 import { showSitesFor } from "./local.js";
 import { openBarcodeScanner, openPhotoCamera, reviewPhotoFile } from "./camera.js";
@@ -246,9 +247,9 @@ function renderResults(result, { quiet = false } = {}) {
          <ol class="prep">${item.prep_steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : "";
     const siteType = siteTypeFor(item);
     const findBtn = siteType
-      ? `<button type="button" class="btn small find-btn" data-site="${siteType}"><span aria-hidden="true">📍</span> ${t(siteType === "food_scraps" ? "find_compost" : "find_dropoff")}</button>` : "";
+      ? `<button type="button" class="btn small find-btn" data-site="${siteType}">${ico("pin")} ${t(siteType === "food_scraps" ? "find_compost" : "find_dropoff")}</button>` : "";
     const mistake = item.common_mistake
-      ? `<div class="mistake"><span aria-hidden="true">⚠️</span> <strong>${t("mistake")}:</strong> ${escapeHtml(item.common_mistake)}</div>` : "";
+      ? `<div class="mistake">${ico("alert")} <strong>${t("mistake")}:</strong> ${escapeHtml(item.common_mistake)}</div>` : "";
     return `
       <li class="result-card ${b.pattern}" style="--bin:${b.color}">
         <article aria-labelledby="res-${i}">
@@ -260,7 +261,7 @@ function renderResults(result, { quiet = false } = {}) {
               <span class="result-sub">${escapeHtml(binSub(item.bin))}</span>
             </div>
             <button class="icon-btn speak-btn" data-speak="${i}" aria-label="${t("read_aloud")}: ${escapeHtml(item.name)}">
-              <span aria-hidden="true">🔊</span>
+              ${ico("volume")}
             </button>
           </div>
           <div class="result-body">
@@ -346,7 +347,7 @@ function productHtml(res) {
   return `${head}${message}
     <p class="rule-source">${t("rule_source")}: <a href="${escapeHtml(res.source.url)}" target="_blank" rel="noopener">${escapeHtml(res.source.title)}</a>
       · <a href="${escapeHtml(res.edit_url)}" target="_blank" rel="noopener">${t("barcode_fix")}</a></p>
-    <button type="button" class="btn small" id="barcodePhotoBtn"><span aria-hidden="true">📷</span> ${t("barcode_photo")}</button>`;
+    <button type="button" class="btn small" id="barcodePhotoBtn">${ico("camera")} ${t("barcode_photo")}</button>`;
 }
 
 export async function lookupBarcode(code) {

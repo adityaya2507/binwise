@@ -1,0 +1,18 @@
+{
+  "name": "BinWise: Sort it right, NYC",
+  "short_name": "BinWise",
+  "description": "Snap a photo, scan a barcode or search to learn which New York City bin it goes in, from DSNY's rules.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f2",
+  "theme_color": "#0b3d2c",
+  "categories": ["utilities", "education", "lifestyle"],
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/static/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -111,6 +111,7 @@ const STRINGS = {
     sites_from: "Sites from", accepts_title: "What these sites take (verified rules)", transit_directions: "Transit directions (NYC Transit Hub)",
     transit_short: "Transit", upcoming_title: "Next {n} weeks", holiday_no_pickup: "{name}: DSNY holiday, normally no pickup",
     holiday_source: "DSNY holiday schedule", sched_missing: "DSNY's data has no readable schedule for: {kinds}. BinWise won't guess it.",
+    offline_banner: "You're offline. The guide, quiz and saved info still work; scanning and Near me need a connection.",
     favs_title: "Your favourite drop-off sites", favs_full: "You can keep up to 20 favourites.", fav_label: "Save {name} as a favourite",
     unfav: "Remove {name} from favourites", remove: "Remove", export_data: "Download my data", export_done: "Your data was downloaded.",
     sync_note: "Your saved addresses, favourite drop-off sites and language sync to this account.",

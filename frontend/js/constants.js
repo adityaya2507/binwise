@@ -22,14 +22,17 @@ export const RTL_LANGUAGES = ["ar"];
 
 // Each bin: color, icon, a pattern class (so color is never the only cue) and a vibration pattern
 // (so deaf / hard-of-hearing users and screen-off users can feel the result).
+/** An icon from the page's SVG sprite (index.html). */
+export const ico = (name) => `<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
+
 export const BINS = {
-  BLUE_RECYCLING:  { color: "#1764d6", icon: "🥫", pattern: "pat-dots",    vibrate: [80],                diverted: true },
-  GREEN_PAPER:     { color: "#23843a", icon: "📦", pattern: "pat-lines",   vibrate: [80, 60, 80],        diverted: true },
-  BROWN_COMPOST:   { color: "#8a5426", icon: "🍂", pattern: "pat-waves",   vibrate: [200],               diverted: true },
-  TRASH:           { color: "#383d44", icon: "🗑️", pattern: "pat-none",    vibrate: [300, 100, 300],     diverted: false },
-  UNKNOWN:         { color: "#5f6b66", icon: "?", pattern: "pat-none",    vibrate: [30, 60, 30], diverted: false },
-  SPECIAL_DROPOFF: { color: "#c96500", icon: "⚡", pattern: "pat-zigzag",  vibrate: [60, 40, 60, 40, 60], diverted: true },
-  DONATE_REUSE:    { color: "#7b3fa0", icon: "💜", pattern: "pat-cross",   vibrate: [120, 80, 120],      diverted: true },
+  BLUE_RECYCLING:  { color: "#1764d6", icon: ico("can"), pattern: "pat-dots",    vibrate: [80],                diverted: true },
+  GREEN_PAPER:     { color: "#23843a", icon: ico("box"), pattern: "pat-lines",   vibrate: [80, 60, 80],        diverted: true },
+  BROWN_COMPOST:   { color: "#8a5426", icon: ico("leaf"), pattern: "pat-waves",   vibrate: [200],               diverted: true },
+  TRASH:           { color: "#383d44", icon: ico("trash"), pattern: "pat-none",    vibrate: [300, 100, 300],     diverted: false },
+  UNKNOWN:         { color: "#5f6b66", icon: ico("question"), pattern: "pat-none",    vibrate: [30, 60, 30], diverted: false },
+  SPECIAL_DROPOFF: { color: "#c96500", icon: ico("bolt"), pattern: "pat-zigzag",  vibrate: [60, 40, 60, 40, 60], diverted: true },
+  DONATE_REUSE:    { color: "#7b3fa0", icon: ico("heart"), pattern: "pat-cross",   vibrate: [120, 80, 120],      diverted: true },
 };
 
 export const QUICK_ITEMS = [

@@ -4,6 +4,7 @@ import { api } from "./api.js";
 import { t, getLanguage } from "./i18n.js";
 import { getPlaces, mergePlaces, getFavorites, mergeFavorites } from "./local.js";
 import { announce, toast } from "./a11y.js";
+import { ico } from "./constants.js";
 import { $, escapeHtml, show, bin, binLabel } from "./ui.js";
 
 let currentUser = null;
@@ -173,7 +174,7 @@ export async function renderSavedHistory() {
               <div class="saved-items">${items}</div>
               <time class="muted small" datetime="${s.created_at}">${when}</time>
             </div>
-            <button type="button" class="icon-btn danger" data-del="${s.id}" aria-label="${t("delete")}: ${escapeHtml(label)}"><span aria-hidden="true">🗑️</span></button>
+            <button type="button" class="icon-btn danger" data-del="${s.id}" aria-label="${t("delete")}: ${escapeHtml(label)}">${ico("trash")}</button>
           </li>`;
         }).join("")
       : `<li class="muted">${t("no_saved")}</li>`;

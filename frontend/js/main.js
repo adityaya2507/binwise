@@ -18,6 +18,8 @@ import { initCamera } from "./camera.js";
 const TOGGLES = ["highContrast", "autoRead", "captions", "vibration", "flash", "reduceMotion", "readableFont"];
 
 // ---------- tabs (WAI-ARIA tabs pattern, arrow-key navigation) ----------
+const TAB_KEY = "binwise_tab"; // restore the open tab after a reload (same browser tab only)
+
 function selectTab(btn, focus = false) {
   const tabs = [...document.querySelectorAll("[role=tab]")];
   tabs.forEach((b) => {
@@ -27,6 +29,7 @@ function selectTab(btn, focus = false) {
     $(b.getAttribute("aria-controls")).hidden = !on;
   });
   if (focus) btn.focus();
+  try { sessionStorage.setItem(TAB_KEY, btn.id); } catch { /* ignore */ }
   if (btn.dataset.tab === "impact") { renderImpact(); renderCommunity(); }
   if (btn.dataset.tab === "local") onLocalTabShown();
 }
@@ -163,6 +166,26 @@ async function init() {
   initAbout();
   initShortcuts();
   if ("speechSynthesis" in window) speechSynthesis.getVoices(); // warm up voice list
+  restoreTab();
+  initOffline();
+}
+
+function restoreTab() {
+  let id = null;
+  try { id = sessionStorage.getItem(TAB_KEY); } catch { /* ignore */ }
+  const btn = id && document.getElementById(id);
+  if (btn && btn.getAttribute("role") === "tab" && btn.id !== "t-scan") selectTab(btn);
+}
+
+// Offline: a banner says what still works; the service worker keeps the app shell and guide available.
+function initOffline() {
+  const update = () => show($("offlineBanner"), !navigator.onLine);
+  window.addEventListener("online", update);
+  window.addEventListener("offline", update);
+  update();
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("/sw.js").catch(() => { /* the app still works online */ });
+  }
 }
 
 init();

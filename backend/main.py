@@ -4,10 +4,12 @@ Run from the project root:
     uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 """
 
+import hashlib
+import json
 import logging
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import FRONTEND_DIR
@@ -30,6 +32,35 @@ app.include_router(local_router)
 @app.get("/", include_in_schema=False)
 def index():
     return FileResponse(FRONTEND_DIR / "index.html")
+
+
+# ---------- installable app (PWA) ----------
+OFFLINE_DIRS = ("css", "js", "data", "icons")
+
+
+def _offline_assets() -> tuple[str, list[str]]:
+    """Every file the app needs offline, and a version that changes whenever any of them changes."""
+    files = sorted(p for d in OFFLINE_DIRS for p in (FRONTEND_DIR / d).rglob("*") if p.is_file())
+    digest = hashlib.sha256()
+    for p in files + [FRONTEND_DIR / "index.html"]:
+        digest.update(p.read_bytes())
+    return digest.hexdigest()[:12], [f"/static/{p.relative_to(FRONTEND_DIR).as_posix()}" for p in files]
+
+
+_VERSION, _ASSETS = _offline_assets()
+_SW = ((FRONTEND_DIR / "sw.js").read_text().replace("__VERSION__", _VERSION)
+       .replace("__ASSETS__", json.dumps(_ASSETS + ["/manifest.webmanifest"])))
+
+
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    # Served from the root so it can control the whole app; never cached, so updates arrive on the next visit.
+    return Response(_SW, media_type="text/javascript", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest():
+    return FileResponse(FRONTEND_DIR / "manifest.webmanifest", media_type="application/manifest+json")
 
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
