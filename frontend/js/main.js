@@ -157,6 +157,14 @@ async function init() {
   initSettings();
   initCamera();
   initScan();
+  // "Search" on the Scan screen opens the guide with its search box focused (works offline, no AI).
+  $("searchAltBtn")?.addEventListener("click", () => {
+    selectTab($("t-guide"));
+    const box = $("guideSearch");
+    const typed = $("textInput")?.value.trim();
+    if (typed && !box.value) { box.value = typed; box.dispatchEvent(new Event("input", { bubbles: true })); }
+    box.focus();
+  });
   initAsk();
   initQuiz();
   initImpact();

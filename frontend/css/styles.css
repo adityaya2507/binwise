@@ -80,6 +80,16 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 .6rem; }
 .bin-legend li { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--bin);
   border: 2px solid rgba(255,255,255,.6); font-size: 1.1rem; }
 @media (max-width: 480px) { .pill-text { display: none; } }
+/* Phones: a compact header so the Scan action is on the first screen */
+@media (max-width: 720px) {
+  .hero { padding-bottom: 16px; }
+  .hero-title { margin-top: 12px; font-size: 1.5rem; }
+  .hero-sub { font-size: .92rem; }
+  .bin-legend { display: none; }
+  .scan-hero { min-height: 150px; }
+  .scan-hero .drop-hint { padding: 16px; }
+  .scan-hero .camera-ring { width: 60px; height: 60px; }
+}
 
 /* ===== Tabs ===== */
 .tabs { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
@@ -98,10 +108,26 @@ main:focus { outline: none; }
   border: 2px dashed var(--line); transition: border-color .2s, transform .2s; }
 .dropzone:hover, .dropzone.drag { border-color: var(--brand-2); transform: translateY(-1px); }
 .drop-hint { padding: 26px; }
-.camera-ring { width: 74px; height: 74px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem;
+.camera-ring { width: 74px; height: 74px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; color: var(--brand-2);
   background: color-mix(in srgb, var(--brand-2) 14%, transparent); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--brand-2) 8%, transparent); } }
 .drop-title { font-weight: 700; font-size: 1.1rem; margin: 0 0 4px; }
+.camera-ring .ico { width: 34px; height: 34px; }
+/* Camera-first home: one prominent action, three quiet alternatives */
+.scan-cta-row { margin-bottom: 10px; }
+.btn.scan-cta { min-height: 60px; font-size: 1.15rem; border-radius: var(--radius); box-shadow: 0 6px 18px color-mix(in srgb, var(--brand-2) 30%, transparent); }
+.btn.scan-cta .ico { width: 24px; height: 24px; }
+.alt-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
+.alt-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 8px 6px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; font-weight: 600;
+  font-size: .92rem; cursor: pointer; box-shadow: var(--shadow); transition: transform .1s, border-color .15s; }
+.alt-btn .ico { width: 22px; height: 22px; color: var(--brand-2); }
+.alt-btn:hover { border-color: var(--brand-2); }
+.alt-btn:active { transform: scale(.98); }
+.alt-btn.listening, .alt-btn[aria-pressed=true] { background: #d7263d; border-color: #d7263d; color: #fff; }
+.alt-btn.listening .ico, .alt-btn[aria-pressed=true] .ico { color: #fff; }
+.high-contrast .alt-btn { border: 2px solid #fff; }
+.high-contrast .alt-btn .ico, .high-contrast .camera-ring { color: #ffe600; }
 .preview { max-width: 100%; max-height: 380px; display: block; }
 
 .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }

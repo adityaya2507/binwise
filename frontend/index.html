@@ -64,21 +64,25 @@
   <main id="main" tabindex="-1">
     <!-- SCAN -->
     <section id="tab-scan" role="tabpanel" aria-labelledby="t-scan">
-      <div id="dropzone" class="dropzone card" role="button" tabindex="0" data-i18n-label="btn_camera">
+      <!-- Camera first: one big "Scan an item" action; search, barcode and voice are the alternatives. -->
+      <div id="dropzone" class="dropzone card scan-hero" role="button" tabindex="0" data-i18n-label="scan_item">
         <div class="preview-wrap"><img id="preview" class="preview hidden" alt="" /><div id="boxes" class="boxes" aria-hidden="true"></div></div>
         <div id="dropHint" class="drop-hint">
-          <div class="camera-ring" aria-hidden="true">📸</div>
+          <div class="camera-ring" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg></div>
           <p class="drop-title" data-i18n="drop_title">Take or drop a photo</p>
           <p class="muted" data-i18n="drop_sub">Several items in one photo? Even better.</p>
         </div>
       </div>
       <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
 
-      <div class="action-row">
-        <button id="cameraBtn" type="button" class="btn primary big"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> <span data-i18n="btn_camera">Camera / Upload</span></button>
-        <button id="voiceBtn" type="button" class="btn secondary big" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg> <span data-i18n="btn_voice">Speak</span></button>
-        <button id="barcodeBtn" type="button" class="btn secondary big"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-columns"/></svg> <span data-i18n="btn_barcode">Barcode</span></button>
+      <div class="action-row scan-cta-row">
+        <button id="cameraBtn" type="button" class="btn primary big scan-cta"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> <span data-i18n="scan_item">Scan an item</span></button>
         <button id="clearBtn" type="button" class="btn ghost hidden"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg> <span data-i18n="btn_clear">Clear</span></button>
+      </div>
+      <div class="alt-row" role="group" data-i18n-label="alt_ways">
+        <button id="searchAltBtn" type="button" class="alt-btn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg> <span data-i18n="alt_search">Search</span></button>
+        <button id="barcodeBtn" type="button" class="alt-btn"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-barcode"/></svg> <span data-i18n="btn_barcode">Barcode</span></button>
+        <button id="voiceBtn" type="button" class="alt-btn" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg> <span data-i18n="btn_voice">Speak</span></button>
       </div>
 
       <form id="scanForm" class="search-bar" role="search">
