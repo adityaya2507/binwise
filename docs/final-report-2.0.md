@@ -47,7 +47,7 @@ The app still works with no account and, for the guide, with no network.
 | 11 | Quiz | partial | 8308d8f, 610ae68 | Daily, levels, timed, mistakes review, achievements. **Team quiz board** (Session C): the server recomputes the daily challenge, scores it against the live rules, one result per account per day, team totals only for teams with 3+ players. **Blocked:** image questions (no photo set we have rights to) |
 | 12 | Assistant | done | fbe17c9 | Rules first, NYC data for "where" and "when", AI only with rule citations |
 | 13 | PWA | done (simulated) / needs real-world test | 8311631 | Manifest, icons, service worker (offline shell and guide), offline banner, tab restore, bottom navigation, safe areas. **iPhone/Android install untested** |
-| 14 | Visual redesign | partial | 8311631, 68d82a2 | One SVG icon set replaces emoji; green palette, light/dark and high contrast kept; bottom nav. **Camera-first home** (Session C): a large "Scan an item" button with Search, Barcode and Speak as alternatives, compact header on phones. Not done: a screen-by-screen redesign of the other tabs |
+| 14 | Visual redesign | partial | 8311631, 68d82a2, e069ac6 | One SVG icon set replaces emoji; green palette, light/dark and high contrast kept; bottom nav. **Camera-first home** (Session C): a large "Scan an item" button with Search, Barcode and Speak as alternatives, compact header on phones; other tabs drop the welcome header, filter rows scroll sideways on phones, Impact's bins sit in a card. Not done: a full redesign of every screen |
 | 15 | Accounts | done | f1911bb | Synced addresses, favourite sites, language, campus profile; data export; full deletion; everything works without an account |
 | 16 | Security and privacy | done, with one open owner decision | afe92df, 53e8cbd | See `docs/security-audit-2.0.md`. Leaflet now self-hosted with a pinned hash (CSP allows scripts from BinWise only). **Open: Gemini free tier** lets Google use and human-review inputs (see §7) |
 | 17 | Performance and costs | done | c1a29f1 | gzip, caching, rules-first; estimates in `docs/costs-and-performance-2.0.md` |
@@ -64,21 +64,22 @@ The app still works with no account and, for the guide, with no network.
   reading, 5 camera scan interface, 13 home-screen install and offline use on iPhone and Android,
   2 box positions on real photos.
 - **Partial:** 2 AI recognition (real photos unmeasured), 11 quiz (no image questions), 14 redesign
-  (home redesigned; other tabs kept their earlier design), translations (strings added in Session B and
-  C for the quiz board, rules admin and other new 2.0 screens are English in the other 10 languages;
-  the home screen's new strings are translated).
+  (camera-first home, compact header on the other tabs, scrolling filter rows, tidier Impact; not a
+  full redesign of every screen).
+- **Translations: done** (108c2c0): every interface string is in all 11 languages, checked by a test.
+  The translations were machine-made and have not been reviewed by native speakers. The rules admin
+  page is English only on purpose (it's for admins).
 - **Blocked:** campus rules and locations (needs the institution), image quiz questions and photo
   accuracy (needs a licensed photo set), straws rule (DSNY doesn't list them), live latency
   re-measurement and paid-AI privacy terms (need the live key and your decision).
-- **Not started:** push notifications (the calendar file is the reminder); a screen-by-screen redesign
-  of Guide, Near me, Ask, Quiz and Impact.
+- **Not started:** push notifications (the calendar file is the reminder).
 
 ## 3. Tests
 
 | Suite | Result | Where |
 |---|---|---|
-| Backend (pytest) | **150 passed** (CI run on 610ae68; 128 before Session C) | `tests/*.py`, GitHub Actions on every push |
-| Frontend unit (node:test) | **94 passed** (82 search, 7 quiz engine, 5 crop) | `tests/*.test.mjs` |
+| Backend (pytest) | **151 passed** (CI run on e069ac6; 128 before Session C) | `tests/*.py`, GitHub Actions on every push |
+| Frontend unit (node:test) | **104 passed** (82 search, 7 quiz engine, 5 crop, 10 translation completeness) | `tests/*.test.mjs` |
 | Security regression | 13 tests (headers, uploads, auth boundaries, cookies, logs, IP forging, no photo storage, self-hosted Leaflet hash) + rules-admin and quiz-board authorization tests | `tests/test_security.py`, `test_rules_admin.py`, `test_quiz_daily.py` |
 | Dependency audit | `pip-audit`: no known vulnerabilities | CI |
 | Browser checks (Playwright, mocked API) | Near me (sources, hours labels, holidays, calendar file), accounts (sync, favourites, export), offline reload with the guide still working, impact, campus dashboard, scan results/correction. No page errors | `scripts` used during development (not in CI) |
@@ -301,7 +302,7 @@ Labs GeoSearch, OpenStreetMap tiles, cdnjs (Leaflet), Neon, Render.
 Before: `docs/screenshots/scan.png`, `guide.png`, `near-me.jpg`, `impact.png` (1.x).
 After (phone width, mocked data where live data wasn't reachable from the test sandbox):
 `2.0-scan-results.jpg`, `2.0-near.jpg`, `2.0-offline-guide.jpg` (offline, with bottom navigation),
-`2.0-impact.jpg`, `2.0-campus.jpg`, and (Session C) `2.0-home-scan.jpg` (camera-first home).
+`2.0-impact.jpg`, `2.0-campus.jpg`, and (Session C) `2.0-home-scan.jpg` (camera-first home), `2.0-guide-tab.jpg`, `2.0-impact-tab.jpg`.
 Compare `docs/screenshots/scan.png` (before) with `2.0-home-scan.jpg` (after).
 
 ## 11. Rollback

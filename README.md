@@ -98,7 +98,7 @@ binwise/
 │   ├── index.html  css/styles.css
 │   └── js/  main · scan · guide · local · ask · quiz · impact · community · account
 │            a11y (speech, captions, vibration) · i18n (11 languages) · guide-data
-├── tests/                   # 150 pytest + 94 Node tests, run without an API key or internet
+├── tests/                   # 151 pytest + 104 Node tests, run without an API key or internet
 └── render.yaml              # one-click free deploy (web service + Postgres)
 ```
 
