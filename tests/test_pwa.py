@@ -36,3 +36,8 @@ def test_service_worker_lists_real_files_and_never_caches_api():
 def test_page_links_manifest_and_icon_sprite():
     html = TestClient(app).get("/").text
     assert 'rel="manifest"' in html and 'id="i-camera"' in html and "viewport-fit=cover" in html
+
+
+def test_static_files_are_compressed():
+    r = TestClient(app).get("/static/data/guide.json", headers={"accept-encoding": "gzip"})
+    assert r.status_code == 200 and r.headers.get("content-encoding") == "gzip"
