@@ -71,6 +71,7 @@
       <div class="action-row">
         <button id="cameraBtn" type="button" class="btn primary big"><span aria-hidden="true">📷</span> <span data-i18n="btn_camera">Camera / Upload</span></button>
         <button id="voiceBtn" type="button" class="btn secondary big" aria-pressed="false"><span aria-hidden="true">🎤</span> <span data-i18n="btn_voice">Speak</span></button>
+        <button id="barcodeBtn" type="button" class="btn secondary big"><span aria-hidden="true">▥</span> <span data-i18n="btn_barcode">Barcode</span></button>
         <button id="clearBtn" type="button" class="btn ghost hidden"><span aria-hidden="true">✕</span> <span data-i18n="btn_clear">Clear</span></button>
       </div>
 
@@ -89,6 +90,7 @@
       <div id="notice" class="notice hidden"></div>
 
       <h2 id="resultsHeading" class="sr-only" tabindex="-1">Results</h2>
+      <div id="productBox" class="product-box card pad hidden" aria-live="polite"></div>
       <div id="summary" class="summary hidden"></div>
       <ul id="results" class="results" aria-labelledby="resultsHeading"></ul>
 
@@ -283,6 +285,24 @@
       <button id="resetBtn" type="button" class="btn ghost small" data-i18n="reset">Reset my stats</button>
     </section>
   </main>
+
+  <!-- CAMERA (barcode and photo) -->
+  <dialog id="cameraDialog" class="camera-sheet" aria-labelledby="camTitle">
+    <div class="cam-head">
+      <h2 id="camTitle">Scan a barcode</h2>
+      <button id="camClose" type="button" class="icon-btn" data-i18n-label="close"><span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="cam-stage">
+      <video id="camVideo" playsinline muted></video>
+      <div id="camGuide" class="cam-guide" aria-hidden="true"></div>
+    </div>
+    <p id="camStatus" class="cam-status" role="status"></p>
+    <form id="barcodeForm" class="search-bar cam-form">
+      <label for="barcodeInput" class="sr-only" data-i18n="barcode_type">Type the barcode number</label>
+      <input id="barcodeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="20" data-i18n-placeholder="barcode_type" />
+      <button class="btn primary" type="submit" data-i18n="go">Go</button>
+    </form>
+  </dialog>
 
   <!-- ACCESSIBILITY & LANGUAGE -->
   <dialog id="a11yDialog" class="a11y-dialog" aria-labelledby="a11yTitle">

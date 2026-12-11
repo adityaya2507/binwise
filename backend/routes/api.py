@@ -18,7 +18,7 @@ from backend.config import (
 from backend.db import Scan, User, get_db
 from backend.schemas import AskRequest, ClassifyRequest, ReportRequest
 from backend import rules_engine
-from backend.services import ai, limits, stats_store
+from backend.services import ai, barcode, limits, stats_store
 from backend.services.auth import optional_user
 
 router = APIRouter(prefix="/api")
@@ -105,3 +105,16 @@ def decide(body: dict, request: Request):
     item = {"name": str(body.get("name") or "Item")[:80], "material": str(body.get("material") or "")[:80],
             "category": category, "soiled": str(body.get("soiled") or "none"), "certainty": "clear"}
     return rules_engine.apply(item) | {"corrected": True}
+
+
+@router.get("/barcode/{code}")
+def barcode_lookup(code: str, request: Request):
+    """Product and packaging from Open Food Facts; BinWise's inferred categories go through the verified rules."""
+    limits.check_rate_limit(request, "barcode", CLASSIFY_PER_MINUTE * 2)
+    code = code.strip()
+    if not barcode.valid(code):
+        raise HTTPException(400, "A barcode is 8 to 14 digits.")
+    try:
+        return barcode.lookup(code)
+    except Exception:  # noqa: BLE001 — network or upstream error: say so, don't guess
+        raise HTTPException(502, "Open Food Facts didn't answer. Try again, or take a photo of the packaging instead.")

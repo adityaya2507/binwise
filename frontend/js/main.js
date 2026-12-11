@@ -13,6 +13,7 @@ import { initAsk } from "./ask.js";
 import { initQuiz, renderQuiz } from "./quiz.js";
 import { initImpact, renderImpact } from "./impact.js";
 import { initAccount, refreshAccountLabels } from "./account.js";
+import { initCamera } from "./camera.js";
 
 const TOGGLES = ["highContrast", "autoRead", "captions", "vibration", "flash", "reduceMotion", "readableFont"];
 
@@ -106,7 +107,7 @@ function initShortcuts() {
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
     if (e.key === "Escape") stopSpeaking();
-    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open || $("accountDialog").open || $("aboutDialog").open) return;
+    if (typing || e.ctrlKey || e.metaKey || e.altKey || $("a11yDialog").open || $("accountDialog").open || $("aboutDialog").open || $("cameraDialog").open) return;
     const scanTab = document.querySelector("[data-tab=scan]");
     if (e.key === "/") { e.preventDefault(); selectTab(scanTab); $("textInput").focus(); }
     else if (e.key === "c") { selectTab(scanTab); openCamera(); }
@@ -140,6 +141,7 @@ async function init() {
 
   initTabs();
   initSettings();
+  initCamera();
   initScan();
   initAsk();
   initQuiz();

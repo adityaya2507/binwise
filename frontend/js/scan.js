@@ -7,6 +7,7 @@ import { announce, speak, toast, vibrate, flash, listen, settings } from "./a11y
 import { recordItems } from "./state.js";
 import { $, escapeHtml, show, bin, binLabel, binSub, binIcon } from "./ui.js";
 import { showSitesFor } from "./local.js";
+import { openBarcodeScanner } from "./camera.js";
 
 const ELECTRONICS_PATTERN = /phone|laptop|computer|tablet|tv|television|monitor|charger|cable|electronic|printer|console|headphone|camera|e-waste/i;
 
@@ -79,6 +80,7 @@ export async function classify() {
   announce(t("loading"));
   $("results").innerHTML = "";
   show($("extras"), false);
+  show($("productBox"), false);
   $("sortBtn").disabled = true;
   $("results").setAttribute("aria-busy", "true");
   try {
@@ -224,6 +226,7 @@ function renderResults(result, { quiet = false } = {}) {
             ${prep}
             ${mistake}
             ${findBtn}
+            ${item.inferred ? `<p class="inferred">${escapeHtml(t("barcode_inferred", { listed: item.listed_as || item.name }))}</p>` : ""}
             ${certaintyLine(item)}
             ${ruleSource(item)}
             ${correctionPicker(item, i)}
@@ -288,6 +291,53 @@ async function followUp() {
   }
 }
 
+// ---------- barcode ----------
+function productHtml(res) {
+  const listed = res.packaging_listed?.length
+    ? `<ul>${res.packaging_listed.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>` : `<p class="muted">${t("barcode_none_listed")}</p>`;
+  const head = res.found
+    ? `<p><strong>${t("barcode_product")}:</strong> ${escapeHtml(res.product_name)}${res.brands ? ` · ${escapeHtml(res.brands)}` : ""} <span class="muted small">(${t("barcode_code")} ${escapeHtml(res.code)})</span></p>
+       <div class="section-label">${t("barcode_listed")}</div>${listed}` : "";
+  const message = res.message ? `<p>${escapeHtml(res.message)}</p>` : "";
+  return `${head}${message}
+    <p class="rule-source">${t("rule_source")}: <a href="${escapeHtml(res.source.url)}" target="_blank" rel="noopener">${escapeHtml(res.source.title)}</a>
+      · <a href="${escapeHtml(res.edit_url)}" target="_blank" rel="noopener">${t("barcode_fix")}</a></p>
+    <button type="button" class="btn small" id="barcodePhotoBtn"><span aria-hidden="true">📷</span> ${t("barcode_photo")}</button>`;
+}
+
+export async function lookupBarcode(code) {
+  clearImage();
+  showError("");
+  show($("notice"), false);
+  $("results").innerHTML = "";
+  show($("summary"), false);
+  show($("extras"), false);
+  show($("loading"));
+  announce(t("barcode_looking", { code }));
+  try {
+    const res = await api(`/api/barcode/${encodeURIComponent(code)}`);
+    $("productBox").innerHTML = productHtml(res);
+    show($("productBox"));
+    $("barcodePhotoBtn").addEventListener("click", openCamera);
+    lastQuery = null; // nothing to re-ask the AI in another language
+    lastResult = { items: res.items, scene_description: "", needs_better_photo: false, clarifying_question: "" };
+    if (res.items.length) {
+      renderResults(lastResult);
+      recordItems(res.items);
+    } else {
+      announce(res.message, true);
+    }
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    show($("loading"), false);
+  }
+}
+
+export function scanBarcode() {
+  openBarcodeScanner(lookupBarcode);
+}
+
 export function startVoice() {
   listen((text) => {
     clearImage();
@@ -313,6 +363,7 @@ export function initScan() {
   const dz = $("dropzone");
   $("cameraBtn").addEventListener("click", openCamera);
   $("voiceBtn").addEventListener("click", startVoice);
+  $("barcodeBtn").addEventListener("click", scanBarcode);
   dz.addEventListener("click", openCamera);
   dz.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCamera(); }
