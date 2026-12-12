@@ -356,7 +356,7 @@ function productHtml(res) {
        <div class="section-label">${t("barcode_listed")}</div>${listed}` : "";
   const message = res.message ? `<p>${escapeHtml(res.message)}</p>` : "";
   return `${head}${message}
-    <p class="rule-source">${t("rule_source")}: <a href="${escapeHtml(res.source.url)}" target="_blank" rel="noopener">${escapeHtml(res.source.title)}</a>
+    <p class="rule-source">${t("barcode_data_source")}: <a href="${escapeHtml(res.source.url)}" target="_blank" rel="noopener">${escapeHtml(res.source.title)}</a>
       · <a href="${escapeHtml(res.edit_url)}" target="_blank" rel="noopener">${t("barcode_fix")}</a></p>
     <button type="button" class="btn small" id="barcodePhotoBtn">${ico("camera")} ${t("barcode_photo")}</button>`;
 }
@@ -382,6 +382,15 @@ export async function lookupBarcode(code) {
     if (res.items.length) {
       renderResults(lastResult);
       recordItems(res.items);
+    } else if (res.found) {
+      // No packaging listed: let the person pick the material; the verified rules decide from there.
+      lastResult.items = [{
+        name: res.product_name || t("barcode_product"), material: "", category: "unknown", soiled: "unknown",
+        certainty: "unsure", ai_bin: "UNKNOWN", bin: "UNKNOWN", reason: "", prep_steps: [], common_mistake: "",
+        rule: null, needs_confirmation: true, question: t("barcode_pick"),
+      }];
+      renderResults(lastResult);
+      announce(res.message, true);
     } else {
       announce(res.message, true);
     }
